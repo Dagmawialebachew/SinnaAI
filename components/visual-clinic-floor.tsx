@@ -115,9 +115,11 @@ export function VisualClinicFloor({
   const appointments = Array.isArray(store.appointments) ? store.appointments : [];
   const chairs = Array.isArray(store.chairs) ? store.chairs : [];
 
-  // 1. Waiting Room Patients (Checked in at reception)
+  // 1. Waiting Room Patients (Checked in at reception + patients returning after pre-treatment payment)
   const waitingPatients = appointments.filter((a) => {
-    if (a.status !== 'checked_in') return false;
+    const isReturningPaid =
+      a.status === 'waiting_for_payment' && a.treatmentSession?.status === 'payment_confirmed';
+    if (a.status !== 'checked_in' && !isReturningPaid) return false;
     if (isDoctorRole) {
       const doc = (a.doctorName || '').toLowerCase();
       const isSenait = doc.includes('senait') || a.doctorId === 'doc-senait';
@@ -171,13 +173,14 @@ export function VisualClinicFloor({
   const isChair1Busy = Boolean(chair1Apt || chair1.status === 'occupied' || pendingChair1Req);
   const isChair2Busy = Boolean(chair2Apt || chair2.status === 'occupied' || pendingChair2Req);
 
-  // 3. Cashier Desk Patients (Completed today and pending cashier checkout settlement)
+  // 3. Cashier Desk Patients (Completed checkout bills + Waiting for Payment pre-treatment holds)
   const cashierQueue = appointments.filter(
     (a) =>
-      a.status === 'completed' &&
-      !a.cashierSettled &&
-      a.seatingStatus !== 'settled_at_cashier' &&
-      a.paymentStatus !== 'fully_paid'
+      (a.status === 'waiting_for_payment' && a.treatmentSession?.status !== 'payment_confirmed') ||
+      (a.status === 'completed' &&
+        !a.cashierSettled &&
+        a.seatingStatus !== 'settled_at_cashier' &&
+        a.paymentStatus !== 'fully_paid')
   );
 
   const handleSeatInChair = (aptId: string, chairNumber: number) => {
@@ -368,8 +371,12 @@ export function VisualClinicFloor({
               waitingPatients.map((apt) => {
                 const isCancelled = apt.seatingStatus === 'cancelled_by_doctor';
                 const isRequested = apt.seatingStatus === 'requested';
+                const isReturningPaid =
+                  apt.status === 'waiting_for_payment' && apt.treatmentSession?.status === 'payment_confirmed';
+                const isReferred =
+                  apt.treatmentSession?.status === 'referred' && apt.treatmentSession.referral?.status === 'pending';
                 const assignedChair = (apt.doctorName && apt.doctorName.includes('Dawit')) || apt.chairNumber === 2 ? 2 : 1;
-                const assignedDoctorName = assignedChair === 1 ? 'Dr. Senait Tadesse' : 'Dr. Dawit Bekele';
+                const assignedDoctorName = apt.doctorName || (assignedChair === 1 ? 'Dr. Senait Tadesse' : 'Dr. Dawit Bekele');
                 const otherChair = assignedChair === 1 ? 2 : 1;
                 const otherDoctorName = otherChair === 1 ? 'Dr. Senait Tadesse' : 'Dr. Dawit Bekele';
 
@@ -408,7 +415,17 @@ export function VisualClinicFloor({
                           {apt.patientPhone || '+251 91 123 4567'}
                         </p>
                       </div>
-                      {isRequested ? (
+                      {isReturningPaid ? (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 shrink-0 shadow-2xs whitespace-nowrap">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                          Paid · Return to Dr.
+                        </span>
+                      ) : isReferred ? (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300 shrink-0 shadow-2xs whitespace-nowrap">
+                          <ArrowRight className="w-3 h-3 text-blue-600 shrink-0" />
+                          Referred
+                        </span>
+                      ) : isRequested ? (
                         <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-amber-900 bg-amber-200/90 border border-amber-400 px-2.5 py-1 rounded-full shadow-2xs whitespace-nowrap shrink-0">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-ping shrink-0" />
                           <span>Waiting</span>
@@ -445,7 +462,23 @@ export function VisualClinicFloor({
 
                     {/* Operatory Actions (Two-Actor Handshake: Request Seating) */}
                     <div className="pt-0.5 flex flex-col justify-center gap-1.5" onClick={(e) => e.stopPropagation()}>
-                      {isRequested ? (
+                      {isReturningPaid ? (
+                        <button
+                          type="button"
+                          disabled={isOwnerRole}
+                          onClick={() => {
+                            if (isOwnerRole) return;
+                            sinnaStore.resumeTreatmentSession(apt.id);
+                          }}
+                          className={`w-full py-1.5 px-3 rounded-xl text-[10px] font-bold text-center transition-colors shadow-2xs text-white ${
+                            isOwnerRole
+                              ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                              : 'bg-emerald-600 hover:bg-emerald-700'
+                          }`}
+                        >
+                          Return to {apt.treatmentSession?.originalDoctorName || assignedDoctorName} →
+                        </button>
+                      ) : isRequested ? (
                         <div className="flex items-center gap-2">
                           <div
                             className="flex-1 py-2 px-3 rounded-xl text-[10px] font-bold text-center bg-amber-500/15 text-amber-950 border border-amber-300 flex items-center justify-center gap-1.5 shadow-2xs select-none whitespace-nowrap"
@@ -1089,13 +1122,21 @@ export function VisualClinicFloor({
 
                       </div>
 
-                      {/* Doctor Treatment Done Summary */}
+                      {/* Doctor Treatment Done Summary or Pre-Treatment Payment Hold */}
                       <div className="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-100 text-slate-500">
-                        <div className="flex items-center gap-1 min-w-0">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
-                          <span className="truncate">Done by {apt.doctorName || 'Dr. Senait'}</span>
-                        </div>
-
+                        {apt.status === 'waiting_for_payment' ? (
+                          <div className="flex items-center gap-1 min-w-0 text-amber-800 font-semibold">
+                            <Clock className="w-3 h-3 text-amber-600 shrink-0" />
+                            <span className="truncate">
+                              Payment Required · Return to {apt.treatmentSession?.originalDoctorName || apt.doctorName || 'Doctor'}
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-1 min-w-0">
+                            <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                            <span className="truncate">Done by {apt.doctorName || 'Dr. Senait'}</span>
+                          </div>
+                        )}
                       </div>
 
                       {/* Bottom 1-Click Fast Cashier Rails (Telebirr, CBE Birr, Cash, Chapa) */}

@@ -68,10 +68,16 @@ export default function ReceptionDeskPage() {
   // Filtered appointments for this clinic
   const clinicAppointments = appointments.filter((a) => a.clinicId === clinic.id);
 
-  const waitingAppointments = clinicAppointments.filter((a) => a.status === 'checked_in');
+  const waitingAppointments = clinicAppointments.filter(
+    (a) =>
+      a.status === 'checked_in' ||
+      (a.status === 'waiting_for_payment' && a.treatmentSession?.status === 'payment_confirmed')
+  );
   const inChairAppointments = clinicAppointments.filter((a) => a.status === 'in_progress');
   const readyCheckoutAppointments = clinicAppointments.filter(
-    (a) => a.status === 'completed' && a.paymentStatus !== 'fully_paid'
+    (a) =>
+      (a.status === 'waiting_for_payment' && a.treatmentSession?.status !== 'payment_confirmed') ||
+      (a.status === 'completed' && a.paymentStatus !== 'fully_paid')
   );
   const settledAppointments = clinicAppointments.filter((a) => a.paymentStatus === 'fully_paid');
 
@@ -87,9 +93,19 @@ export default function ReceptionDeskPage() {
     }
 
     // Tab filter
-    if (filterTab === 'waiting') return apt.status === 'checked_in';
+    if (filterTab === 'waiting') {
+      return (
+        apt.status === 'checked_in' ||
+        (apt.status === 'waiting_for_payment' && apt.treatmentSession?.status === 'payment_confirmed')
+      );
+    }
     if (filterTab === 'in_chair') return apt.status === 'in_progress';
-    if (filterTab === 'ready_checkout') return apt.status === 'completed' && apt.paymentStatus !== 'fully_paid';
+    if (filterTab === 'ready_checkout') {
+      return (
+        (apt.status === 'waiting_for_payment' && apt.treatmentSession?.status !== 'payment_confirmed') ||
+        (apt.status === 'completed' && apt.paymentStatus !== 'fully_paid')
+      );
+    }
     if (filterTab === 'settled') return apt.paymentStatus === 'fully_paid';
     return true;
   });
@@ -386,6 +402,12 @@ export default function ReceptionDeskPage() {
               ) : (
                 filteredAppointments.map((apt) => {
                   const isPaid = apt.paymentStatus === 'fully_paid';
+                  const isWaitingPaymentHold =
+                    apt.status === 'waiting_for_payment' &&
+                    apt.treatmentSession?.status !== 'payment_confirmed';
+                  const isPaidReturning =
+                    apt.status === 'waiting_for_payment' &&
+                    apt.treatmentSession?.status === 'payment_confirmed';
                   const isDone = apt.status === 'completed';
                   const isInChair = apt.status === 'in_progress';
                   const isWaiting = apt.status === 'checked_in';
@@ -493,7 +515,17 @@ export default function ReceptionDeskPage() {
                       {/* Status & Payment Badge */}
                       <td className="py-3.5 px-4">
                         <div className="flex flex-col gap-1 items-start">
-                          {isPaid ? (
+                          {isPaidReturning ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 shadow-2xs">
+                              <Check className="w-3 h-3 text-emerald-600" />
+                              Paid · Return to {apt.treatmentSession?.originalDoctorName || apt.doctorName}
+                            </span>
+                          ) : isWaitingPaymentHold ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-300 shadow-2xs">
+                              <Clock className="w-3 h-3 text-amber-600" />
+                              Waiting for Payment ({Math.max(0, apt.totalDueETB - apt.depositPaidETB).toLocaleString()} ETB)
+                            </span>
+                          ) : isPaid ? (
                             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 shadow-2xs">
                               <Check className="w-3 h-3 text-emerald-600" />
                               Paid &amp; Settled
@@ -573,6 +605,26 @@ export default function ReceptionDeskPage() {
                               <Stethoscope className="w-3.5 h-3.5 text-blue-600" />
                               <span>Clinical Chart</span>
                             </Link>
+                          )}
+
+                          {isPaidReturning && (
+                            <button
+                              type="button"
+                              onClick={() => sinnaStore.resumeTreatmentSession(apt.id)}
+                              className="px-3 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-2xs transition-all active:scale-98"
+                            >
+                              Return to Doctor →
+                            </button>
+                          )}
+
+                          {isWaitingPaymentHold && (
+                            <button
+                              type="button"
+                              onClick={() => handleOpenCheckout(apt)}
+                              className="px-3 py-1.5 text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 rounded-xl shadow-2xs transition-all active:scale-98"
+                            >
+                              Collect {Math.max(0, apt.totalDueETB - apt.depositPaidETB).toLocaleString()} ETB
+                            </button>
                           )}
 
                           {isDone && !isPaid && (

@@ -32,12 +32,16 @@ import {
   User,
   Package,
   FileText,
-  BarChart2
+  BarChart2,
+  Send,
+  RotateCcw
 } from 'lucide-react';
 import { useSinnaStore, sinnaStore, getClinicData } from '@/lib/store';
 import { BookingModal } from '@/components/booking-modal';
 import { VisualClinicFloor } from '@/components/visual-clinic-floor';
-import { Appointment } from '@/lib/types';
+import { DoctorSessionQueues, DoctorSwitcherPill } from '@/components/doctor-session-queues';
+import { DoctorReferralModal } from '@/components/doctor-referral-modal';
+import { Appointment, Doctor } from '@/lib/types';
 
 export default function HomePage() {
   const router = useRouter();
@@ -52,23 +56,39 @@ export default function HomePage() {
   const [selectedBarIndex, setSelectedBarIndex] = useState<number | null>(2);
   const [hoveredBarIndex, setHoveredBarIndex] = useState<number | null>(null);
   const [upcomingDayTab, setUpcomingDayTab] = useState<'tomorrow' | 'day_after' | 'in_3_days'>('tomorrow');
+  const [referralTargetApt, setReferralTargetApt] = useState<Appointment | null>(null);
 
   const isDoctor = store.currentUser?.role === 'doctor' || store.activePersona === 'doctor';
   const isOwner = store.currentUser?.role === 'admin' || store.activePersona === 'manager';
   const allAppointments = Array.isArray(store.appointments) ? store.appointments : [];
+
+  const activeDoctor = useMemo(() => {
+    const docId = store.activeDoctorId || 'doc-senait';
+    return clinic.doctors.find((d) => d.id === docId) || clinic.doctors[0];
+  }, [clinic.doctors, store.activeDoctorId]);
   
-  // DR. SENAIT ISOLATION: When doctor is logged in, show ONLY Dr. Senait's patients/appointments
+  // DOCTOR ISOLATION: Scope to the currently active doctor profile (plus any sessions they sent for payment or referred)
   const safeAppointments = useMemo(() => {
-    if (isDoctor) {
+    if (isDoctor && activeDoctor) {
+      const activeId = activeDoctor.id;
+      const activeNameLower = activeDoctor.name.toLowerCase();
       return allAppointments.filter((a) => {
         const doc = (a.doctorName || '').toLowerCase();
-        const isSenait = doc.includes('senait') || a.doctorId === 'doc-senait';
-        const isDawit = doc.includes('dawit') || a.doctorId === 'doc-dawit' || a.chairNumber === 2;
-        return isSenait && !isDawit;
+        const sess = a.treatmentSession;
+        const matchesDoc =
+          a.doctorId === activeId ||
+          doc === activeNameLower ||
+          sess?.activeDoctorId === activeId ||
+          (sess?.activeDoctorName || '').toLowerCase() === activeNameLower ||
+          sess?.originalDoctorId === activeId ||
+          (sess?.originalDoctorName || '').toLowerCase() === activeNameLower ||
+          sess?.referral?.toDoctorId === activeId ||
+          (activeId === 'doc-senait' && (doc.includes('senait') || (!a.doctorId && a.chairNumber === 1)));
+        return matchesDoc;
       });
     }
     return allAppointments;
-  }, [allAppointments, isDoctor]);
+  }, [allAppointments, isDoctor, activeDoctor]);
 
   const safeChairs = Array.isArray(store.chairs) ? store.chairs : [];
 
@@ -120,42 +140,34 @@ export default function HomePage() {
 
   const hour = new Date().getHours();
   const greetingTime = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const operatorName = isDoctor ? 'Dr. Senait Tadesse' : (store.currentUser?.name || 'Helen Tadesse');
-  const operatorFirst = isDoctor ? 'Dr. Senait' : operatorName;
+  const operatorName = isDoctor ? (activeDoctor?.name || 'Dr. Senait Tadesse') : (store.currentUser?.name || 'Helen Tadesse');
+  const operatorFirst = isDoctor ? operatorName.split(' ').slice(0, 2).join(' ') : operatorName;
 
-  const chair1 = safeChairs.find((c) => c.chairNumber === 1);
+  const activeDocChairNumber = activeDoctor?.id === 'doc-dawit' ? 2 : (activeDoctor?.id === 'doc-brook' || activeDoctor?.id === 'doc-meron') ? 3 : 1;
+  const chair1 = safeChairs.find((c) => c.chairNumber === activeDocChairNumber) || safeChairs.find((c) => c.chairNumber === 1);
   const pendingChair1Req =
-    store.pendingSeatingRequest?.chairNumber === 1 && store.pendingSeatingRequest?.status === 'pending'
+    store.pendingSeatingRequest?.chairNumber === activeDocChairNumber && store.pendingSeatingRequest?.status === 'pending'
       ? store.pendingSeatingRequest
       : null;
 
   const chair1Apt = useMemo(() => {
-    // 1. Direct match on chairNumber 1 and in_progress
+    // 1. Direct match on active doctor's in_progress appointment or chair
     const matchApt = safeAppointments.find(
       (a) =>
-        (chair1?.currentAppointmentId && a.id === chair1.currentAppointmentId) ||
-        (a.chairNumber === 1 && a.status === 'in_progress')
+        a.status === 'in_progress' ||
+        (chair1?.currentAppointmentId && a.id === chair1.currentAppointmentId)
     );
     if (matchApt) return matchApt;
 
-    // 2. Fallback to occupied chair1 record in store
-    if (chair1?.status === 'occupied' && chair1.currentPatientName) {
+    // 2. Fallback to occupied chair1 record in store (only if it belongs to active doctor)
+    if (chair1?.status === 'occupied' && chair1.currentPatientName && (!chair1.currentDoctorName || chair1.currentDoctorName.toLowerCase() === (activeDoctor?.name || '').toLowerCase())) {
       const matchByName = safeAppointments.find(
         (a) => a.patientName.toLowerCase() === chair1.currentPatientName?.toLowerCase()
       );
-      if (matchByName) return { ...matchByName, chairNumber: 1, status: 'in_progress' as const };
-      return {
-        id: chair1.currentAppointmentId || 'apt-chair-1',
-        patientName: chair1.currentPatientName,
-        doctorName: chair1.currentDoctorName || 'Dr. Senait Tadesse',
-        serviceName: 'Clinical Operatory Encounter',
-        chairNumber: 1,
-        status: 'in_progress' as const,
-        patientPhone: '+251 91 122 3344',
-      } as unknown as Appointment;
+      if (matchByName) return { ...matchByName, chairNumber: activeDocChairNumber, status: 'in_progress' as const };
     }
     return undefined;
-  }, [safeAppointments, chair1]);
+  }, [safeAppointments, chair1, activeDoctor, activeDocChairNumber]);
 
   const chair2 = safeChairs.find((c) => c.chairNumber === 2);
   const pendingChair2Req =
@@ -543,6 +555,13 @@ export default function HomePage() {
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">
+          {isDoctor && (
+            <DoctorSwitcherPill
+              doctors={clinic.doctors}
+              activeDoctorId={activeDoctor?.id || 'doc-senait'}
+            />
+          )}
+
           <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 text-slate-600 border border-slate-200/80">
             <Calendar className="w-3.5 h-3.5 text-slate-500" />
             <span>{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}</span>
@@ -732,6 +751,21 @@ export default function HomePage() {
           </>
         )}
       </div>
+
+      {/* ------------------------------------------------------------------- */}
+      {/* 2B. DOCTOR SESSION QUEUES (Waiting for Payment / Resume / Referrals) */}
+      {/* ------------------------------------------------------------------- */}
+      {isDoctor && (
+        <DoctorSessionQueues
+          appointments={allAppointments}
+          activeDoctorId={activeDoctor?.id || 'doc-senait'}
+          activeDoctorName={activeDoctor?.name || 'Dr. Senait Tadesse'}
+          isOwner={isOwner}
+          onResumeSuccess={(aptId) => router.push(`/patients?patientId=${encodeURIComponent(aptId)}&tab=clinical`)}
+          onAcceptReferralSuccess={(aptId) => router.push(`/patients?patientId=${encodeURIComponent(aptId)}&tab=clinical`)}
+          onOpenPatient={(aptId) => router.push(`/patients?patientId=${encodeURIComponent(aptId)}`)}
+        />
+      )}
 
       {/* ------------------------------------------------------------------- */}
       {/* 3. SHOWCASE: Quixotic / Monetra Flow for Doctor OR Visual Floor for Reception */}
@@ -1125,6 +1159,65 @@ export default function HomePage() {
                     <User className="w-3.5 h-3.5 text-white" />
                     <span>Clinical Profile &amp; Chart</span>
                   </button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      disabled={isOwner}
+                      onClick={() => {
+                        if (isOwner) return;
+                        const plan = store.treatmentPlans?.find(
+                          (p) => p.patientId === chair1Apt.id || p.patientName.toLowerCase() === chair1Apt.patientName.toLowerCase()
+                        );
+                        const procs = plan?.procedures?.length
+                          ? plan.procedures.map((p) => ({
+                              id: p.id,
+                              name: p.name,
+                              category: p.category,
+                              toothNumber: p.toothNumber,
+                              feeETB: p.feeETB,
+                              source: 'plan' as const,
+                            }))
+                          : [
+                              {
+                                id: chair1Apt.serviceId || `srv-${chair1Apt.id}`,
+                                name: chair1Apt.serviceName || 'Clinical Treatment',
+                                feeETB: chair1Apt.totalDueETB || 0,
+                                source: 'service' as const,
+                              },
+                            ];
+                        const totalFee = procs.reduce((s, p) => s + (p.feeETB || 0), 0) || chair1Apt.totalDueETB || 0;
+                        sinnaStore.sendToReceptionForPayment(chair1Apt.id, {
+                          selectedProcedures: procs,
+                          totalAmountETB: totalFee,
+                          doctorId: activeDoctor?.id || chair1Apt.doctorId || 'doc-senait',
+                          doctorName: activeDoctor?.name || chair1Apt.doctorName || 'Dr. Senait Tadesse',
+                        });
+                      }}
+                      className={`py-2 px-2.5 rounded-xl text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5 border shadow-2xs ${
+                        isOwner
+                          ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                          : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 active:scale-98'
+                      }`}
+                    >
+                      <CreditCard className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                      <span>Send to Reception</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isOwner}
+                      onClick={() => {
+                        if (!isOwner) setReferralTargetApt(chair1Apt);
+                      }}
+                      className={`py-2 px-2.5 rounded-xl text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5 border shadow-2xs ${
+                        isOwner
+                          ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                          : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-200 active:scale-98'
+                      }`}
+                    >
+                      <Send className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      <span>Send To</span>
+                    </button>
+                  </div>
                   <button
                     type="button"
                     disabled={isOwner}
@@ -1133,7 +1226,7 @@ export default function HomePage() {
                         sinnaStore.toastInfo('Owner Oversight Mode', 'Encounter completion is managed by Dr. Senait Tadesse.');
                         return;
                       }
-                      handleFinishTreatment(1, chair1Apt.id);
+                      handleFinishTreatment(chair1Apt.chairNumber || activeDocChairNumber, chair1Apt.id);
                     }}
                     className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-colors text-center flex items-center justify-center gap-2 shadow-2xs whitespace-nowrap ${
                       isOwner
@@ -1535,6 +1628,23 @@ export default function HomePage() {
                           <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse shrink-0" />
                           Cancelled · Waiting
                         </span>
+                      ) : apt.status === 'waiting_for_payment' ? (
+                        apt.treatmentSession?.status === 'payment_confirmed' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap border bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs">
+                            <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                            <span>Paid · Ready to Resume</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap border bg-amber-50 text-amber-800 border-amber-300 shadow-2xs">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                            <span>Waiting for Payment</span>
+                          </span>
+                        )
+                      ) : apt.treatmentSession?.status === 'referred' && apt.treatmentSession.referral?.status === 'pending' ? (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap border bg-blue-50 text-blue-800 border-blue-200 shadow-2xs">
+                          <Send className="w-3 h-3 text-blue-600" />
+                          <span>Referred</span>
+                        </span>
                       ) : (
                         <span
                           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 border ${
@@ -1630,6 +1740,46 @@ export default function HomePage() {
                             </button>
                           )}
 
+                          {apt.status === 'waiting_for_payment' && (
+                            apt.treatmentSession?.status === 'payment_confirmed' ? (
+                              <button
+                                type="button"
+                                disabled={isOwner}
+                                onClick={() => {
+                                  if (isOwner) return;
+                                  sinnaStore.resumeTreatmentSession(apt.id);
+                                }}
+                                className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all shadow-2xs flex items-center gap-1.5 ml-auto ${
+                                  isOwner
+                                    ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+                                    : 'text-white bg-emerald-600 hover:bg-emerald-700 active:scale-98'
+                                }`}
+                                title="Return patient to original doctor to resume treatment"
+                              >
+                                <RotateCcw className="w-3 h-3" />
+                                <span>Return to Doctor</span>
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                disabled={isOwner}
+                                onClick={() => {
+                                  if (isOwner) return;
+                                  sinnaStore.openPatientDrawer(apt.id, 'billing');
+                                }}
+                                className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all shadow-2xs flex items-center gap-1.5 ml-auto ${
+                                  isOwner
+                                    ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+                                    : 'text-white bg-amber-600 hover:bg-amber-700 active:scale-98'
+                                }`}
+                                title="Collect pre-treatment payment at cashier"
+                              >
+                                <CreditCard className="w-3 h-3" />
+                                <span>Collect Payment</span>
+                              </button>
+                            )
+                          )}
+
                           {apt.status === 'checked_in' && (
                             apt.seatingStatus === 'requested' ? (
                               <span className="px-3 py-1.5 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl flex items-center gap-1.5 ml-auto animate-pulse whitespace-nowrap shrink-0">
@@ -1695,6 +1845,18 @@ export default function HomePage() {
                       {isDoctorCancelled ? (
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-300">
                           Cancelled
+                        </span>
+                      ) : apt.status === 'waiting_for_payment' ? (
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                            apt.treatmentSession?.status === 'payment_confirmed'
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                              : 'bg-amber-50 text-amber-800 border-amber-300'
+                          }`}
+                        >
+                          {apt.treatmentSession?.status === 'payment_confirmed'
+                            ? 'Paid · Resume'
+                            : 'Waiting for Payment'}
                         </span>
                       ) : (
                         <span
@@ -2314,6 +2476,80 @@ export default function HomePage() {
         <BookingModal
           isOpen={bookingModalOpen}
           onClose={() => setBookingModalOpen(false)}
+        />
+      )}
+
+      {referralTargetApt && (
+        <DoctorReferralModal
+          isOpen={Boolean(referralTargetApt)}
+          onClose={() => setReferralTargetApt(null)}
+          patientName={referralTargetApt.patientName}
+          patientMrn={referralTargetApt.patientChart?.cardNo || referralTargetApt.patientChart?.medicalRecordNumber}
+          currentDoctorId={activeDoctor?.id || 'doc-senait'}
+          currentDoctorName={activeDoctor?.name || 'Dr. Senait Tadesse'}
+          doctors={clinic.doctors}
+          chairs={safeChairs}
+          selectedProcedures={(() => {
+            const plan = store.treatmentPlans?.find(
+              (p) =>
+                p.patientId === referralTargetApt.id ||
+                p.patientName.toLowerCase() === referralTargetApt.patientName.toLowerCase()
+            );
+            if (plan?.procedures?.length) {
+              return plan.procedures.map((p) => ({
+                id: p.id,
+                name: p.name,
+                category: p.category,
+                toothNumber: p.toothNumber,
+                feeETB: p.feeETB,
+                source: 'plan' as const,
+              }));
+            }
+            return [
+              {
+                id: referralTargetApt.serviceId || `srv-${referralTargetApt.id}`,
+                name: referralTargetApt.serviceName || 'Clinical Treatment',
+                feeETB: referralTargetApt.totalDueETB || 0,
+                source: 'service' as const,
+              },
+            ];
+          })()}
+          onConfirmReferral={(targetDoctor: Doctor, handoffNote: string) => {
+            const plan = store.treatmentPlans?.find(
+              (p) =>
+                p.patientId === referralTargetApt.id ||
+                p.patientName.toLowerCase() === referralTargetApt.patientName.toLowerCase()
+            );
+            const procs = plan?.procedures?.length
+              ? plan.procedures.map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                  category: p.category,
+                  toothNumber: p.toothNumber,
+                  feeETB: p.feeETB,
+                  source: 'plan' as const,
+                }))
+              : [
+                  {
+                    id: referralTargetApt.serviceId || `srv-${referralTargetApt.id}`,
+                    name: referralTargetApt.serviceName || 'Clinical Treatment',
+                    feeETB: referralTargetApt.totalDueETB || 0,
+                    source: 'service' as const,
+                  },
+                ];
+            const totalFee = procs.reduce((s, p) => s + (p.feeETB || 0), 0) || referralTargetApt.totalDueETB || 0;
+            sinnaStore.referTreatmentToDoctor(referralTargetApt.id, {
+              toDoctorId: targetDoctor.id,
+              toDoctorName: targetDoctor.name,
+              toDoctorSpecialty: targetDoctor.specialty,
+              selectedProcedures: procs,
+              handoffNote,
+              totalAmountETB: totalFee,
+              fromDoctorId: activeDoctor?.id || 'doc-senait',
+              fromDoctorName: activeDoctor?.name || 'Dr. Senait Tadesse',
+            });
+            setReferralTargetApt(null);
+          }}
         />
       )}
     </div>

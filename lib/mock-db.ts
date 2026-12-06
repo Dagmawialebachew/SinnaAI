@@ -38,6 +38,24 @@ export const INITIAL_CLINICS: Record<string, Clinic> = {
         photoUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&auto=format&fit=crop&q=80',
         specialty: 'Dental Implants & Surgery',
         availableDays: ['Mon', 'Wed', 'Fri'],
+      },
+      {
+        id: 'doc-brook',
+        name: 'Dr. Brook Zewde',
+        titleEn: 'Endodontist & Root Canal Specialist (8 yrs exp)',
+        titleAm: 'የጥርስ ስር ህክምና ስፔሻሊስት (8 ዓመት ልምድ)',
+        photoUrl: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&auto=format&fit=crop&q=80',
+        specialty: 'Endodontics & Microscopic Root Canal',
+        availableDays: ['Mon', 'Tue', 'Thu', 'Sat'],
+      },
+      {
+        id: 'doc-meron',
+        name: 'Dr. Meron Getachew',
+        titleEn: 'Periodontist & Prosthodontist (7 yrs exp)',
+        titleAm: 'የድድ እና የጥርስ ተከላ ስፔሻሊስት (7 ዓመት ልምድ)',
+        photoUrl: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=300&auto=format&fit=crop&q=80',
+        specialty: 'Periodontics & Restorative Prosthodontics',
+        availableDays: ['Tue', 'Wed', 'Fri', 'Sat'],
       }
     ],
     services: [
@@ -183,6 +201,24 @@ export const INITIAL_CLINICS: Record<string, Clinic> = {
         photoUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&auto=format&fit=crop&q=80',
         specialty: 'Dental Implants & Surgery',
         availableDays: ['Mon', 'Wed', 'Fri'],
+      },
+      {
+        id: 'doc-brook',
+        name: 'Dr. Brook Zewde',
+        titleEn: 'Endodontist & Root Canal Specialist (8 yrs exp)',
+        titleAm: 'የጥርስ ስር ህክምና ስፔሻሊስት (8 ዓመት ልምድ)',
+        photoUrl: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&auto=format&fit=crop&q=80',
+        specialty: 'Endodontics & Microscopic Root Canal',
+        availableDays: ['Mon', 'Tue', 'Thu', 'Sat'],
+      },
+      {
+        id: 'doc-meron',
+        name: 'Dr. Meron Getachew',
+        titleEn: 'Periodontist & Prosthodontist (7 yrs exp)',
+        titleAm: 'የድድ እና የጥርስ ተከላ ስፔሻሊስት (7 ዓመት ልምድ)',
+        photoUrl: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=300&auto=format&fit=crop&q=80',
+        specialty: 'Periodontics & Restorative Prosthodontics',
+        availableDays: ['Tue', 'Wed', 'Fri', 'Sat'],
       }
     ],
     services: [

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -31,16 +31,22 @@ import {
   RotateCcw,
   Info,
   Phone,
-  Armchair
+  Armchair,
+  CreditCard,
+  UserCheck
 } from 'lucide-react';
 import { useSinnaStore, sinnaStore, getClinicData } from '@/lib/store';
 import { TreatmentPlanWorkspace } from '@/components/treatment-plan-workspace';
+import { DoctorReferralModal } from '@/components/doctor-referral-modal';
+import { DoctorSessionQueues, DoctorSwitcherPill } from '@/components/doctor-session-queues';
 import {
   Appointment,
   ToothStatus,
   TreatmentPlan,
   PlanProcedureItem,
-  EthiopianPrescription
+  EthiopianPrescription,
+  SessionProcedureSnapshot,
+  Doctor
 } from '@/lib/types';
 
 // =============================================================================
@@ -339,15 +345,20 @@ export default function DoctorChairsidePage() {
   const treatmentPlans = Array.isArray(store.treatmentPlans) ? store.treatmentPlans : [];
   const contracts = Array.isArray(store.contracts) ? store.contracts : [];
 
-  // Active Doctor selector
-  const [selectedDoctorId, setSelectedDoctorId] = useState<string>(
-    clinic.doctors[0]?.id || 'doc-senait'
-  );
+  // Active Doctor selector (synced with store.activeDoctorId)
+  const selectedDoctorId = store.activeDoctorId || clinic.doctors[0]?.id || 'doc-senait';
   const activeDoctor =
     clinic.doctors.find((d) => d.id === selectedDoctorId) || clinic.doctors[0];
 
-  // Active Patient in Chair state
+  // Active Patient in Chair state (prefer active doctor's in-progress patient)
   const inProgressApt =
+    appointments.find(
+      (a) =>
+        a.clinicId === clinic.id &&
+        a.status === 'in_progress' &&
+        (a.doctorId === selectedDoctorId ||
+          (a.doctorName || '').toLowerCase() === (activeDoctor?.name || '').toLowerCase())
+    ) ||
     appointments.find((a) => a.clinicId === clinic.id && a.status === 'in_progress') ||
     appointments.find((a) => a.status === 'in_progress') ||
     null;
@@ -359,7 +370,7 @@ export default function DoctorChairsidePage() {
     if (activePatientId) {
       return appointments.find((a) => a.id === activePatientId) || null;
     }
-    return inProgressApt || appointments[0] || null;
+    return inProgressApt || null;
   }, [appointments, activePatientId, inProgressApt]);
 
   // Matching Treatment Plan for current patient
@@ -434,9 +445,47 @@ export default function DoctorChairsidePage() {
 
   // Modals & Drawers
   const [patientDrawerOpen, setPatientDrawerOpen] = useState<boolean>(false);
+  const [referralModalOpen, setReferralModalOpen] = useState<boolean>(false);
   const [finishSuccess, setFinishSuccess] = useState<boolean>(false);
   const [smsToast, setSmsToast] = useState<{ message: string; subtext: string } | null>(null);
   const smsToastTimer = useRef<NodeJS.Timeout | null>(null);
+
+  // Hydrate chairside state from persisted TreatmentSession when switching/resuming patients
+  const hydratedSessionKeyRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!currentApt) {
+      hydratedSessionKeyRef.current = null;
+      return;
+    }
+    const sess = currentApt.treatmentSession;
+    const key = `${currentApt.id}::${sess?.lastUpdatedAt || 'init'}`;
+    if (hydratedSessionKeyRef.current === key) return;
+    hydratedSessionKeyRef.current = key;
+
+    if (sess) {
+      const restoredAddons = CHAIRSIDE_ADDONS.filter((a) =>
+        sess.selectedAddonIds?.includes(a.id)
+      );
+      const restoredProcs = (sess.selectedProcedures || [])
+        .filter((p) => p.source === 'procedure')
+        .map((p) => ({
+          id: p.id,
+          name: p.name,
+          feeETB: p.feeETB,
+          toothNumber: p.toothNumber,
+        }));
+      setSelectedAddons(restoredAddons);
+      setSelectedProcedures(restoredProcs);
+      setActiveRxList(sess.prescriptions || currentApt.patientChart?.prescriptions || []);
+      setDoctorNotes(sess.clinicalNotes || currentApt.notes || '');
+      if (sess.recallMonths) setRecallMonths(sess.recallMonths);
+    } else {
+      setSelectedAddons([]);
+      setSelectedProcedures([]);
+      setActiveRxList(currentApt.patientChart?.prescriptions || []);
+      setDoctorNotes(currentApt.notes || currentApt.patientChart?.chiefComplaint || '');
+    }
+  }, [currentApt]);
 
   const showSmsBanner = (message: string, subtext: string) => {
     if (smsToastTimer.current) clearTimeout(smsToastTimer.current);
@@ -655,6 +704,101 @@ export default function DoctorChairsidePage() {
   const depositPaidETB = currentApt ? currentApt.depositPaidETB : 0;
   const netDueETB = Math.max(0, grandTotalETB - depositPaidETB);
 
+  // Build unified snapshot of all selected treatments for Send to Reception / Send To Referral
+  const sessionProceduresSnapshot: SessionProcedureSnapshot[] = useMemo(() => {
+    const list: SessionProcedureSnapshot[] = [];
+    selectedAddons.forEach((a) => {
+      list.push({
+        id: a.id,
+        name: a.nameEn,
+        category: a.category,
+        feeETB: a.priceETB,
+        source: 'addon',
+      });
+    });
+    selectedProcedures.forEach((p) => {
+      list.push({
+        id: p.id,
+        name: p.name,
+        toothNumber: p.toothNumber,
+        feeETB: p.feeETB,
+        source: 'procedure',
+      });
+    });
+    if (matchingPlan?.procedures?.length) {
+      matchingPlan.procedures.forEach((mp) => {
+        if (!list.some((item) => item.name === mp.name)) {
+          list.push({
+            id: mp.id,
+            name: mp.name,
+            category: mp.category,
+            toothNumber: mp.toothNumber,
+            feeETB: mp.feeETB,
+            source: 'plan',
+          });
+        }
+      });
+    }
+    if (list.length === 0 && currentApt) {
+      list.push({
+        id: currentApt.serviceId || `srv-${currentApt.id}`,
+        name: currentApt.serviceName || 'Clinical Consultation & Treatment',
+        feeETB: currentApt.totalDueETB || 0,
+        source: 'service',
+      });
+    }
+    return list;
+  }, [selectedAddons, selectedProcedures, matchingPlan, currentApt]);
+
+  const effectiveSessionTotalETB = useMemo(() => {
+    const planOnlySum =
+      matchingPlan?.procedures
+        ?.filter((mp) => !selectedProcedures.some((sp) => sp.name === mp.name))
+        .reduce((s, mp) => s + (mp.feeETB || 0), 0) || 0;
+    return Math.max(grandTotalETB, baseScheduledFee + addonsTotal + proceduresTotal + planOnlySum);
+  }, [grandTotalETB, baseScheduledFee, addonsTotal, proceduresTotal, matchingPlan, selectedProcedures]);
+
+  const handleSendToReception = () => {
+    if (!currentApt) return;
+    if (isOwner) {
+      sinnaStore.toastWarning('Action Restricted', 'Owner audit mode: Clinical actions are restricted to attending doctors.');
+      return;
+    }
+    sinnaStore.sendToReceptionForPayment(currentApt.id, {
+      selectedProcedures: sessionProceduresSnapshot,
+      selectedAddonIds: selectedAddons.map((a) => a.id),
+      prescriptions: activeRxList,
+      clinicalNotes: doctorNotes,
+      recallMonths,
+      totalAmountETB: effectiveSessionTotalETB,
+      doctorId: activeDoctor?.id || selectedDoctorId,
+      doctorName: activeDoctor?.name || 'Dr. Senait Tadesse',
+    });
+    setActivePatientId(null);
+  };
+
+  const handleConfirmSpecialistReferral = (targetDoctor: Doctor, handoffNote: string) => {
+    if (!currentApt) return;
+    if (isOwner) {
+      sinnaStore.toastWarning('Action Restricted', 'Owner audit mode: Specialist referrals are restricted to attending doctors.');
+      return;
+    }
+    sinnaStore.referTreatmentToDoctor(currentApt.id, {
+      toDoctorId: targetDoctor.id,
+      toDoctorName: targetDoctor.name,
+      toDoctorSpecialty: targetDoctor.specialty,
+      selectedProcedures: sessionProceduresSnapshot,
+      selectedAddonIds: selectedAddons.map((a) => a.id),
+      prescriptions: activeRxList,
+      clinicalNotes: doctorNotes,
+      handoffNote,
+      totalAmountETB: effectiveSessionTotalETB,
+      fromDoctorId: activeDoctor?.id || selectedDoctorId,
+      fromDoctorName: activeDoctor?.name || 'Dr. Senait Tadesse',
+    });
+    setActivePatientId(null);
+  };
+
   // Check if patient has Penicillin allergy
   const hasPenicillinAllergy = useMemo(() => {
     if (!currentApt) return false;
@@ -722,27 +866,35 @@ export default function DoctorChairsidePage() {
 
         {/* Doctor Switcher & Chair Indicator */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 text-xs shadow-2xs">
-            <User className="w-3.5 h-3.5 text-slate-400" />
-            <select
-              aria-label="Select Doctor"
-              value={selectedDoctorId}
-              onChange={(e) => setSelectedDoctorId(e.target.value)}
-              className="font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer"
-            >
-              {clinic.doctors.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.name} · {d.specialty || 'Lead Surgeon'}
-                </option>
-              ))}
-            </select>
-          </div>
+          <DoctorSwitcherPill
+            doctors={clinic.doctors}
+            activeDoctorId={selectedDoctorId}
+          />
 
           {currentApt ? (
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Chair #{currentApt.chairNumber || 1}: {currentApt.patientName}</span>
-            </div>
+            currentApt.status === 'waiting_for_payment' ? (
+              <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border shadow-2xs ${
+                currentApt.treatmentSession?.status === 'payment_confirmed'
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                  : 'bg-amber-50 text-amber-800 border-amber-200'
+              }`}>
+                <span className={`w-2 h-2 rounded-full ${
+                  currentApt.treatmentSession?.status === 'payment_confirmed'
+                    ? 'bg-emerald-500 animate-pulse'
+                    : 'bg-amber-500 animate-pulse'
+                }`} />
+                <span>
+                  {currentApt.treatmentSession?.status === 'payment_confirmed'
+                    ? `Paid · Resume: ${currentApt.patientName}`
+                    : `Waiting for Payment: ${currentApt.patientName}`}
+                </span>
+              </div>
+            ) : (
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Chair #{currentApt.chairNumber || 1}: {currentApt.patientName}</span>
+              </div>
+            )
           ) : (
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-medium border border-slate-200">
               <span>No Patient in Chair</span>
@@ -792,6 +944,17 @@ export default function DoctorChairsidePage() {
           </Link>
         </div>
       )}
+
+      {/* Waiting for Payment / Payment Confirmed / Specialist Referral Queues */}
+      <DoctorSessionQueues
+        appointments={appointments}
+        activeDoctorId={selectedDoctorId}
+        activeDoctorName={activeDoctor?.name || 'Dr. Senait Tadesse'}
+        isOwner={isOwner}
+        onResumeSuccess={(aptId) => setActivePatientId(aptId)}
+        onAcceptReferralSuccess={(aptId) => setActivePatientId(aptId)}
+        onOpenPatient={(aptId) => setActivePatientId(aptId)}
+      />
 
       {/* =========================================================================
           3. MAIN CLINICAL WORKSPACE
@@ -1263,14 +1426,59 @@ export default function DoctorChairsidePage() {
                   </div>
                 </div>
 
-                {/* Dispatch & SMS Actions */}
+                {/* Dispatch, Payment Hold & Specialist Referral Actions */}
                 <div className="pt-3 space-y-2">
+                  {/* Pre-treatment Payment & Specialist Referral Row */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      disabled={isOwner || currentApt.status === 'waiting_for_payment'}
+                      onClick={handleSendToReception}
+                      className={`py-2 px-2.5 rounded-xl font-bold text-xs shadow-2xs transition-all flex items-center justify-center gap-1.5 border ${
+                        isOwner || currentApt.status === 'waiting_for_payment'
+                          ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
+                          : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 active:scale-98'
+                      }`}
+                      title="Send patient to reception to complete payment while keeping this session open"
+                    >
+                      <CreditCard className="w-3.5 h-3.5 shrink-0" />
+                      <span>Send to Reception</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isOwner}
+                      onClick={() => setReferralModalOpen(true)}
+                      className={`py-2 px-2.5 rounded-xl font-bold text-xs shadow-2xs transition-all flex items-center justify-center gap-1.5 border ${
+                        isOwner
+                          ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
+                          : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-200 active:scale-98'
+                      }`}
+                      title="Forward selected treatment(s) and patient record to another specialist doctor"
+                    >
+                      <Send className="w-3.5 h-3.5 shrink-0" />
+                      <span>Send To</span>
+                    </button>
+                  </div>
+
+                  {currentApt.status === 'waiting_for_payment' && currentApt.treatmentSession?.status === 'payment_confirmed' && (
+                    <button
+                      type="button"
+                      disabled={isOwner}
+                      onClick={() => sinnaStore.resumeTreatmentSession(currentApt.id)}
+                      className="w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition-all flex items-center justify-center gap-2 active:scale-98"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                      <span>Payment Confirmed · Resume Treatment</span>
+                    </button>
+                  )}
+
                   <button
                     type="button"
-                    disabled={isOwner}
+                    disabled={isOwner || currentApt.status === 'waiting_for_payment'}
                     onClick={handleFinishEncounter}
                     className={`w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-2xs transition-all flex items-center justify-center gap-2 ${
-                      isOwner
+                      isOwner || currentApt.status === 'waiting_for_payment'
                         ? 'bg-slate-300 text-slate-500 cursor-not-allowed opacity-60'
                         : 'bg-emerald-600 hover:bg-emerald-700 text-white active:scale-98'
                     }`}
@@ -1658,6 +1866,20 @@ export default function DoctorChairsidePage() {
       )}
 
 
+      {currentApt && (
+        <DoctorReferralModal
+          isOpen={referralModalOpen}
+          onClose={() => setReferralModalOpen(false)}
+          patientName={currentApt.patientName}
+          patientMrn={currentApt.patientChart?.medicalRecordNumber || currentApt.patientChart?.cardNo}
+          currentDoctorId={activeDoctor?.id || selectedDoctorId}
+          currentDoctorName={activeDoctor?.name || 'Dr. Senait Tadesse'}
+          doctors={clinic.doctors}
+          chairs={chairs}
+          selectedProcedures={sessionProceduresSnapshot}
+          onConfirmReferral={handleConfirmSpecialistReferral}
+        />
+      )}
     </div>
   );
 }

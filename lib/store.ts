@@ -22,7 +22,11 @@ import {
   ClinicalToast,
   ClinicalToastType,
   ChairSeatingRequest,
-  EthiopianPatientChart
+  EthiopianPatientChart,
+  TreatmentSession,
+  SessionProcedureSnapshot,
+  EthiopianPrescription,
+  TreatmentSessionEvent
 } from './types';
 import { 
   INITIAL_CLINICS, 
@@ -64,6 +68,7 @@ export const DEFAULT_USERS: Record<string, UserProfile> = {
 export interface SinnaState {
   activeClinicSlug: string;
   activePersona: 'patient' | 'reception' | 'doctor' | 'manager';
+  activeDoctorId: string;
   currentUser: UserProfile;
   clinics: Record<string, Clinic>;
   appointments: Appointment[];
@@ -93,6 +98,7 @@ const getInitialState = (): SinnaState => {
         const parsed = JSON.parse(saved);
         return {
           ...parsed,
+          activeDoctorId: parsed.activeDoctorId || 'doc-senait',
           currentUser: parsed.currentUser || DEFAULT_USERS.reception,
           clinics: parsed.clinics && Object.keys(parsed.clinics).length > 0 ? parsed.clinics : INITIAL_CLINICS,
           chairs: Array.isArray(parsed.chairs) && parsed.chairs.length > 0 ? parsed.chairs : INITIAL_OPERATORY_CHAIRS,
@@ -116,6 +122,7 @@ const getInitialState = (): SinnaState => {
   return {
     activeClinicSlug: 'bole-dental',
     activePersona: 'reception',
+    activeDoctorId: 'doc-senait',
     currentUser: DEFAULT_USERS.reception,
     clinics: INITIAL_CLINICS,
     appointments: INITIAL_APPOINTMENTS,
@@ -195,6 +202,7 @@ function emitChange() {
 const INITIAL_SERVER_SNAPSHOT: SinnaState = {
   activeClinicSlug: 'bole-dental',
   activePersona: 'reception',
+  activeDoctorId: 'doc-senait',
   currentUser: DEFAULT_USERS.reception,
   clinics: INITIAL_CLINICS,
   appointments: INITIAL_APPOINTMENTS,
@@ -228,6 +236,52 @@ export function isChairBusy(chairNum: number, ignoreAppointmentId?: string): { b
     };
   }
   return { busy: false };
+}
+
+function resolveDoctorIdByName(doctorName?: string): string {
+  const name = (doctorName || '').toLowerCase();
+  if (name.includes('senait')) return 'doc-senait';
+  if (name.includes('dawit')) return 'doc-dawit';
+  if (name.includes('brook')) return 'doc-brook';
+  if (name.includes('meron')) return 'doc-meron';
+  const activeClinic = currentState.clinics[currentState.activeClinicSlug] || Object.values(currentState.clinics)[0];
+  const matched = activeClinic?.doctors?.find((d) => d.name.toLowerCase() === name);
+  return matched?.id || 'doc-senait';
+}
+
+function resolveDoctorCode(doctorName?: string): string {
+  const cleaned = (doctorName || 'Dr. Senait Tadesse').replace(/^dr\.?\s*/i, '').trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  return cleaned.slice(0, 2).toUpperCase() || 'ST';
+}
+
+function resolvePreferredChair(doctorId?: string, doctorName?: string): number {
+  const id = (doctorId || '').toLowerCase();
+  const name = (doctorName || '').toLowerCase();
+  if (id === 'doc-senait' || name.includes('senait')) return 1;
+  if (id === 'doc-dawit' || name.includes('dawit')) return 2;
+  if (id === 'doc-brook' || id === 'doc-meron' || name.includes('brook') || name.includes('meron')) return 3;
+  return 1;
+}
+
+function findOpenChairNumber(preferredChair: number, ignoreAppointmentId?: string): number | null {
+  if (!isChairBusy(preferredChair, ignoreAppointmentId).busy) return preferredChair;
+  const openChair = currentState.chairs.find((c) => !isChairBusy(c.chairNumber, ignoreAppointmentId).busy);
+  return openChair ? openChair.chairNumber : null;
+}
+
+function matchTreatmentPlanForAppointment(
+  plan: TreatmentPlan,
+  apt?: Appointment | null
+): boolean {
+  if (!apt) return false;
+  return Boolean(
+    plan.patientId === apt.id ||
+      plan.id === apt.id ||
+      (apt.patientChart?.cardNo && plan.patientId === apt.patientChart.cardNo) ||
+      (plan.patientName && apt.patientName && plan.patientName.toLowerCase() === apt.patientName.toLowerCase())
+  );
 }
 
 export const sinnaStore = {
@@ -350,6 +404,14 @@ export const sinnaStore = {
     emitChange();
   },
 
+  setActiveDoctor(doctorId: string) {
+    currentState = {
+      ...currentState,
+      activeDoctorId: doctorId || 'doc-senait',
+    };
+    emitChange();
+  },
+
   switchRole(role: 'reception' | 'doctor' | 'admin') {
     const user = DEFAULT_USERS[role] || DEFAULT_USERS.reception;
     const persona = role === 'admin' ? 'manager' : role;
@@ -379,6 +441,7 @@ export const sinnaStore = {
     currentState = {
       activeClinicSlug: 'bole-dental',
       activePersona: 'reception',
+      activeDoctorId: 'doc-senait',
       currentUser: DEFAULT_USERS.reception,
       clinics: INITIAL_CLINICS,
       appointments: INITIAL_APPOINTMENTS,
@@ -581,7 +644,7 @@ export const sinnaStore = {
           ? {
               ...apt,
               doctorName,
-              doctorId: doctorName.includes('Senait') ? 'doc-senait' : 'doc-dawit',
+              doctorId: resolveDoctorIdByName(doctorName),
               chairNumber,
             }
           : apt
@@ -709,24 +772,65 @@ export const sinnaStore = {
         ? matchingPlan.procedures.map((p) => p.name).join(' · ')
         : (apt?.serviceName || 'Clinical Treatment Encounter');
 
+    const alreadyPaid = apt?.depositPaidETB || 0;
+    const isAlreadySettled = alreadyPaid >= calculatedTotalDue && alreadyPaid > 0;
+    const nowIso = new Date().toISOString();
+
     currentState = {
       ...currentState,
-      appointments: currentState.appointments.map((a) =>
-        a.id === appointmentId
+      appointments: currentState.appointments.map((a) => {
+        if (a.id !== appointmentId) return a;
+        const nextSession: TreatmentSession | undefined = a.treatmentSession
           ? {
-              ...a,
-              status: 'completed' as AppointmentStatus,
-              seatingStatus: 'sent_to_cashier' as any,
-              completedAt: new Date().toISOString(),
-              serviceName: serviceDisplay,
-              notes: params?.notes
-                ? `${a.notes || ''}\n${params.notes}\n[Staged Treatment Plan Total: ${calculatedTotalDue.toLocaleString()} ETB]`.trim()
-                : a.notes,
-              totalDueETB: calculatedTotalDue,
-              recallMonths: params?.recallMonths || a.recallMonths || 6,
+              ...a.treatmentSession,
+              status: 'completed',
+              totalSessionFeeETB: calculatedTotalDue,
+              lastUpdatedAt: nowIso,
+              referral: a.treatmentSession.referral
+                ? { ...a.treatmentSession.referral, status: 'completed' }
+                : undefined,
+              history: [
+                ...a.treatmentSession.history,
+                {
+                  id: `evt-${Date.now()}`,
+                  action: 'completed',
+                  actorName: a.treatmentSession.activeDoctorName || a.doctorName || 'Doctor',
+                  detail: isAlreadySettled
+                    ? `Treatment completed (${calculatedTotalDue.toLocaleString()} ETB already settled).`
+                    : `Treatment completed (${calculatedTotalDue.toLocaleString()} ETB). Sent to cashier.`,
+                  timestamp: nowIso,
+                },
+              ],
             }
-          : a
-      ),
+          : undefined;
+
+        return {
+          ...a,
+          status: 'completed' as AppointmentStatus,
+          seatingStatus: (isAlreadySettled ? 'settled_at_cashier' : 'sent_to_cashier') as any,
+          cashierSettled: isAlreadySettled,
+          paymentStatus: (isAlreadySettled ? 'fully_paid' : alreadyPaid > 0 ? 'deposit_paid' : 'none') as PaymentStatus,
+          completedAt: nowIso,
+          serviceName: serviceDisplay,
+          notes: params?.notes
+            ? `${a.notes || ''}\n${params.notes}\n[Staged Treatment Plan Total: ${calculatedTotalDue.toLocaleString()} ETB]`.trim()
+            : a.notes,
+          totalDueETB: calculatedTotalDue,
+          recallMonths: params?.recallMonths || a.recallMonths || 6,
+          treatmentSession: nextSession,
+        };
+      }),
+      treatmentPlans: isAlreadySettled && currentState.treatmentPlans
+        ? currentState.treatmentPlans.map((plan) => {
+            if (!matchTreatmentPlanForAppointment(plan, apt)) return plan;
+            return {
+              ...plan,
+              status: 'closed' as const,
+              quoteStatus: 'accepted' as const,
+              procedures: plan.procedures.map((proc) => ({ ...proc, status: 'completed' as const })),
+            };
+          })
+        : currentState.treatmentPlans,
       chairs: currentState.chairs.map((chair) =>
         chair.chairNumber === chairNum || chair.currentAppointmentId === appointmentId
           ? {
@@ -742,9 +846,474 @@ export const sinnaStore = {
     };
     emitChange();
     this.toastSuccess(
-      'Sent to Cashier Desk',
-      `${patientName} (${calculatedTotalDue.toLocaleString()} ETB) finished in Chair ${chairNum}. Transferred to reception for cashier checkout.`
+      isAlreadySettled ? 'Treatment Completed' : 'Sent to Cashier Desk',
+      isAlreadySettled
+        ? `${patientName}'s visit is finished in Chair ${chairNum}. All fees (${alreadyPaid.toLocaleString()} ETB) were already settled.`
+        : `${patientName} (${Math.max(0, calculatedTotalDue - alreadyPaid).toLocaleString()} ETB due) finished in Chair ${chairNum}. Transferred to reception for cashier checkout.`
     );
+  },
+
+  saveTreatmentSessionDraft(
+    appointmentId: string,
+    draft: {
+      selectedProcedures?: SessionProcedureSnapshot[];
+      selectedAddonIds?: string[];
+      prescriptions?: EthiopianPrescription[];
+      clinicalNotes?: string;
+      recallMonths?: number;
+      totalSessionFeeETB?: number;
+    }
+  ) {
+    const nowIso = new Date().toISOString();
+    currentState = {
+      ...currentState,
+      appointments: currentState.appointments.map((a) => {
+        if (a.id !== appointmentId) return a;
+        const existing = a.treatmentSession;
+        const nextSession: TreatmentSession = {
+          id: existing?.id || `SES-${a.id}`,
+          appointmentId: a.id,
+          status: existing?.status || 'active',
+          originalDoctorId: existing?.originalDoctorId || a.doctorId || 'doc-senait',
+          originalDoctorName: existing?.originalDoctorName || a.doctorName || 'Dr. Senait Tadesse',
+          activeDoctorId: existing?.activeDoctorId || a.doctorId || 'doc-senait',
+          activeDoctorName: existing?.activeDoctorName || a.doctorName || 'Dr. Senait Tadesse',
+          selectedProcedures: draft.selectedProcedures ?? existing?.selectedProcedures ?? [],
+          selectedAddonIds: draft.selectedAddonIds ?? existing?.selectedAddonIds ?? [],
+          prescriptions: draft.prescriptions ?? existing?.prescriptions ?? a.patientChart?.prescriptions ?? [],
+          clinicalNotes: draft.clinicalNotes ?? existing?.clinicalNotes ?? a.notes ?? '',
+          recallMonths: draft.recallMonths ?? existing?.recallMonths ?? a.recallMonths ?? 6,
+          totalSessionFeeETB: draft.totalSessionFeeETB ?? existing?.totalSessionFeeETB ?? a.totalDueETB ?? 0,
+          paidBeforeResumeETB: existing?.paidBeforeResumeETB ?? a.depositPaidETB ?? 0,
+          sentToReceptionAt: existing?.sentToReceptionAt,
+          paymentConfirmedAt: existing?.paymentConfirmedAt,
+          resumedAt: existing?.resumedAt,
+          lastUpdatedAt: nowIso,
+          referral: existing?.referral,
+          history: existing?.history || [
+            {
+              id: `evt-init-${Date.now()}`,
+              action: 'started',
+              actorName: a.doctorName || 'Dr. Senait Tadesse',
+              detail: 'Treatment session opened.',
+              timestamp: nowIso,
+            },
+          ],
+        };
+        return {
+          ...a,
+          treatmentSession: nextSession,
+        };
+      }),
+    };
+    emitChange();
+  },
+
+  sendToReceptionForPayment(
+    appointmentId: string,
+    payload: {
+      selectedProcedures: SessionProcedureSnapshot[];
+      selectedAddonIds?: string[];
+      prescriptions?: EthiopianPrescription[];
+      clinicalNotes?: string;
+      recallMonths?: number;
+      totalAmountETB: number;
+      doctorId?: string;
+      doctorName?: string;
+    }
+  ) {
+    if (isOwnerState()) {
+      this.toastInfo(
+        'Owner Oversight Mode',
+        'Sending patients to reception for payment is reserved for active clinicians.'
+      );
+      return;
+    }
+    const apt = currentState.appointments.find((a) => a.id === appointmentId);
+    if (!apt) return;
+
+    const nowIso = new Date().toISOString();
+    const docId = payload.doctorId || apt.treatmentSession?.activeDoctorId || apt.doctorId || 'doc-senait';
+    const docName = payload.doctorName || apt.treatmentSession?.activeDoctorName || apt.doctorName || 'Dr. Senait Tadesse';
+    const origDocId = apt.treatmentSession?.originalDoctorId || docId;
+    const origDocName = apt.treatmentSession?.originalDoctorName || docName;
+
+    const effectiveTotal = Math.max(payload.totalAmountETB, apt.totalDueETB || 0, 300);
+    const remainingDue = Math.max(0, effectiveTotal - (apt.depositPaidETB || 0));
+    const procedureSummary =
+      payload.selectedProcedures.length > 0
+        ? payload.selectedProcedures.map((p) => p.name).join(' · ')
+        : apt.serviceName;
+
+    const evt: TreatmentSessionEvent = {
+      id: `evt-pay-${Date.now()}`,
+      action: 'sent_to_reception',
+      actorName: docName,
+      detail: `Sent to reception for pre-treatment payment (${remainingDue.toLocaleString()} ETB due). Session paused.`,
+      timestamp: nowIso,
+    };
+
+    currentState = {
+      ...currentState,
+      appointments: currentState.appointments.map((a) => {
+        if (a.id !== appointmentId) return a;
+        const existing = a.treatmentSession;
+        const nextSession: TreatmentSession = {
+          id: existing?.id || `SES-${a.id}`,
+          appointmentId: a.id,
+          status: 'waiting_for_payment',
+          originalDoctorId: origDocId,
+          originalDoctorName: origDocName,
+          activeDoctorId: docId,
+          activeDoctorName: docName,
+          selectedProcedures: payload.selectedProcedures,
+          selectedAddonIds: payload.selectedAddonIds ?? existing?.selectedAddonIds ?? [],
+          prescriptions: payload.prescriptions ?? existing?.prescriptions ?? a.patientChart?.prescriptions ?? [],
+          clinicalNotes: payload.clinicalNotes ?? existing?.clinicalNotes ?? a.notes ?? '',
+          recallMonths: payload.recallMonths ?? existing?.recallMonths ?? a.recallMonths ?? 6,
+          totalSessionFeeETB: effectiveTotal,
+          paidBeforeResumeETB: a.depositPaidETB || 0,
+          sentToReceptionAt: nowIso,
+          paymentConfirmedAt: undefined,
+          resumedAt: existing?.resumedAt,
+          lastUpdatedAt: nowIso,
+          referral: existing?.referral,
+          history: [...(existing?.history || []), evt],
+        };
+
+        return {
+          ...a,
+          status: 'waiting_for_payment' as AppointmentStatus,
+          seatingStatus: 'sent_to_cashier' as any,
+          cashierSettled: false,
+          serviceName: procedureSummary || a.serviceName,
+          totalDueETB: effectiveTotal,
+          notes: payload.clinicalNotes ?? a.notes,
+          recallMonths: payload.recallMonths ?? a.recallMonths,
+          patientChart: a.patientChart && payload.prescriptions
+            ? { ...a.patientChart, prescriptions: payload.prescriptions }
+            : a.patientChart,
+          treatmentSession: nextSession,
+        };
+      }),
+      chairs: currentState.chairs.map((chair) =>
+        chair.currentAppointmentId === appointmentId || (apt.chairNumber && chair.chairNumber === apt.chairNumber)
+          ? {
+              ...chair,
+              status: 'available' as const,
+              currentAppointmentId: undefined,
+              currentPatientName: undefined,
+              currentDoctorName: undefined,
+              occupiedSince: undefined,
+            }
+          : chair
+      ),
+    };
+    emitChange();
+    this.toastInfo(
+      'Waiting for Payment',
+      `${apt.patientName} sent to reception (${remainingDue.toLocaleString()} ETB due). Chair released; treatment session preserved to resume after payment.`
+    );
+  },
+
+  resumeTreatmentSession(appointmentId: string, preferredChairNumber?: number): boolean {
+    if (isOwnerState()) {
+      this.toastInfo('Owner Oversight Mode', 'Resuming clinical treatment is restricted to attending doctors.');
+      return false;
+    }
+    const apt = currentState.appointments.find((a) => a.id === appointmentId);
+    if (!apt) return false;
+
+    const origDocId = apt.treatmentSession?.originalDoctorId || apt.doctorId || 'doc-senait';
+    const origDocName = apt.treatmentSession?.originalDoctorName || apt.doctorName || 'Dr. Senait Tadesse';
+    const preferred = preferredChairNumber || resolvePreferredChair(origDocId, origDocName);
+    const targetChair = findOpenChairNumber(preferred, appointmentId);
+
+    if (!targetChair) {
+      this.toastWarning(
+        'All Operatory Chairs Busy',
+        `Cannot resume ${apt.patientName} right now because all operatory chairs are currently occupied.`
+      );
+      return false;
+    }
+
+    const nowIso = new Date().toISOString();
+    const evt: TreatmentSessionEvent = {
+      id: `evt-res-${Date.now()}`,
+      action: 'resumed',
+      actorName: origDocName,
+      detail: `Patient returned after payment confirmation. Session resumed in Chair ${targetChair}.`,
+      timestamp: nowIso,
+    };
+
+    currentState = {
+      ...currentState,
+      appointments: currentState.appointments.map((a) => {
+        if (a.id !== appointmentId) return a;
+        const existing = a.treatmentSession;
+        const nextSession: TreatmentSession | undefined = existing
+          ? {
+              ...existing,
+              status: 'active',
+              activeDoctorId: origDocId,
+              activeDoctorName: origDocName,
+              resumedAt: nowIso,
+              lastUpdatedAt: nowIso,
+              history: [...existing.history, evt],
+            }
+          : undefined;
+        return {
+          ...a,
+          status: 'in_progress' as AppointmentStatus,
+          seatingStatus: 'accepted' as const,
+          chairNumber: targetChair,
+          doctorId: origDocId,
+          doctorName: origDocName,
+          treatmentSession: nextSession,
+        };
+      }),
+      chairs: currentState.chairs.map((chair) =>
+        chair.chairNumber === targetChair
+          ? {
+              ...chair,
+              status: 'occupied' as const,
+              currentAppointmentId: appointmentId,
+              currentPatientName: apt.patientName,
+              currentDoctorName: origDocName,
+              occupiedSince: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            }
+          : chair
+      ),
+    };
+    emitChange();
+    this.toastSuccess(
+      'Treatment Session Resumed',
+      `${apt.patientName} seated in Chair ${targetChair} with ${origDocName}. Previous treatment selections restored.`
+    );
+    return true;
+  },
+
+  referTreatmentToDoctor(
+    appointmentId: string,
+    payload: {
+      toDoctorId: string;
+      toDoctorName: string;
+      toDoctorSpecialty?: string;
+      selectedProcedures: SessionProcedureSnapshot[];
+      selectedAddonIds?: string[];
+      prescriptions?: EthiopianPrescription[];
+      clinicalNotes?: string;
+      handoffNote?: string;
+      totalAmountETB: number;
+      fromDoctorId?: string;
+      fromDoctorName?: string;
+    }
+  ) {
+    if (isOwnerState()) {
+      this.toastInfo('Owner Oversight Mode', 'Clinical specialist referrals are restricted to attending doctors.');
+      return;
+    }
+    const apt = currentState.appointments.find((a) => a.id === appointmentId);
+    if (!apt) return;
+
+    const nowIso = new Date().toISOString();
+    const fromDocId = payload.fromDoctorId || apt.treatmentSession?.activeDoctorId || apt.doctorId || 'doc-senait';
+    const fromDocName = payload.fromDoctorName || apt.treatmentSession?.activeDoctorName || apt.doctorName || 'Dr. Senait Tadesse';
+    const targetChair = resolvePreferredChair(payload.toDoctorId, payload.toDoctorName);
+    const targetDocCode = resolveDoctorCode(payload.toDoctorName);
+
+    const referralId = `REF-${Date.now().toString().slice(-5)}`;
+    const evt: TreatmentSessionEvent = {
+      id: `evt-ref-${Date.now()}`,
+      action: 'referred_to_doctor',
+      actorName: fromDocName,
+      detail: `Referred to ${payload.toDoctorName} (${payload.toDoctorSpecialty || 'Specialist'}) with ${payload.selectedProcedures.length} selected treatment(s).`,
+      timestamp: nowIso,
+    };
+
+    const effectiveTotal = Math.max(payload.totalAmountETB, apt.totalDueETB || 0);
+    const procedureSummary =
+      payload.selectedProcedures.length > 0
+        ? payload.selectedProcedures.map((p) => p.name).join(' · ')
+        : apt.serviceName;
+
+    currentState = {
+      ...currentState,
+      appointments: currentState.appointments.map((a) => {
+        if (a.id !== appointmentId) return a;
+        const existing = a.treatmentSession;
+        const nextSession: TreatmentSession = {
+          id: existing?.id || `SES-${a.id}`,
+          appointmentId: a.id,
+          status: 'referred',
+          originalDoctorId: fromDocId,
+          originalDoctorName: fromDocName,
+          activeDoctorId: payload.toDoctorId,
+          activeDoctorName: payload.toDoctorName,
+          selectedProcedures: payload.selectedProcedures,
+          selectedAddonIds: payload.selectedAddonIds ?? existing?.selectedAddonIds ?? [],
+          prescriptions: payload.prescriptions ?? existing?.prescriptions ?? a.patientChart?.prescriptions ?? [],
+          clinicalNotes: payload.clinicalNotes ?? existing?.clinicalNotes ?? a.notes ?? '',
+          recallMonths: existing?.recallMonths ?? a.recallMonths ?? 6,
+          totalSessionFeeETB: effectiveTotal,
+          paidBeforeResumeETB: existing?.paidBeforeResumeETB ?? a.depositPaidETB ?? 0,
+          sentToReceptionAt: existing?.sentToReceptionAt,
+          paymentConfirmedAt: existing?.paymentConfirmedAt,
+          resumedAt: existing?.resumedAt,
+          lastUpdatedAt: nowIso,
+          referral: {
+            id: referralId,
+            fromDoctorId: fromDocId,
+            fromDoctorName: fromDocName,
+            toDoctorId: payload.toDoctorId,
+            toDoctorName: payload.toDoctorName,
+            toDoctorSpecialty: payload.toDoctorSpecialty,
+            procedures: payload.selectedProcedures,
+            handoffNote: payload.handoffNote?.trim() || undefined,
+            referredAt: nowIso,
+            status: 'pending',
+          },
+          history: [...(existing?.history || []), evt],
+        };
+
+        return {
+          ...a,
+          doctorId: payload.toDoctorId,
+          doctorName: payload.toDoctorName,
+          chairNumber: targetChair,
+          status: 'checked_in' as AppointmentStatus,
+          seatingStatus: 'none' as const,
+          serviceName: procedureSummary || a.serviceName,
+          totalDueETB: effectiveTotal,
+          notes: payload.handoffNote
+            ? `${a.notes || ''}\n[Referred ${fromDocName} -> ${payload.toDoctorName}: ${payload.handoffNote}]`.trim()
+            : a.notes,
+          patientChart: a.patientChart && payload.prescriptions
+            ? { ...a.patientChart, prescriptions: payload.prescriptions }
+            : a.patientChart,
+          treatmentSession: nextSession,
+        };
+      }),
+      treatmentPlans: currentState.treatmentPlans?.map((plan) => {
+        if (!matchTreatmentPlanForAppointment(plan, apt)) return plan;
+        return {
+          ...plan,
+          procedures: plan.procedures.map((proc) =>
+            proc.status === 'pending' ? { ...proc, assignedDoctorCode: targetDocCode } : proc
+          ),
+          clinicalNotes: [
+            {
+              id: `note-ref-${Date.now()}`,
+              authorCode: resolveDoctorCode(fromDocName),
+              authorName: fromDocName,
+              type: 'plan' as const,
+              content: `Referred to ${payload.toDoctorName} (${payload.toDoctorSpecialty || 'Specialist'}).${payload.handoffNote ? ` Note: ${payload.handoffNote}` : ''}`,
+              createdAt: new Date().toLocaleString([], { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+            },
+            ...plan.clinicalNotes,
+          ],
+          updatedAt: nowIso,
+        };
+      }),
+      chairs: currentState.chairs.map((chair) =>
+        chair.currentAppointmentId === appointmentId || (apt.chairNumber && chair.chairNumber === apt.chairNumber)
+          ? {
+              ...chair,
+              status: 'available' as const,
+              currentAppointmentId: undefined,
+              currentPatientName: undefined,
+              currentDoctorName: undefined,
+              occupiedSince: undefined,
+            }
+          : chair
+      ),
+    };
+    emitChange();
+    this.toastSuccess(
+      `Referred to ${payload.toDoctorName}`,
+      `${apt.patientName} and ${payload.selectedProcedures.length} treatment(s) forwarded to ${payload.toDoctorName}.`
+    );
+  },
+
+  acceptReferredTreatment(appointmentId: string, preferredChairNumber?: number): boolean {
+    if (isOwnerState()) {
+      this.toastInfo('Owner Oversight Mode', 'Accepting specialist referrals is restricted to attending doctors.');
+      return false;
+    }
+    const apt = currentState.appointments.find((a) => a.id === appointmentId);
+    if (!apt) return false;
+
+    const toDocId = apt.treatmentSession?.activeDoctorId || apt.doctorId || 'doc-dawit';
+    const toDocName = apt.treatmentSession?.activeDoctorName || apt.doctorName || 'Dr. Dawit Bekele';
+    const preferred = preferredChairNumber || resolvePreferredChair(toDocId, toDocName);
+    const targetChair = findOpenChairNumber(preferred, appointmentId);
+
+    if (!targetChair) {
+      this.toastWarning(
+        'All Operatory Chairs Busy',
+        `Cannot seat referred patient ${apt.patientName} right now because all operatory chairs are occupied.`
+      );
+      return false;
+    }
+
+    const nowIso = new Date().toISOString();
+    const evt: TreatmentSessionEvent = {
+      id: `evt-acc-${Date.now()}`,
+      action: 'referral_accepted',
+      actorName: toDocName,
+      detail: `Referral accepted by ${toDocName} in Chair ${targetChair}.`,
+      timestamp: nowIso,
+    };
+
+    currentState = {
+      ...currentState,
+      appointments: currentState.appointments.map((a) => {
+        if (a.id !== appointmentId) return a;
+        const existing = a.treatmentSession;
+        const nextSession: TreatmentSession | undefined = existing
+          ? {
+              ...existing,
+              status: 'active',
+              originalDoctorId: toDocId,
+              originalDoctorName: toDocName,
+              activeDoctorId: toDocId,
+              activeDoctorName: toDocName,
+              lastUpdatedAt: nowIso,
+              referral: existing.referral
+                ? { ...existing.referral, status: 'accepted', acceptedAt: nowIso }
+                : undefined,
+              history: [...existing.history, evt],
+            }
+          : undefined;
+        return {
+          ...a,
+          status: 'in_progress' as AppointmentStatus,
+          seatingStatus: 'accepted' as const,
+          chairNumber: targetChair,
+          doctorId: toDocId,
+          doctorName: toDocName,
+          treatmentSession: nextSession,
+        };
+      }),
+      chairs: currentState.chairs.map((chair) =>
+        chair.chairNumber === targetChair
+          ? {
+              ...chair,
+              status: 'occupied' as const,
+              currentAppointmentId: appointmentId,
+              currentPatientName: apt.patientName,
+              currentDoctorName: toDocName,
+              occupiedSince: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            }
+          : chair
+      ),
+    };
+    emitChange();
+    this.toastSuccess(
+      'Referral Accepted · Patient Seated',
+      `${apt.patientName} seated in Chair ${targetChair} with ${toDocName}.`
+    );
+    return true;
   },
 
   completeAppointment(appointmentId: string) {
@@ -844,25 +1413,66 @@ export const sinnaStore = {
       : [notification, ...currentState.notificationHistory];
     const activeNotif = params.skipNotification ? currentState.activeNotification : notification;
 
+    const isWaitingForPaymentSession =
+      targetApt?.status === 'waiting_for_payment' ||
+      targetApt?.treatmentSession?.status === 'waiting_for_payment';
+    const nowIso = new Date().toISOString();
+
     // Dynamically update appointment amounts, status, and related treatment plans
     currentState = {
       ...currentState,
-      appointments: currentState.appointments.map((apt) =>
-        apt.id === appointmentId
-          ? {
-              ...apt,
-              depositPaidETB: newDeposit,
-              totalDueETB: effectiveTotalDue,
-              paymentStatus: (isFullySettled ? 'fully_paid' : 'deposit_paid') as PaymentStatus,
-              receiptNumber: receiptNum,
-              depositMethod: params.method,
-              cashierSettled: true,
-              seatingStatus: 'settled_at_cashier',
-              cashierSettledAt: new Date().toISOString(),
-            }
-          : apt
-      ),
-      treatmentPlans: isFullySettled && currentState.treatmentPlans
+      appointments: currentState.appointments.map((apt) => {
+        if (apt.id !== appointmentId) return apt;
+
+        if (isWaitingForPaymentSession) {
+          const existingSession = apt.treatmentSession;
+          const returnDoctorName = existingSession?.originalDoctorName || apt.doctorName || 'Dr. Senait Tadesse';
+          const evt: TreatmentSessionEvent = {
+            id: `evt-paid-${Date.now()}`,
+            action: 'payment_confirmed',
+            actorName: params.recordedBy,
+            detail: `Payment of ${params.amountPaidETB.toLocaleString()} ETB confirmed (Receipt ${receiptNum}). Patient ready to return to ${returnDoctorName}.`,
+            timestamp: nowIso,
+          };
+          const updatedSession: TreatmentSession | undefined = existingSession
+            ? {
+                ...existingSession,
+                status: 'payment_confirmed',
+                paidBeforeResumeETB: newDeposit,
+                paymentConfirmedAt: nowIso,
+                lastUpdatedAt: nowIso,
+                history: [...existingSession.history, evt],
+              }
+            : undefined;
+
+          return {
+            ...apt,
+            depositPaidETB: newDeposit,
+            totalDueETB: effectiveTotalDue,
+            paymentStatus: (isFullySettled ? 'fully_paid' : 'deposit_paid') as PaymentStatus,
+            receiptNumber: receiptNum,
+            depositMethod: params.method,
+            cashierSettled: isFullySettled,
+            seatingStatus: 'settled_at_cashier',
+            cashierSettledAt: nowIso,
+            status: 'waiting_for_payment' as AppointmentStatus,
+            treatmentSession: updatedSession,
+          };
+        }
+
+        return {
+          ...apt,
+          depositPaidETB: newDeposit,
+          totalDueETB: effectiveTotalDue,
+          paymentStatus: (isFullySettled ? 'fully_paid' : 'deposit_paid') as PaymentStatus,
+          receiptNumber: receiptNum,
+          depositMethod: params.method,
+          cashierSettled: true,
+          seatingStatus: 'settled_at_cashier',
+          cashierSettledAt: nowIso,
+        };
+      }),
+      treatmentPlans: !isWaitingForPaymentSession && isFullySettled && currentState.treatmentPlans
         ? currentState.treatmentPlans.map((plan) => {
             const matches =
               (targetApt && (plan.patientId === targetApt.id || plan.id === targetApt.id)) ||
@@ -883,6 +1493,14 @@ export const sinnaStore = {
     };
 
     emitChange();
+
+    if (isWaitingForPaymentSession && targetApt) {
+      const returnDoc = targetApt.treatmentSession?.originalDoctorName || targetApt.doctorName || 'Doctor';
+      this.toastSuccess(
+        'Payment Confirmed · Return to Doctor',
+        `${targetApt.patientName} paid ${params.amountPaidETB.toLocaleString()} ETB. Patient cleared to return to ${returnDoc} to resume treatment.`
+      );
+    }
   },
 
   addPaymentTransaction(tx: LedgerTransaction) {
@@ -1874,6 +2492,7 @@ export const sinnaStore = {
     currentState = {
       activeClinicSlug: 'bole-dental',
       activePersona: 'reception',
+      activeDoctorId: 'doc-senait',
       currentUser: DEFAULT_USERS.reception,
       clinics: INITIAL_CLINICS,
       appointments: dynamicData.appointments,

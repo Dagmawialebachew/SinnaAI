@@ -27,13 +27,16 @@ import {
   Layers,
   ArrowRight,
   ArrowLeft,
-  ClipboardList
+  ClipboardList,
+  CreditCard,
+  Send
 } from 'lucide-react';
 import { useSinnaStore, sinnaStore, getClinicData } from '@/lib/store';
 import { printTreatmentPlan } from '@/lib/smart-print';
-import { TreatmentPlan, TreatmentPlanStatus, PlanProcedureItem, PlanClinicalNote, ToothStatus } from '@/lib/types';
+import { TreatmentPlan, TreatmentPlanStatus, PlanProcedureItem, PlanClinicalNote, ToothStatus, SessionProcedureSnapshot, Doctor } from '@/lib/types';
 import { TreatmentOdontogramChart } from '@/components/treatment-odontogram-chart';
 import { TreatmentProcedureGrid, ProcedureDefinition } from '@/components/treatment-procedure-grid';
+import { DoctorReferralModal } from '@/components/doctor-referral-modal';
 
 interface AppliedToastState {
   id: string;
@@ -182,6 +185,12 @@ export function TreatmentPlanWorkspace({
   const [noteModalOpen, setNoteModalOpen] = useState(false);
   const [noteInputText, setNoteInputText] = useState('');
   const [notesFilter, setNotesFilter] = useState<'all' | 'plan' | 'treatment' | 'visit'>('all');
+  const [referralModalOpen, setReferralModalOpen] = useState(false);
+
+  const activeDoctor = useMemo(() => {
+    const docId = store.activeDoctorId || 'doc-senait';
+    return clinic.doctors.find((d) => d.id === docId) || clinic.doctors[0];
+  }, [clinic.doctors, store.activeDoctorId]);
 
   // Collapsible / Foldable Cards State
   const [isOdontogramFolded, setIsOdontogramFolded] = useState(false);
@@ -1017,21 +1026,80 @@ export function TreatmentPlanWorkspace({
                       </span>
                     </div>
 
-                    {activeAppointment && activeAppointment.status === 'in_progress' && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          sinnaStore.completeDoctorEncounter(activeAppointment.id, {
-                            finalFeeETB: planTotalETB > 0 ? planTotalETB : activeAppointment.totalDueETB,
-                            notes: `Staged treatment plan: ${procedures.map((p) => p.name).join(', ')}`,
-                          });
-                        }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-xs active:scale-98 transition-all"
-                        title="Complete encounter and send treatment plan monies directly to Cashier Desk"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                        <span>Done → Send to Cashier ({planTotalETB.toLocaleString()} ETB)</span>
-                      </button>
+                    {activeAppointment && (activeAppointment.status === 'in_progress' || activeAppointment.status === 'waiting_for_payment') && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        {activeAppointment.status === 'in_progress' && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const snapshots: SessionProcedureSnapshot[] = procedures.map((p) => ({
+                                  id: p.id,
+                                  name: p.name,
+                                  category: p.category,
+                                  toothNumber: p.toothNumber,
+                                  feeETB: p.feeETB,
+                                  source: 'plan',
+                                }));
+                                sinnaStore.sendToReceptionForPayment(activeAppointment.id, {
+                                  selectedProcedures: snapshots,
+                                  totalAmountETB: planTotalETB > 0 ? planTotalETB : activeAppointment.totalDueETB,
+                                  doctorId: activeDoctor?.id || 'doc-senait',
+                                  doctorName: activeDoctor?.name || 'Dr. Senait Tadesse',
+                                });
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold shadow-2xs active:scale-98 transition-all"
+                              title="Send patient to reception to complete payment while keeping this session open"
+                            >
+                              <CreditCard className="w-3.5 h-3.5 text-amber-700" />
+                              <span>Send to Reception</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => setReferralModalOpen(true)}
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold shadow-2xs active:scale-98 transition-all"
+                              title="Forward selected treatments to another specialist doctor"
+                            >
+                              <Send className="w-3.5 h-3.5 text-blue-600" />
+                              <span>Send To</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                sinnaStore.completeDoctorEncounter(activeAppointment.id, {
+                                  finalFeeETB: planTotalETB > 0 ? planTotalETB : activeAppointment.totalDueETB,
+                                  notes: `Staged treatment plan: ${procedures.map((p) => p.name).join(', ')}`,
+                                });
+                              }}
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-xs active:scale-98 transition-all"
+                              title="Complete encounter and send treatment plan monies directly to Cashier Desk"
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                              <span>Done → Send to Cashier ({planTotalETB.toLocaleString()} ETB)</span>
+                            </button>
+                          </>
+                        )}
+
+                        {activeAppointment.status === 'waiting_for_payment' && (
+                          activeAppointment.treatmentSession?.status === 'payment_confirmed' ? (
+                            <button
+                              type="button"
+                              onClick={() => sinnaStore.resumeTreatmentSession(activeAppointment.id)}
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs active:scale-98 transition-all"
+                            >
+                              <RotateCcw className="w-4 h-4" />
+                              <span>Payment Confirmed · Resume Treatment</span>
+                            </button>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-300 font-bold">
+                              <Clock className="w-3.5 h-3.5 text-amber-600" />
+                              <span>Waiting for Payment at Reception</span>
+                            </span>
+                          )
+                        )}
+                      </div>
                     )}
                   </div>
                 </div>
@@ -1209,6 +1277,45 @@ export function TreatmentPlanWorkspace({
         </div>
       )}
 
+      {activeAppointment && (
+        <DoctorReferralModal
+          isOpen={referralModalOpen}
+          onClose={() => setReferralModalOpen(false)}
+          patientName={activeAppointment.patientName}
+          patientMrn={patientMrn || activeAppointment.patientChart?.cardNo}
+          currentDoctorId={activeDoctor?.id || 'doc-senait'}
+          currentDoctorName={activeDoctor?.name || 'Dr. Senait Tadesse'}
+          doctors={clinic.doctors}
+          chairs={store.chairs}
+          selectedProcedures={procedures.map((p) => ({
+            id: p.id,
+            name: p.name,
+            category: p.category,
+            toothNumber: p.toothNumber,
+            feeETB: p.feeETB,
+            source: 'plan' as const,
+          }))}
+          onConfirmReferral={(targetDoctor: Doctor, handoffNote: string) => {
+            sinnaStore.referTreatmentToDoctor(activeAppointment.id, {
+              toDoctorId: targetDoctor.id,
+              toDoctorName: targetDoctor.name,
+              toDoctorSpecialty: targetDoctor.specialty,
+              selectedProcedures: procedures.map((p) => ({
+                id: p.id,
+                name: p.name,
+                category: p.category,
+                toothNumber: p.toothNumber,
+                feeETB: p.feeETB,
+                source: 'plan' as const,
+              })),
+              handoffNote,
+              totalAmountETB: planTotalETB > 0 ? planTotalETB : activeAppointment.totalDueETB,
+              fromDoctorId: activeDoctor?.id || 'doc-senait',
+              fromDoctorName: activeDoctor?.name || 'Dr. Senait Tadesse',
+            });
+          }}
+        />
+      )}
     </div>
   );
 }

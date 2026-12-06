@@ -539,6 +539,9 @@ export default function ReceptionPatientDrawer({
     }
 
     const isFromCashierDesk = store.patientDrawerInitialTab === 'billing';
+    const isPreTreatmentHold =
+      apt.status === 'waiting_for_payment' ||
+      apt.treatmentSession?.status === 'waiting_for_payment';
 
     sinnaStore.checkOutAndSettle(apt.id, {
       method: cashierMethod,
@@ -546,10 +549,12 @@ export default function ReceptionPatientDrawer({
       recordedBy: store.currentUser?.name || 'Helen Tadesse',
     });
 
-    sinnaStore.toastSuccess(
-      'Payment Settled · Cashier Released',
-      `Received ${amt.toLocaleString()} ETB via ${cashierMethod.replace('_', ' ').toUpperCase()} from ${apt.patientName}. Patient erased from Cashier Desk.`
-    );
+    if (!isPreTreatmentHold) {
+      sinnaStore.toastSuccess(
+        'Payment Settled · Cashier Released',
+        `Received ${amt.toLocaleString()} ETB via ${cashierMethod.replace('_', ' ').toUpperCase()} from ${apt.patientName}. Patient cleared from Cashier Desk.`
+      );
+    }
 
     const newTx = store.ledger.find((t) => t.appointmentId === apt.id);
     if (newTx) {
@@ -645,13 +650,25 @@ export default function ReceptionPatientDrawer({
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                       apt.status === 'in_progress'
                         ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                        : apt.status === 'waiting_for_payment'
+                        ? apt.treatmentSession?.status === 'payment_confirmed'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : 'bg-amber-50 text-amber-800 border border-amber-300'
                         : apt.status === 'checked_in'
                         ? 'bg-amber-50 text-amber-700 border border-amber-200'
                         : apt.status === 'completed'
                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                         : 'bg-slate-100 text-slate-700 border border-slate-200'
                     }`}>
-                      {apt.status === 'in_progress' ? 'In Chair' : apt.status === 'checked_in' ? 'Waiting in Lounge' : (apt.status || 'confirmed').replace('_', ' ')}
+                      {apt.status === 'in_progress'
+                        ? 'In Chair'
+                        : apt.status === 'waiting_for_payment'
+                        ? apt.treatmentSession?.status === 'payment_confirmed'
+                          ? 'Paid · Return to Doctor'
+                          : 'Waiting for Payment'
+                        : apt.status === 'checked_in'
+                        ? 'Waiting in Lounge'
+                        : (apt.status || 'confirmed').replace('_', ' ')}
                     </span>
                   )}
                   {Boolean(apt.isOnlineBooking || apt.source === 'online' || apt.source === 'copilot' || (apt.notes && apt.notes.includes('Online')) || (apt.notes && apt.notes.includes('Booked via'))) && (
@@ -1458,6 +1475,42 @@ export default function ReceptionPatientDrawer({
           {/* --------------------------------------------------------------- */}
           {activeTab === 'billing' && (
             <div className="space-y-4 animate-fade-in">
+              {/* Pre-Treatment Payment Hold Banner (Return to Doctor flow) */}
+              {apt.status === 'waiting_for_payment' && (
+                <div className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-xs ${
+                  apt.treatmentSession?.status === 'payment_confirmed'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                    : 'bg-amber-50 border-amber-300 text-amber-950'
+                }`}>
+                  <div className="space-y-0.5">
+                    <p className="font-bold">
+                      {apt.treatmentSession?.status === 'payment_confirmed'
+                        ? `Payment Confirmed · Ready to Return to ${apt.treatmentSession?.originalDoctorName || apt.doctorName}`
+                        : `Waiting for Payment (Requested by ${apt.treatmentSession?.originalDoctorName || apt.doctorName})`}
+                    </p>
+                    <p className="text-[11px] opacity-85">
+                      {apt.treatmentSession?.status === 'payment_confirmed'
+                        ? 'Treatment session remained open. Patient can now resume directly with the original doctor.'
+                        : 'Collecting this payment keeps the clinical session open so the patient can return to the doctor and continue treatment.'}
+                    </p>
+                  </div>
+                  {apt.treatmentSession?.status === 'payment_confirmed' && (
+                    <button
+                      type="button"
+                      disabled={isOwner}
+                      onClick={() => {
+                        if (isOwner) return;
+                        sinnaStore.resumeTreatmentSession(apt.id);
+                        onClose();
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shrink-0 shadow-2xs"
+                    >
+                      Return to Doctor →
+                    </button>
+                  )}
+                </div>
+              )}
+
               {/* Account Balance Strip */}
               <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-3">
                 <div className="flex items-center justify-between">

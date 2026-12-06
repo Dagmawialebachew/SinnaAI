@@ -21,10 +21,79 @@ export type AppointmentStatus =
   | 'confirmed'
   | 'checked_in'
   | 'in_progress'
+  | 'waiting_for_payment'
   | 'completed'
   | 'potentially_missed'
   | 'missed'
   | 'cancelled';
+
+export type TreatmentSessionStatus =
+  | 'active'
+  | 'waiting_for_payment'
+  | 'payment_confirmed'
+  | 'referred'
+  | 'completed';
+
+export interface SessionProcedureSnapshot {
+  id: string;
+  name: string;
+  category?: string;
+  toothNumber?: number | string | null;
+  feeETB: number;
+  source: 'addon' | 'procedure' | 'plan' | 'service';
+}
+
+export interface TreatmentReferralRecord {
+  id: string;
+  fromDoctorId: string;
+  fromDoctorName: string;
+  toDoctorId: string;
+  toDoctorName: string;
+  toDoctorSpecialty?: string;
+  procedures: SessionProcedureSnapshot[];
+  handoffNote?: string;
+  referredAt: string;
+  acceptedAt?: string;
+  status: 'pending' | 'accepted' | 'completed';
+}
+
+export interface TreatmentSessionEvent {
+  id: string;
+  action:
+    | 'started'
+    | 'sent_to_reception'
+    | 'payment_confirmed'
+    | 'resumed'
+    | 'referred_to_doctor'
+    | 'referral_accepted'
+    | 'completed';
+  actorName: string;
+  detail: string;
+  timestamp: string;
+}
+
+export interface TreatmentSession {
+  id: string;
+  appointmentId: string;
+  status: TreatmentSessionStatus;
+  originalDoctorId: string;
+  originalDoctorName: string;
+  activeDoctorId: string;
+  activeDoctorName: string;
+  selectedProcedures: SessionProcedureSnapshot[];
+  selectedAddonIds: string[];
+  prescriptions: EthiopianPrescription[];
+  clinicalNotes: string;
+  recallMonths?: number;
+  totalSessionFeeETB: number;
+  paidBeforeResumeETB: number;
+  sentToReceptionAt?: string;
+  paymentConfirmedAt?: string;
+  resumedAt?: string;
+  lastUpdatedAt: string;
+  referral?: TreatmentReferralRecord;
+  history: TreatmentSessionEvent[];
+}
 
 export interface ServiceItem {
   id: string;
@@ -171,6 +240,7 @@ export interface Appointment {
   medicalAlerts?: MedicalAlert[];
   toothChart?: Record<number, ToothStatus>;
   patientChart?: EthiopianPatientChart;
+  treatmentSession?: TreatmentSession;
   source?: 'online' | 'walkin' | 'phone' | 'copilot';
   isOnlineBooking?: boolean;
   depositMethod?: 'telebirr' | 'cbe' | 'cash' | 'chapa_online' | string;

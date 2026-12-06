@@ -51,14 +51,18 @@ import {
   ClipboardList,
   History as HistoryIcon,
   Globe,
-  Armchair
+  Armchair,
+  Send,
+  RotateCcw
 } from 'lucide-react';
 import { useSinnaStore, sinnaStore, getClinicData } from '@/lib/store';
 import { printPatientChart } from '@/lib/smart-print';
 import { BookingModal } from '@/components/booking-modal';
 import { TreatmentOdontogramChart } from '@/components/treatment-odontogram-chart';
 import { TreatmentPlanWorkspace } from '@/components/treatment-plan-workspace';
-import { ToothStatus } from '@/lib/types';
+import { DoctorReferralModal } from '@/components/doctor-referral-modal';
+import { DoctorSessionQueues, DoctorSwitcherPill } from '@/components/doctor-session-queues';
+import { ToothStatus, SessionProcedureSnapshot, Doctor } from '@/lib/types';
 import {
   FullPatientProfile,
   PatientActivityNote,
@@ -103,6 +107,12 @@ export default function PatientsPage() {
   const [activeProfileTab, setActiveProfileTab] = useState<ProfileTab>('summary');
   const [clinicalSubTab, setClinicalSubTab] = useState<ClinicalSubTab>('diagnosis');
   const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
+  const [referralModalOpen, setReferralModalOpen] = useState(false);
+
+  const activeDoctor = useMemo(() => {
+    const docId = store.activeDoctorId || 'doc-senait';
+    return clinic.doctors.find((d) => d.id === docId) || clinic.doctors[0];
+  }, [clinic.doctors, store.activeDoctorId]);
   const [patientTeeth, setPatientTeeth] = useState<Record<number, ToothStatus>>({
     16: 'caries',
     36: 'rct',
@@ -605,13 +615,14 @@ export default function PatientsPage() {
 
   const assignedChair = useMemo(() => {
     if (!currentAppointment) return 1;
-    return (currentAppointment.doctorName && currentAppointment.doctorName.includes('Dawit')) ||
-      currentAppointment.chairNumber === 2
-      ? 2
-      : 1;
+    if (currentAppointment.chairNumber) return currentAppointment.chairNumber;
+    const doc = (currentAppointment.doctorName || '').toLowerCase();
+    if (doc.includes('dawit')) return 2;
+    if (doc.includes('brook') || doc.includes('meron')) return 3;
+    return 1;
   }, [currentAppointment]);
 
-  const assignedDoctorName = assignedChair === 1 ? 'Dr. Senait Tadesse' : 'Dr. Dawit Bekele';
+  const assignedDoctorName = currentAppointment?.doctorName || (assignedChair === 1 ? 'Dr. Senait Tadesse' : 'Dr. Dawit Bekele');
   const otherChair = assignedChair === 1 ? 2 : 1;
   const otherDoctorName = otherChair === 1 ? 'Dr. Senait Tadesse' : 'Dr. Dawit Bekele';
 
@@ -643,6 +654,56 @@ export default function PatientsPage() {
     const procSum = currentPatientPlan.procedures?.reduce((sum, p) => sum + (p.feeETB || 0), 0) || 0;
     return procSum > 0 ? procSum : (currentPatientPlan.quoteAmountETB || 0);
   }, [currentPatientPlan]);
+
+  const currentSessionProcedures: SessionProcedureSnapshot[] = useMemo(() => {
+    if (currentPatientPlan && currentPatientPlan.procedures.length > 0) {
+      return currentPatientPlan.procedures.map((p) => ({
+        id: p.id,
+        name: p.name,
+        category: p.category,
+        toothNumber: p.toothNumber,
+        feeETB: p.feeETB,
+        source: 'plan' as const,
+      }));
+    }
+    if (currentAppointment) {
+      return [
+        {
+          id: currentAppointment.serviceId || `srv-${currentAppointment.id}`,
+          name: currentAppointment.serviceName || 'Clinical Treatment',
+          feeETB: currentAppointment.totalDueETB || 0,
+          source: 'service' as const,
+        },
+      ];
+    }
+    return [];
+  }, [currentPatientPlan, currentAppointment]);
+
+  const handleSendToReceptionFromProfile = () => {
+    if (!currentAppointment || isOwner) return;
+    const totalETB = currentPatientPlanMonies > 0 ? currentPatientPlanMonies : currentAppointment.totalDueETB;
+    sinnaStore.sendToReceptionForPayment(currentAppointment.id, {
+      selectedProcedures: currentSessionProcedures,
+      totalAmountETB: totalETB,
+      doctorId: activeDoctor?.id || currentAppointment.doctorId || 'doc-senait',
+      doctorName: activeDoctor?.name || currentAppointment.doctorName || 'Dr. Senait Tadesse',
+    });
+  };
+
+  const handleConfirmReferralFromProfile = (targetDoctor: Doctor, handoffNote: string) => {
+    if (!currentAppointment || isOwner) return;
+    const totalETB = currentPatientPlanMonies > 0 ? currentPatientPlanMonies : currentAppointment.totalDueETB;
+    sinnaStore.referTreatmentToDoctor(currentAppointment.id, {
+      toDoctorId: targetDoctor.id,
+      toDoctorName: targetDoctor.name,
+      toDoctorSpecialty: targetDoctor.specialty,
+      selectedProcedures: currentSessionProcedures,
+      handoffNote,
+      totalAmountETB: totalETB,
+      fromDoctorId: activeDoctor?.id || 'doc-senait',
+      fromDoctorName: activeDoctor?.name || 'Dr. Senait Tadesse',
+    });
+  };
 
   // Helper to resolve dynamic patient visit, doctor assignment, and online status
   const getPatientVisitInfo = (p: FullPatientProfile) => {
@@ -707,6 +768,16 @@ export default function PatientsPage() {
     const doctorName = apt?.doctorName || p.nextAppointment?.doctor || p.lastVisit?.doctor || 'Dr. Senait Tadesse';
     const isSenait = doctorName.toLowerCase().includes('senait') || apt?.chairNumber === 1;
     const isDawit = doctorName.toLowerCase().includes('dawit') || apt?.chairNumber === 2;
+    const activeDocId = activeDoctor?.id || 'doc-senait';
+    const activeDocNameLower = (activeDoctor?.name || 'Dr. Senait Tadesse').toLowerCase();
+    const matchesActiveDoctor = Boolean(
+      apt?.doctorId === activeDocId ||
+        doctorName.toLowerCase() === activeDocNameLower ||
+        apt?.treatmentSession?.originalDoctorId === activeDocId ||
+        apt?.treatmentSession?.activeDoctorId === activeDocId ||
+        apt?.treatmentSession?.referral?.toDoctorId === activeDocId ||
+        (activeDocId === 'doc-senait' && isSenait)
+    );
 
     const isOnline = Boolean(
       apt?.isOnlineBooking ||
@@ -727,6 +798,7 @@ export default function PatientsPage() {
       doctorName,
       isSenait,
       isDawit,
+      matchesActiveDoctor,
       isToday,
       isTomorrow,
       isYesterday,
@@ -750,8 +822,8 @@ export default function PatientsPage() {
 
     allPatients.forEach((p) => {
       const info = getPatientVisitInfo(p);
-      // If doctor is logged in, strictly scope to doctor's patients only
-      if (isDoctor && !info.isSenait) return;
+      // If doctor is logged in, scope to active doctor's patients (including referred/paused)
+      if (isDoctor && !info.matchesActiveDoctor) return;
 
       totalCount++;
       if (info.isToday) todayCount++;
@@ -771,7 +843,7 @@ export default function PatientsPage() {
       debtCount,
       totalDebtETB,
     };
-  }, [allPatients, store.appointments, isDoctor]);
+  }, [allPatients, store.appointments, isDoctor, activeDoctor]);
 
   // Filtered directory list
   const filteredPatients = useMemo(() => {
@@ -779,9 +851,9 @@ export default function PatientsPage() {
       .filter((p) => {
         const info = getPatientVisitInfo(p);
 
-        // Doctor Scoping: Doctor can strictly only see their specific patients!
+        // Doctor Scoping: Scope to active doctor (including referred & waiting-for-payment sessions)
         if (isDoctor) {
-          if (!info.isSenait) return false;
+          if (!info.matchesActiveDoctor) return false;
         } else {
           // Reception / Owner filter by specialist if chosen
           if (doctorFilter === 'senait' && !info.isSenait) return false;
@@ -841,6 +913,7 @@ export default function PatientsPage() {
     sortBy,
     store.appointments,
     isDoctor,
+    activeDoctor,
   ]);
 
   // Handlers
@@ -967,6 +1040,158 @@ export default function PatientsPage() {
       if (activityFilter === 'all') return true;
       return note.category === activityFilter;
     });
+
+    const renderSessionActionButtons = (compact = false) => (
+      <div className="flex items-center gap-2 flex-wrap">
+        <button
+          type="button"
+          disabled={isOwner}
+          onClick={handleSendToReceptionFromProfile}
+          title={isOwner ? 'Owner audit view: Doctor clinical actions restricted' : 'Send patient to reception to complete payment while keeping session open'}
+          className={`${compact ? 'px-3 py-2' : 'px-3.5 py-2.5'} rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 border ${
+            isOwner
+              ? 'bg-slate-200 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
+              : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 active:scale-98'
+          }`}
+        >
+          <CreditCard className="w-3.5 h-3.5 text-amber-700" />
+          <span>Send to Reception</span>
+        </button>
+
+        <button
+          type="button"
+          disabled={isOwner}
+          onClick={() => {
+            if (!isOwner) setReferralModalOpen(true);
+          }}
+          title={isOwner ? 'Owner audit view: Doctor clinical actions restricted' : 'Forward selected treatment(s) to another specialist doctor'}
+          className={`${compact ? 'px-3 py-2' : 'px-3.5 py-2.5'} rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 border ${
+            isOwner
+              ? 'bg-slate-200 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
+              : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-200 active:scale-98'
+          }`}
+        >
+          <Send className="w-3.5 h-3.5 text-blue-600" />
+          <span>Send To</span>
+        </button>
+
+        <button
+          type="button"
+          disabled={isOwner}
+          onClick={() => {
+            if (isOwner || !currentAppointment) return;
+            sinnaStore.completeDoctorEncounter(currentAppointment.id, {
+              finalFeeETB: currentPatientPlanMonies > 0 ? currentPatientPlanMonies : currentAppointment.totalDueETB,
+              notes: currentPatientPlan && currentPatientPlan.procedures.length > 0
+                ? `Staged Treatment Plan: ${currentPatientPlan.procedures.map((p) => p.name).join(', ')}. Transferred to reception for cashier checkout.`
+                : 'Procedure completed in chair. Transferred to reception for cashier checkout.',
+            });
+          }}
+          title={isOwner ? 'Owner audit view: Doctor clinical actions restricted' : 'Complete treatment and send to cashier'}
+          className={`${compact ? 'px-3.5 py-2' : 'px-4 py-2.5'} rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-2 ${
+            isOwner
+              ? 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
+              : 'bg-slate-900 hover:bg-slate-800 text-white active:scale-98'
+          }`}
+        >
+          <CheckCircle2 className={`w-4 h-4 ${isOwner ? 'text-slate-400' : 'text-emerald-400'}`} />
+          <span>{isOwner ? 'Done (Locked - Doctor Only)' : `Done → Send to Cashier ${currentPatientPlanMonies > 0 ? `(${currentPatientPlanMonies.toLocaleString()} ETB)` : ''}`}</span>
+        </button>
+      </div>
+    );
+
+    const renderWaitingOrReferralBanner = () => {
+      if (!currentAppointment) return null;
+
+      if (currentAppointment.status === 'waiting_for_payment') {
+        const isPaid = currentAppointment.treatmentSession?.status === 'payment_confirmed';
+        const remainingDue = Math.max(0, (currentAppointment.totalDueETB || 0) - (currentAppointment.depositPaidETB || 0));
+        return (
+          <div className={`p-4 rounded-2xl border-2 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+            isPaid
+              ? 'bg-emerald-50/90 border-emerald-400'
+              : 'bg-amber-50/90 border-amber-300'
+          }`}>
+            <div className="flex items-center gap-3">
+              <div className={`w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-xs shrink-0 ${
+                isPaid ? 'bg-emerald-600' : 'bg-amber-600'
+              }`}>
+                {isPaid ? <CheckCircle2 className="w-5 h-5" /> : <CreditCard className="w-5 h-5" />}
+              </div>
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h4 className="font-bold text-slate-900 text-sm">
+                    {isPaid ? 'Payment Confirmed — Ready to Resume Session' : 'Session Paused — Waiting for Payment'}
+                  </h4>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                    isPaid
+                      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                      : 'bg-amber-100 text-amber-800 border-amber-300'
+                  }`}>
+                    {isPaid ? `Paid ${(currentAppointment.depositPaidETB || 0).toLocaleString()} ETB` : `Due ${remainingDue.toLocaleString()} ETB`}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  {isPaid
+                    ? 'Patient completed payment at reception. Resume the same session to continue where you stopped.'
+                    : 'All selected treatments and clinical chart notes are preserved while patient completes payment at reception.'}
+                </p>
+              </div>
+            </div>
+
+            {isPaid && (
+              <button
+                type="button"
+                disabled={isOwner}
+                onClick={() => sinnaStore.resumeTreatmentSession(currentAppointment.id)}
+                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs flex items-center gap-2 shrink-0 active:scale-98"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Resume Treatment</span>
+              </button>
+            )}
+          </div>
+        );
+      }
+
+      if (currentAppointment.treatmentSession?.status === 'referred' && currentAppointment.treatmentSession.referral?.status === 'pending') {
+        const ref = currentAppointment.treatmentSession.referral;
+        return (
+          <div className="p-4 rounded-2xl border-2 border-blue-300 bg-blue-50/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                <Send className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h4 className="font-bold text-slate-900 text-sm">
+                    Specialist Referral → {ref.toDoctorName}
+                  </h4>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                    From {ref.fromDoctorName}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  {ref.procedures.length} treatment(s) forwarded{ref.handoffNote ? ` · Note: "${ref.handoffNote}"` : ''}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              disabled={isOwner}
+              onClick={() => sinnaStore.acceptReferredTreatment(currentAppointment.id)}
+              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs flex items-center gap-2 shrink-0 active:scale-98"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Accept &amp; Start Treatment</span>
+            </button>
+          </div>
+        );
+      }
+
+      return null;
+    };
 
     return (
       <div className="space-y-5 max-w-7xl mx-auto pb-12 animate-fade-in">
@@ -1101,11 +1326,41 @@ export default function PatientsPage() {
                 )}
 
                 {currentAppointment.status === 'in_progress' && (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
                       <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
                       <span>In Chair {currentAppointment.chairNumber || 1}</span>
                     </span>
+                    <button
+                      type="button"
+                      disabled={isOwner}
+                      onClick={handleSendToReceptionFromProfile}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border shadow-2xs transition-all ${
+                        isOwner
+                          ? 'bg-slate-200 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
+                          : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 active:scale-98'
+                      }`}
+                      title="Send patient to reception to complete payment while keeping this session open"
+                    >
+                      <CreditCard className="w-3.5 h-3.5 text-amber-700" />
+                      <span className="hidden xl:inline">Send to Reception</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isOwner}
+                      onClick={() => {
+                        if (!isOwner) setReferralModalOpen(true);
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border shadow-2xs transition-all ${
+                        isOwner
+                          ? 'bg-slate-200 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
+                          : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-200 active:scale-98'
+                      }`}
+                      title="Forward selected treatment(s) to another specialist doctor"
+                    >
+                      <Send className="w-3.5 h-3.5 text-blue-600" />
+                      <span className="hidden xl:inline">Send To</span>
+                    </button>
                     <button
                       type="button"
                       disabled={isOwner}
@@ -1129,6 +1384,25 @@ export default function PatientsPage() {
                       <span>{isOwner ? 'Done (Locked - Doctor Only)' : `Done → Send to Cashier ${currentPatientPlanMonies > 0 ? `(${currentPatientPlanMonies.toLocaleString()} ETB)` : ''}`}</span>
                     </button>
                   </div>
+                )}
+
+                {currentAppointment.status === 'waiting_for_payment' && (
+                  currentAppointment.treatmentSession?.status === 'payment_confirmed' ? (
+                    <button
+                      type="button"
+                      disabled={isOwner}
+                      onClick={() => sinnaStore.resumeTreatmentSession(currentAppointment.id)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs active:scale-98"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Paid · Resume Treatment</span>
+                    </button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300">
+                      <Clock className="w-3.5 h-3.5 text-amber-600" />
+                      <span>Waiting for Payment</span>
+                    </span>
+                  )
                 )}
 
                 {currentAppointment.status === 'completed' && (
@@ -1527,32 +1801,11 @@ export default function PatientsPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 flex-wrap">
-                  <button
-                    type="button"
-                    disabled={isOwner}
-                    onClick={() => {
-                      if (isOwner) return;
-                      sinnaStore.completeDoctorEncounter(currentAppointment.id, {
-                        finalFeeETB: currentPatientPlanMonies > 0 ? currentPatientPlanMonies : currentAppointment.totalDueETB,
-                        notes: currentPatientPlan && currentPatientPlan.procedures.length > 0
-                          ? `Staged Treatment Plan: ${currentPatientPlan.procedures.map((p) => p.name).join(', ')}. Transferred to reception for cashier checkout.`
-                          : 'Procedure completed in chair. Transferred to reception for cashier checkout.',
-                      });
-                    }}
-                    title={isOwner ? 'Owner audit view: Doctor clinical actions restricted' : 'Complete treatment and send to cashier'}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-2 ${
-                      isOwner
-                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
-                        : 'bg-slate-900 hover:bg-slate-800 text-white active:scale-98'
-                    }`}
-                  >
-                    <CheckCircle2 className={`w-4 h-4 ${isOwner ? 'text-slate-400' : 'text-emerald-400'}`} />
-                    <span>{isOwner ? 'Done (Locked - Doctor Only)' : `Done → Send to Cashier ${currentPatientPlanMonies > 0 ? `(${currentPatientPlanMonies.toLocaleString()} ETB)` : ''}`}</span>
-                  </button>
-                </div>
+                {renderSessionActionButtons(false)}
               </div>
             )}
+
+            {renderWaitingOrReferralBanner()}
 
             {/* Completed & Sent to Cashier Banner (Hidden for Doctor role - only for Reception/Cashier checkout) */}
             {currentAppointment && (currentAppointment.status === 'completed' || currentAppointment.seatingStatus === 'sent_to_cashier') && store.currentUser.role !== 'doctor' && (
@@ -2488,23 +2741,11 @@ export default function PatientsPage() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sinnaStore.completeDoctorEncounter(currentAppointment.id, {
-                          finalFeeETB: currentPatientPlanMonies > 0 ? currentPatientPlanMonies : currentAppointment.totalDueETB,
-                          notes: currentPatientPlan && currentPatientPlan.procedures.length > 0
-                            ? `Staged Treatment Plan: ${currentPatientPlan.procedures.map((p) => p.name).join(', ')}. Clinical charting and diagnosis completed. Patient transferred to reception cashier desk.`
-                            : 'Clinical charting and diagnosis completed. Patient transferred to reception cashier desk.',
-                        });
-                      }}
-                      className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 active:scale-98 shrink-0"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      <span>Done → Send to Cashier {currentPatientPlanMonies > 0 ? `(${currentPatientPlanMonies.toLocaleString()} ETB)` : ''}</span>
-                    </button>
+                    {renderSessionActionButtons(true)}
                   </div>
                 )}
+
+                {renderWaitingOrReferralBanner()}
 
                 {/* Completed & Sent to Cashier Banner (Hidden for Doctor role) */}
                 {currentAppointment && (currentAppointment.status === 'completed' || currentAppointment.seatingStatus === 'sent_to_cashier') && store.currentUser.role !== 'doctor' && (
@@ -2569,23 +2810,11 @@ export default function PatientsPage() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sinnaStore.completeDoctorEncounter(currentAppointment.id, {
-                          finalFeeETB: currentPatientPlanMonies > 0 ? currentPatientPlanMonies : currentAppointment.totalDueETB,
-                          notes: currentPatientPlan && currentPatientPlan.procedures.length > 0
-                            ? `Staged Treatment Plan: ${currentPatientPlan.procedures.map((p) => p.name).join(', ')}. Clinical treatment plan completed. Patient transferred to reception cashier desk.`
-                            : 'Clinical treatment plan and encounter completed. Patient transferred to reception cashier desk.',
-                        });
-                      }}
-                      className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 active:scale-98 shrink-0"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      <span>Done → Send to Cashier {currentPatientPlanMonies > 0 ? `(${currentPatientPlanMonies.toLocaleString()} ETB)` : ''}</span>
-                    </button>
+                    {renderSessionActionButtons(true)}
                   </div>
                 )}
+
+                {renderWaitingOrReferralBanner()}
 
                 {/* Completed & Sent to Cashier Banner (Hidden for Doctor role) */}
                 {currentAppointment && (currentAppointment.status === 'completed' || currentAppointment.seatingStatus === 'sent_to_cashier') && store.currentUser.role !== 'doctor' && (
@@ -3095,6 +3324,21 @@ export default function PatientsPage() {
             </div>
           </div>
         )}
+        {/* Specialist Referral Modal */}
+        {currentAppointment && (
+          <DoctorReferralModal
+            isOpen={referralModalOpen}
+            onClose={() => setReferralModalOpen(false)}
+            patientName={currentPatient.name}
+            patientMrn={currentPatient.mrn}
+            currentDoctorId={activeDoctor?.id || 'doc-senait'}
+            currentDoctorName={activeDoctor?.name || 'Dr. Senait Tadesse'}
+            doctors={clinic.doctors}
+            chairs={store.chairs}
+            selectedProcedures={currentSessionProcedures}
+            onConfirmReferral={handleConfirmReferralFromProfile}
+          />
+        )}
       </div>
     );
   }
@@ -3118,8 +3362,8 @@ export default function PatientsPage() {
         </div>
       )}
 
-      {/* 1. TOP HEADER: Title + New Patient Button (Reception Only) */}
-      <div className="flex items-center justify-between gap-3 pt-1">
+      {/* 1. TOP HEADER: Title + Doctor Profile Switcher / New Patient Button */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex items-center gap-2.5">
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Patients
@@ -3129,18 +3373,48 @@ export default function PatientsPage() {
           </span>
         </div>
 
-        {/* New patient button: STRICTLY for Reception Desk only! Not shown for Doctors or Owner */}
-        {!isDoctor && !isOwner && (
-          <button
-            type="button"
-            onClick={() => setNewPatientModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-2xs transition-colors"
-          >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-            <span>New patient</span>
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          {isDoctor && (
+            <DoctorSwitcherPill
+              doctors={clinic.doctors}
+              activeDoctorId={activeDoctor?.id || 'doc-senait'}
+            />
+          )}
+
+          {/* New patient button: STRICTLY for Reception Desk only! Not shown for Doctors or Owner */}
+          {!isDoctor && !isOwner && (
+            <button
+              type="button"
+              onClick={() => setNewPatientModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-2xs transition-colors"
+            >
+              <Plus className="w-4 h-4 stroke-[2.5]" />
+              <span>New patient</span>
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Doctor Session Queues: Payment Confirmed / Waiting for Payment / Specialist Referrals */}
+      {isDoctor && (
+        <DoctorSessionQueues
+          appointments={store.appointments}
+          activeDoctorId={activeDoctor?.id || 'doc-senait'}
+          activeDoctorName={activeDoctor?.name || 'Dr. Senait Tadesse'}
+          isOwner={isOwner}
+          onResumeSuccess={(aptId) => {
+            setSelectedPatientId(aptId);
+            setActiveProfileTab('clinical');
+          }}
+          onAcceptReferralSuccess={(aptId) => {
+            setSelectedPatientId(aptId);
+            setActiveProfileTab('clinical');
+          }}
+          onOpenPatient={(aptId) => {
+            setSelectedPatientId(aptId);
+          }}
+        />
+      )}
 
       {/* 2. DYNAMIC CLINICAL PULSE STAT CARDS (Slick Mint / Teal Operatory Palette) */}
       <div className={`grid gap-3 ${isDoctor ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'}`}>
