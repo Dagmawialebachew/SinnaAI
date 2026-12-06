@@ -1041,65 +1041,6 @@ export default function PatientsPage() {
       return note.category === activityFilter;
     });
 
-    const renderSessionActionButtons = (compact = false) => (
-      <div className="flex items-center gap-2 flex-wrap">
-        <button
-          type="button"
-          disabled={isOwner}
-          onClick={handleSendToReceptionFromProfile}
-          title={isOwner ? 'Owner audit view: Doctor clinical actions restricted' : 'Send patient to reception to complete payment while keeping session open'}
-          className={`${compact ? 'px-3 py-2' : 'px-3.5 py-2.5'} rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 border ${
-            isOwner
-              ? 'bg-slate-200 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
-              : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 active:scale-98'
-          }`}
-        >
-          <CreditCard className="w-3.5 h-3.5 text-amber-700" />
-          <span>Send to Reception</span>
-        </button>
-
-        <button
-          type="button"
-          disabled={isOwner}
-          onClick={() => {
-            if (!isOwner) setReferralModalOpen(true);
-          }}
-          title={isOwner ? 'Owner audit view: Doctor clinical actions restricted' : 'Forward selected treatment(s) to another specialist doctor'}
-          className={`${compact ? 'px-3 py-2' : 'px-3.5 py-2.5'} rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 border ${
-            isOwner
-              ? 'bg-slate-200 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
-              : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-200 active:scale-98'
-          }`}
-        >
-          <Send className="w-3.5 h-3.5 text-blue-600" />
-          <span>Send To</span>
-        </button>
-
-        <button
-          type="button"
-          disabled={isOwner}
-          onClick={() => {
-            if (isOwner || !currentAppointment) return;
-            sinnaStore.completeDoctorEncounter(currentAppointment.id, {
-              finalFeeETB: currentPatientPlanMonies > 0 ? currentPatientPlanMonies : currentAppointment.totalDueETB,
-              notes: currentPatientPlan && currentPatientPlan.procedures.length > 0
-                ? `Staged Treatment Plan: ${currentPatientPlan.procedures.map((p) => p.name).join(', ')}. Transferred to reception for cashier checkout.`
-                : 'Procedure completed in chair. Transferred to reception for cashier checkout.',
-            });
-          }}
-          title={isOwner ? 'Owner audit view: Doctor clinical actions restricted' : 'Complete treatment and send to cashier'}
-          className={`${compact ? 'px-3.5 py-2' : 'px-4 py-2.5'} rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-2 ${
-            isOwner
-              ? 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
-              : 'bg-slate-900 hover:bg-slate-800 text-white active:scale-98'
-          }`}
-        >
-          <CheckCircle2 className={`w-4 h-4 ${isOwner ? 'text-slate-400' : 'text-emerald-400'}`} />
-          <span>{isOwner ? 'Done (Locked - Doctor Only)' : `Done → Send to Cashier ${currentPatientPlanMonies > 0 ? `(${currentPatientPlanMonies.toLocaleString()} ETB)` : ''}`}</span>
-        </button>
-      </div>
-    );
-
     const renderWaitingOrReferralBanner = () => {
       if (!currentAppointment) return null;
 
@@ -1343,7 +1284,7 @@ export default function PatientsPage() {
                       title="Send patient to reception to complete payment while keeping this session open"
                     >
                       <CreditCard className="w-3.5 h-3.5 text-amber-700" />
-                      <span className="hidden xl:inline">Send to Reception</span>
+                      <span>Send to Reception</span>
                     </button>
                     <button
                       type="button"
@@ -1359,7 +1300,7 @@ export default function PatientsPage() {
                       title="Forward selected treatment(s) to another specialist doctor"
                     >
                       <Send className="w-3.5 h-3.5 text-blue-600" />
-                      <span className="hidden xl:inline">Send To</span>
+                      <span>Send To</span>
                     </button>
                     <button
                       type="button"
@@ -1381,7 +1322,7 @@ export default function PatientsPage() {
                       title={isOwner ? 'Owner audit mode: Clinical encounter completion restricted' : 'Finish treatment encounter and send patient to cashier desk'}
                     >
                       <CheckCircle2 className={`w-3.5 h-3.5 ${isOwner ? 'text-slate-400' : 'text-emerald-400'}`} />
-                      <span>{isOwner ? 'Done (Locked - Doctor Only)' : `Done → Send to Cashier ${currentPatientPlanMonies > 0 ? `(${currentPatientPlanMonies.toLocaleString()} ETB)` : ''}`}</span>
+                      <span>{isOwner ? 'Done (Locked - Doctor Only)' : 'Done → Send to Cashier'}</span>
                     </button>
                   </div>
                 )}
@@ -1778,33 +1719,6 @@ export default function PatientsPage() {
               </div>
             )}
 
-            {/* In-Chair Active Session Banner */}
-            {currentAppointment && currentAppointment.status === 'in_progress' && (
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-transparent border-2 border-emerald-400/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
-                    <Armchair className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-slate-900 text-sm">
-                        Patient Active in Chair {currentAppointment.chairNumber || 1}
-                      </h3>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>In Treatment</span>
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      {currentAppointment.serviceName} · Lead Doctor: {assignedDoctorName}
-                    </p>
-                  </div>
-                </div>
-
-                {renderSessionActionButtons(false)}
-              </div>
-            )}
-
             {renderWaitingOrReferralBanner()}
 
             {/* Completed & Sent to Cashier Banner (Hidden for Doctor role - only for Reception/Cashier checkout) */}
@@ -1970,30 +1884,6 @@ export default function PatientsPage() {
                             ? 'Chair 2 Busy'
                             : `Seat Chair ${assignedChair}`}
                         </span>
-                      </button>
-                    </div>
-                  )}
-
-                  {currentAppointment && currentAppointment.status === 'in_progress' && (
-                    <div className="mt-3 pt-3 border-t border-slate-100 flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        disabled={isOwner}
-                        onClick={() => {
-                          if (isOwner) return;
-                          sinnaStore.completeDoctorEncounter(currentAppointment.id, {
-                            notes: 'Treatment finished in chair. Dispatched to reception cashier.',
-                          });
-                        }}
-                        title={isOwner ? 'Owner audit view: Doctor clinical actions restricted' : 'Done → Send to Cashier'}
-                        className={`w-full py-2 px-3 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 ${
-                          isOwner
-                            ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                            : 'bg-slate-900 hover:bg-slate-800 text-white active:scale-98'
-                        }`}
-                      >
-                        <CheckCircle2 className={`w-3.5 h-3.5 ${isOwner ? 'text-slate-400' : 'text-emerald-400'}`} />
-                        <span>{isOwner ? 'Done (Locked - Doctor Only)' : 'Done → Send to Cashier'}</span>
                       </button>
                     </div>
                   )}
@@ -2718,33 +2608,6 @@ export default function PatientsPage() {
             {/* Sub-tab 1: Diagnosis (32-Tooth FDI Anatomic Odontogram, Tooth Inspector, Procedure Grid, Clinical Notes) */}
             {clinicalSubTab === 'diagnosis' && (
               <div className="space-y-4">
-                {/* Active In-Chair Session Bar */}
-                {currentAppointment && currentAppointment.status === 'in_progress' && (
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-transparent border-2 border-emerald-400/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
-                        <Armchair className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="font-bold text-slate-900 text-sm">
-                            Chair {currentAppointment.chairNumber || 1} Active Operatory Session · {currentPatient.name}
-                          </h4>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            <span>In Treatment</span>
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-600 mt-0.5">
-                          Procedure: <strong>{currentAppointment.serviceName}</strong> · Lead Doctor: {assignedDoctorName}
-                        </p>
-                      </div>
-                    </div>
-
-                    {renderSessionActionButtons(true)}
-                  </div>
-                )}
-
                 {renderWaitingOrReferralBanner()}
 
                 {/* Completed & Sent to Cashier Banner (Hidden for Doctor role) */}
@@ -2787,33 +2650,6 @@ export default function PatientsPage() {
             {/* Sub-tab 2: Treatment plans (Staged Protocol Roadmap, Procedures Ledger, Live ETB Totals, Quotes & Fiscal Invoices) */}
             {clinicalSubTab === 'treatment_plans' && (
               <div className="space-y-4">
-                {/* Active In-Chair Session Bar */}
-                {currentAppointment && currentAppointment.status === 'in_progress' && (
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-transparent border-2 border-emerald-400/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
-                        <Armchair className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="font-bold text-slate-900 text-sm">
-                            Chair {currentAppointment.chairNumber || 1} Active Operatory Session · {currentPatient.name}
-                          </h4>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            <span>In Treatment</span>
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-600 mt-0.5">
-                          Procedure: <strong>{currentAppointment.serviceName}</strong> · Lead Doctor: {assignedDoctorName}
-                        </p>
-                      </div>
-                    </div>
-
-                    {renderSessionActionButtons(true)}
-                  </div>
-                )}
-
                 {renderWaitingOrReferralBanner()}
 
                 {/* Completed & Sent to Cashier Banner (Hidden for Doctor role) */}

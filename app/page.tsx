@@ -1043,8 +1043,12 @@ export default function HomePage() {
                     <h4 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-0.5">
                       {chair1Apt.patientName}
                     </h4>
-                    <span className="inline-flex items-center gap-1 mt-1.5 text-xs font-bold text-emerald-900 bg-emerald-200/60 px-2.5 py-0.5 rounded-full border border-emerald-300">
-                      {chair1Apt.serviceName}
+                    <span className="inline-flex items-center gap-1 mt-1.5 text-xs font-bold text-emerald-900 bg-emerald-200/60 px-2.5 py-0.5 rounded-full border border-emerald-300 max-w-full truncate">
+                      {(() => {
+                        const raw = chair1Apt.serviceName || '';
+                        const parts = raw.split(' · ').map((s) => s.trim()).filter(Boolean);
+                        return parts.length > 1 ? `${parts[0]} (+${parts.length - 1} more)` : raw;
+                      })()}
                     </span>
                   </div>
 
@@ -1606,7 +1610,11 @@ export default function HomePage() {
                     {/* Col 3 (3 cols): PROCEDURE & CLINICIAN */}
                     <div className="col-span-3 min-w-0">
                       <p className="text-xs font-semibold text-slate-800 truncate" title={apt.serviceName}>
-                        {apt.serviceName}
+                        {(() => {
+                          const raw = apt.serviceName || '';
+                          const parts = raw.split(' · ').map((s) => s.trim()).filter(Boolean);
+                          return parts.length > 1 ? `${parts[0]} (+${parts.length - 1} more)` : raw;
+                        })()}
                       </p>
                       <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                         <span className="text-[11px] text-slate-400 truncate">

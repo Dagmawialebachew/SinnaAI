@@ -271,6 +271,13 @@ function findOpenChairNumber(preferredChair: number, ignoreAppointmentId?: strin
   return openChair ? openChair.chairNumber : null;
 }
 
+function formatConciseServiceSummary(names: string[], fallback: string): string {
+  const clean = names.map((n) => n.trim()).filter(Boolean);
+  if (clean.length === 0) return fallback;
+  if (clean.length === 1) return clean[0];
+  return `${clean[0]} (+${clean.length - 1} more)`;
+}
+
 function matchTreatmentPlanForAppointment(
   plan: TreatmentPlan,
   apt?: Appointment | null
@@ -769,7 +776,7 @@ export const sinnaStore = {
 
     const serviceDisplay =
       matchingPlan && matchingPlan.procedures.length > 0
-        ? matchingPlan.procedures.map((p) => p.name).join(' · ')
+        ? formatConciseServiceSummary(matchingPlan.procedures.map((p) => p.name), apt?.serviceName || 'Clinical Treatment Encounter')
         : (apt?.serviceName || 'Clinical Treatment Encounter');
 
     const alreadyPaid = apt?.depositPaidETB || 0;
@@ -940,10 +947,10 @@ export const sinnaStore = {
 
     const effectiveTotal = Math.max(payload.totalAmountETB, apt.totalDueETB || 0, 300);
     const remainingDue = Math.max(0, effectiveTotal - (apt.depositPaidETB || 0));
-    const procedureSummary =
-      payload.selectedProcedures.length > 0
-        ? payload.selectedProcedures.map((p) => p.name).join(' · ')
-        : apt.serviceName;
+    const procedureSummary = formatConciseServiceSummary(
+      payload.selectedProcedures.map((p) => p.name),
+      apt.serviceName
+    );
 
     const evt: TreatmentSessionEvent = {
       id: `evt-pay-${Date.now()}`,
@@ -1132,10 +1139,10 @@ export const sinnaStore = {
     };
 
     const effectiveTotal = Math.max(payload.totalAmountETB, apt.totalDueETB || 0);
-    const procedureSummary =
-      payload.selectedProcedures.length > 0
-        ? payload.selectedProcedures.map((p) => p.name).join(' · ')
-        : apt.serviceName;
+    const procedureSummary = formatConciseServiceSummary(
+      payload.selectedProcedures.map((p) => p.name),
+      apt.serviceName
+    );
 
     currentState = {
       ...currentState,

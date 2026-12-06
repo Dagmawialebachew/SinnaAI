@@ -1026,7 +1026,7 @@ export function TreatmentPlanWorkspace({
                       </span>
                     </div>
 
-                    {activeAppointment && (activeAppointment.status === 'in_progress' || activeAppointment.status === 'waiting_for_payment') && (
+                    {!hideHeaderBanner && activeAppointment && (activeAppointment.status === 'in_progress' || activeAppointment.status === 'waiting_for_payment') && (
                       <div className="flex flex-wrap items-center gap-2">
                         {activeAppointment.status === 'in_progress' && (
                           <>
@@ -1077,7 +1077,7 @@ export function TreatmentPlanWorkspace({
                               title="Complete encounter and send treatment plan monies directly to Cashier Desk"
                             >
                               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                              <span>Done → Send to Cashier ({planTotalETB.toLocaleString()} ETB)</span>
+                              <span>Done → Send to Cashier</span>
                             </button>
                           </>
                         )}
