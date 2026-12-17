@@ -341,7 +341,7 @@ export default function ReportsPage() {
             type="button"
             onClick={() => handleDownloadPDF(selectedTimeframe)}
             disabled={isDownloadingPDF}
-            className="rounded-xl font-bold inline-flex items-center transition-all px-4 py-2 text-xs gap-1.5 text-white bg-slate-900 hover:bg-slate-800 shadow-xs disabled:opacity-75 disabled:cursor-wait active:scale-98"
+            className="rounded-xl font-bold inline-flex items-center transition-all px-4 py-2 text-xs gap-1.5 text-white bg-clinic-forest hover:bg-clinic-forestHover shadow-xs disabled:opacity-75 disabled:cursor-wait active:scale-98"
             title={`Download ${currentStats.label} as official A4 PDF`}
           >
             {isDownloadingPDF ? (
@@ -370,7 +370,7 @@ export default function ReportsPage() {
             className="rounded-xl font-semibold inline-flex items-center transition-colors px-3 py-2 text-xs gap-1.5 text-slate-700 bg-white hover:bg-slate-50 border border-slate-200/90 shadow-2xs"
             title="Daily Cashier Drawer Close (Z-Report)"
           >
-            <ShieldCheck className="size-3.5 text-emerald-600" />
+            <ShieldCheck className="size-3.5 text-clinic-emerald" />
             <span className="hidden sm:inline">Daily</span> Z-Report
           </button>
         </div>
@@ -393,11 +393,11 @@ export default function ReportsPage() {
               type="button"
               onClick={() => setSelectedTimeframe(t.id as ReportPeriod)}
               className={`flex-1 min-w-[110px] sm:min-w-0 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${isSelected
-                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80'
+                ? 'bg-clinic-lime/25 text-clinic-forest shadow-xs border border-clinic-forest/20'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                 }`}
             >
-              <IconComp className={`w-3.5 h-3.5 ${isSelected ? 'text-sky-600' : 'text-slate-400'}`} />
+              <IconComp className={`w-3.5 h-3.5 ${isSelected ? 'text-clinic-emerald' : 'text-slate-400'}`} />
               <span className="truncate">{t.label}</span>
             </button>
           );
@@ -407,15 +407,15 @@ export default function ReportsPage() {
       {/* 2.5 ACTIVE AUDIT PERIOD BANNER */}
       <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="size-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center shrink-0">
-            <Calendar className="size-5 text-sky-600" />
+          <div className="size-10 rounded-xl bg-clinic-wash border border-clinic-forest/10 flex items-center justify-center shrink-0">
+            <Calendar className="size-5 text-clinic-emerald" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-bold text-slate-900 truncate">
                 {currentStats.label} Practice Summary
               </h2>
-              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wider">
                 Audited
               </span>
             </div>
@@ -442,10 +442,10 @@ export default function ReportsPage() {
         {/* Card 1: Revenue */}
         <div
           onClick={() => setIsReportModalOpen(true)}
-          className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden transition-all hover:bg-slate-50/80 cursor-pointer shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-emerald-500"
+          className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden transition-all hover:bg-slate-50/80 cursor-pointer shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-emerald"
         >
           <header className="flex items-center gap-2 px-4 pt-3.5 pb-1">
-            <Banknote className="w-4 h-4 shrink-0 text-emerald-600" />
+            <Banknote className="w-4 h-4 shrink-0 text-clinic-emerald" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Revenue
             </span>
@@ -467,12 +467,12 @@ export default function ReportsPage() {
                 >
                   <path
                     d="M0.00,30.00 L50.00,22.40 L100.00,2.00 L100,32 L0,32 Z"
-                    fill="#10b981"
+                    fill="#16794B"
                     fillOpacity="0.14"
                   />
                   <path
                     d="M0.00,30.00 L50.00,22.40 L100.00,2.00"
-                    stroke="#10b981"
+                    stroke="#16794B"
                     strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -505,7 +505,7 @@ export default function ReportsPage() {
               </div>
               <div className="flex items-center justify-between min-w-0 text-xs">
                 <span className="text-slate-500 truncate">{overduePatientsList.length} patients with balance</span>
-                <span className="text-sky-600 font-semibold group-hover:underline flex items-center gap-0.5 shrink-0">
+                <span className="text-clinic-emerald font-semibold group-hover:underline flex items-center gap-0.5 shrink-0">
                   <span>View List</span>
                   <ChevronRight className="w-3 h-3" />
                 </span>
@@ -522,9 +522,9 @@ export default function ReportsPage() {
         </div>
 
         {/* Card 3: Completed Treatments */}
-        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-sky-500">
+        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-forest">
           <header className="flex items-center gap-2 px-4 pt-3.5 pb-1">
-            <Activity className="w-4 h-4 shrink-0 text-sky-600" />
+            <Activity className="w-4 h-4 shrink-0 text-clinic-emerald" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Completed Treatments
             </span>
@@ -548,12 +548,12 @@ export default function ReportsPage() {
                 >
                   <path
                     d="M0.00,28.00 L50.00,16.00 L100.00,4.00 L100,32 L0,32 Z"
-                    fill="#0284c7"
+                    fill="#133622"
                     fillOpacity="0.12"
                   />
                   <path
                     d="M0.00,28.00 L50.00,16.00 L100.00,4.00"
-                    stroke="#0284c7"
+                    stroke="#133622"
                     strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -570,20 +570,20 @@ export default function ReportsPage() {
         {/* Card 5: VAT (15%) */}
         <div
           onClick={() => setIsReportModalOpen(true)}
-          className="relative flex flex-col rounded-2xl border border-sky-200/90 bg-white overflow-hidden shadow-xs cursor-pointer hover:bg-sky-50/40 transition-all before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-sky-600"
+          className="relative flex flex-col rounded-2xl border border-clinic-forest/20 bg-white overflow-hidden shadow-xs cursor-pointer hover:bg-clinic-wash/40 transition-all before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-forest"
         >
           <header className="flex items-center gap-2 px-4 pt-3.5 pb-1">
-            <Receipt className="w-4 h-4 shrink-0 text-sky-600" />
+            <Receipt className="w-4 h-4 shrink-0 text-clinic-emerald" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700">
               VAT (15%)
             </span>
-            <span className="ms-auto inline-flex items-center text-[10px] bg-sky-100 text-sky-800 font-bold px-1.5 py-0.5 rounded border border-sky-200">
+            <span className="ms-auto inline-flex items-center text-[10px] bg-clinic-lime/25 text-clinic-forest font-bold px-1.5 py-0.5 rounded border border-clinic-forest/20">
               15%
             </span>
           </header>
           <div className="flex-1 px-4 pb-3.5 min-w-0">
             <div className="flex flex-col gap-1">
-              <div className="text-xl sm:text-2xl text-sky-950 font-bold font-mono truncate">
+              <div className="text-xl sm:text-2xl text-clinic-ink font-bold font-mono truncate">
                 {periodTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB
               </div>
               <div className="flex items-center justify-between min-w-0 text-xs">
@@ -591,8 +591,8 @@ export default function ReportsPage() {
               </div>
               <div className="block w-full mt-2" style={{ height: 32 }}>
                 <div className="h-full flex items-end">
-                  <div className="w-full h-1.5 bg-sky-100 rounded-full overflow-hidden">
-                    <div className="w-full h-full bg-sky-600 rounded-full" />
+                  <div className="w-full h-1.5 bg-clinic-lime/25 rounded-full overflow-hidden">
+                    <div className="w-full h-full bg-clinic-forest rounded-full" />
                   </div>
                 </div>
               </div>
@@ -604,15 +604,15 @@ export default function ReportsPage() {
       {/* 4. MID SECTION: EARNINGS OVER TIME & PAYMENT CHANNELS */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Earnings Over Time Chart */}
-        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-emerald-500">
+        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-emerald">
           <header className="flex items-center justify-between px-4 pt-3.5 pb-1">
             <div className="flex items-center gap-2">
-              <LineChart className="w-4 h-4 shrink-0 text-emerald-600" />
+              <LineChart className="w-4 h-4 shrink-0 text-clinic-emerald" />
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Earnings Over Time ({currentStats.label})
               </span>
             </div>
-            <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+            <span className="text-xs font-mono font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
               {currentStats.trendPeakLabel}
             </span>
           </header>
@@ -627,7 +627,7 @@ export default function ReportsPage() {
                 >
                   <path
                     d="M8.00,190.26 L400.00,140.81 L792.00,8.00 L792.00,200 L8.00,200 Z"
-                    fill="#10b981"
+                    fill="#16794B"
                     fillOpacity="0.12"
                   />
                   <path
@@ -640,15 +640,15 @@ export default function ReportsPage() {
                   />
                   <path
                     d="M8.00,190.26 L400.00,140.81 L792.00,8.00"
-                    stroke="#10b981"
+                    stroke="#16794B"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     fill="none"
                   />
-                  <circle cx="8" cy="190.26" r="4.5" fill="#10b981" />
-                  <circle cx="400" cy="140.81" r="4.5" fill="#10b981" />
-                  <circle cx="792" cy="8.00" r="5" fill="#10b981" />
+                  <circle cx="8" cy="190.26" r="4.5" fill="#16794B" />
+                  <circle cx="400" cy="140.81" r="4.5" fill="#16794B" />
+                  <circle cx="792" cy="8.00" r="5" fill="#16794B" />
                 </svg>
 
                 {/* Date Axis Badges */}
@@ -676,9 +676,9 @@ export default function ReportsPage() {
         </div>
 
         {/* Payment Channels Donut Chart */}
-        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-sky-500">
+        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-forest">
           <header className="flex items-center gap-2 px-4 pt-3.5 pb-1">
-            <CreditCard className="w-4 h-4 shrink-0 text-sky-600" />
+            <CreditCard className="w-4 h-4 shrink-0 text-clinic-emerald" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Payment Channels ({currentStats.label})
             </span>
@@ -696,22 +696,22 @@ export default function ReportsPage() {
                 >
                   <path
                     d="M 74.000 0.000 A 74 74 0 0 1 104.860 141.258 L 98.188 126.716 A 58 58 0 0 0 74.000 16.000 Z"
-                    fill="#0284c7"
+                    fill="#133622"
                     className="cursor-pointer transition-opacity hover:opacity-80"
                   />
                   <path
                     d="M 104.860 141.258 A 74 74 0 0 1 0.017 75.575 L 16.013 75.235 A 58 58 0 0 0 98.188 126.716 Z"
-                    fill="#64748b"
+                    fill="#526058"
                     className="cursor-pointer transition-opacity hover:opacity-80"
                   />
                   <path
                     d="M 0.017 75.575 A 74 74 0 0 1 61.710 1.028 L 64.367 16.806 A 58 58 0 0 0 16.013 75.235 Z"
-                    fill="#6366f1"
+                    fill="#B2F12E"
                     className="cursor-pointer transition-opacity hover:opacity-80"
                   />
                   <path
                     d="M 61.710 1.028 A 74 74 0 0 1 74.000 0.000 L 74.000 16.000 A 58 58 0 0 0 64.367 16.806 Z"
-                    fill="#10b981"
+                    fill="#16794B"
                     className="cursor-pointer transition-opacity hover:opacity-80"
                   />
                 </svg>
@@ -731,7 +731,7 @@ export default function ReportsPage() {
               <ul className="flex-1 min-w-0 space-y-2">
                 <li className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-sky-600" />
+                    <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-clinic-forest" />
                     <span className="text-slate-700 font-medium">CBE Birr POS / Card</span>
                   </div>
                   <span className="font-mono font-bold text-slate-900">
@@ -751,7 +751,7 @@ export default function ReportsPage() {
 
                 <li className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-indigo-500" />
+                    <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-clinic-lime ring-1 ring-clinic-forest/30" />
                     <span className="text-slate-700 font-medium">Bank Transfer (RTGS)</span>
                   </div>
                   <span className="font-mono font-bold text-slate-900">
@@ -761,7 +761,7 @@ export default function ReportsPage() {
 
                 <li className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-emerald-500" />
+                    <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-clinic-emerald" />
                     <span className="text-slate-700 font-medium">Physical Cash</span>
                   </div>
                   <span className="font-mono font-bold text-slate-900">
@@ -775,16 +775,16 @@ export default function ReportsPage() {
       </section>
 
       {/* 4.5 TAX & VAT BREAKDOWN */}
-      <section className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-sky-600">
+      <section className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-forest">
         <header className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/50">
           <div className="flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-sky-600" />
+            <Building2 className="w-4 h-4 text-clinic-emerald" />
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
               Tax & VAT Breakdown
             </h3>
             <span className="text-[10px] font-mono text-slate-400">TIN {clinic.tinNumber || '0049283711'}</span>
           </div>
-          <span className="text-[10px] font-bold text-sky-800 bg-sky-100 px-2 py-0.5 rounded border border-sky-200">
+          <span className="text-[10px] font-bold text-clinic-forest bg-clinic-lime/25 px-2 py-0.5 rounded border border-clinic-forest/20">
             15% VAT
           </span>
         </header>
@@ -795,7 +795,7 @@ export default function ReportsPage() {
               <tr className="border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[10px] font-bold">
                 <th className="pb-2.5 font-semibold">Channel</th>
                 <th className="pb-2.5 font-semibold text-right">Net</th>
-                <th className="pb-2.5 font-semibold text-right text-sky-700">VAT (15%)</th>
+                <th className="pb-2.5 font-semibold text-right text-clinic-forest">VAT (15%)</th>
                 <th className="pb-2.5 font-semibold text-right text-slate-900">Gross</th>
                 <th className="pb-2.5 font-semibold text-center">Status</th>
               </tr>
@@ -803,14 +803,14 @@ export default function ReportsPage() {
             <tbody className="divide-y divide-slate-100 text-slate-700">
               <tr>
                 <td className="py-2.5 font-medium flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-sky-600" />
+                  <span className="w-2 h-2 rounded-full bg-clinic-forest" />
                   <span>CBE Birr</span>
                 </td>
                 <td className="py-2.5 text-right font-mono">{cbeTax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
-                <td className="py-2.5 text-right font-mono font-bold text-sky-700">+{cbeTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
+                <td className="py-2.5 text-right font-mono font-bold text-clinic-forest">+{cbeTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-right font-mono font-bold text-slate-900">{currentStats.cbeTotalETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-center">
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Reconciled</span>
+                  <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Reconciled</span>
                 </td>
               </tr>
               <tr>
@@ -819,34 +819,34 @@ export default function ReportsPage() {
                   <span>Telebirr</span>
                 </td>
                 <td className="py-2.5 text-right font-mono">{telebirrTax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
-                <td className="py-2.5 text-right font-mono font-bold text-sky-700">+{telebirrTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
+                <td className="py-2.5 text-right font-mono font-bold text-clinic-forest">+{telebirrTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-right font-mono font-bold text-slate-900">{currentStats.telebirrTotalETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-center">
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Reconciled</span>
+                  <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Reconciled</span>
                 </td>
               </tr>
               <tr>
                 <td className="py-2.5 font-medium flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500" />
+                  <span className="w-2 h-2 rounded-full bg-clinic-lime ring-1 ring-clinic-forest/30" />
                   <span>Bank Transfer</span>
                 </td>
                 <td className="py-2.5 text-right font-mono">{transferTax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
-                <td className="py-2.5 text-right font-mono font-bold text-sky-700">+{transferTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
+                <td className="py-2.5 text-right font-mono font-bold text-clinic-forest">+{transferTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-right font-mono font-bold text-slate-900">{currentStats.transferTotalETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-center">
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Reconciled</span>
+                  <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Reconciled</span>
                 </td>
               </tr>
               <tr>
                 <td className="py-2.5 font-medium flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span className="w-2 h-2 rounded-full bg-clinic-emerald" />
                   <span>Cash</span>
                 </td>
                 <td className="py-2.5 text-right font-mono">{cashTax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
-                <td className="py-2.5 text-right font-mono font-bold text-sky-700">+{cashTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
+                <td className="py-2.5 text-right font-mono font-bold text-clinic-forest">+{cashTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-right font-mono font-bold text-slate-900">{currentStats.cashTotalETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-center">
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Audited</span>
+                  <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Audited</span>
                 </td>
               </tr>
             </tbody>
@@ -856,10 +856,10 @@ export default function ReportsPage() {
                 <td className="py-2.5 text-right font-mono text-slate-800 text-xs font-bold">
                   {periodTax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB
                 </td>
-                <td className="py-2.5 text-right font-mono text-sky-800 text-xs font-bold">
+                <td className="py-2.5 text-right font-mono text-clinic-forest text-xs font-bold">
                   +{periodTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB
                 </td>
-                <td className="py-2.5 text-right font-mono text-emerald-700 text-xs font-bold">
+                <td className="py-2.5 text-right font-mono text-clinic-emerald text-xs font-bold">
                   {currentStats.collectedETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB
                 </td>
                 <td className="py-2.5 text-center">
@@ -872,9 +872,9 @@ export default function ReportsPage() {
       </section>
 
       {/* 5. DOCTOR EARNINGS */}
-      <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-sky-500">
+      <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-forest">
         <header className="flex items-center gap-2 px-4 pt-3.5 pb-1">
-          <Stethoscope className="w-4 h-4 shrink-0 text-sky-600" />
+          <Stethoscope className="w-4 h-4 shrink-0 text-clinic-emerald" />
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
             Doctor Earnings ({currentStats.label})
           </span>
@@ -889,7 +889,7 @@ export default function ReportsPage() {
                     <div className="text-sm font-semibold text-slate-900 truncate flex items-center gap-2">
                       <span>Dr. Senait Tadesse</span>
                       <span className="text-xs text-slate-400 font-normal font-amharic">ዶ/ር ሰናይት ታደሰ</span>
-                      <span className="text-[10px] bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded border border-blue-200">
+                      <span className="text-[10px] bg-clinic-wash text-clinic-forest font-semibold px-2 py-0.5 rounded border border-clinic-forest/20">
                         Lead Specialist · Chair 1
                       </span>
                     </div>
@@ -903,7 +903,7 @@ export default function ReportsPage() {
                 </div>
                 <div className="h-2.5 w-full rounded-full overflow-hidden bg-slate-100" aria-hidden="true">
                   <div
-                    className="h-full rounded-full transition-all duration-300 ease-out bg-sky-500"
+                    className="h-full rounded-full transition-all duration-300 ease-out bg-clinic-forest"
                     style={{ width: `${((currentStats.doc1ProductionETB / currentStats.productionETB) * 100).toFixed(0)}%` }}
                   />
                 </div>
@@ -918,7 +918,7 @@ export default function ReportsPage() {
                     <div className="text-sm font-semibold text-slate-900 truncate flex items-center gap-2">
                       <span>Dr. Dawit Bekele</span>
                       <span className="text-xs text-slate-400 font-normal font-amharic">ዶ/ር ዳዊት በቀለ</span>
-                      <span className="text-[10px] bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="text-[10px] bg-emerald-50 text-clinic-emerald font-semibold px-2 py-0.5 rounded border border-emerald-200">
                         Oral Surgeon · Chair 2
                       </span>
                     </div>
@@ -932,7 +932,7 @@ export default function ReportsPage() {
                 </div>
                 <div className="h-2.5 w-full rounded-full overflow-hidden bg-slate-100" aria-hidden="true">
                   <div
-                    className="h-full rounded-full transition-all duration-300 ease-out bg-emerald-500"
+                    className="h-full rounded-full transition-all duration-300 ease-out bg-clinic-emerald"
                     style={{ width: `${((currentStats.doc2ProductionETB / currentStats.productionETB) * 100).toFixed(0)}%` }}
                   />
                 </div>
@@ -944,9 +944,9 @@ export default function ReportsPage() {
 
       {/* 6. NEW PATIENTS & ATTENDANCE RATE */}
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-emerald-500">
+        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-emerald">
           <header className="flex items-center gap-2 px-4 pt-3.5 pb-1">
-            <UserPlus className="w-4 h-4 shrink-0 text-emerald-600" />
+            <UserPlus className="w-4 h-4 shrink-0 text-clinic-emerald" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               New Patients
             </span>
@@ -963,9 +963,9 @@ export default function ReportsPage() {
           </div>
         </div>
 
-        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-emerald-500">
+        <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-emerald">
           <header className="flex items-center gap-2 px-4 pt-3.5 pb-1">
-            <CalendarCheck className="w-4 h-4 shrink-0 text-emerald-600" />
+            <CalendarCheck className="w-4 h-4 shrink-0 text-clinic-emerald" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Patient Attendance Rate
             </span>
@@ -995,7 +995,7 @@ export default function ReportsPage() {
           <button
             type="button"
             onClick={() => setIsOverdueModalOpen(true)}
-            className="text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center gap-1 transition-colors"
+            className="text-xs font-semibold text-clinic-emerald hover:text-clinic-forest flex items-center gap-1 transition-colors"
           >
             <span>View All ({overduePatientsList.length})</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1120,7 +1120,7 @@ export default function ReportsPage() {
                   placeholder="Search overdue accounts by name, phone, or MRN..."
                   value={overdueSearchQuery}
                   onChange={(e) => setOverdueSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 />
               </div>
             </div>
@@ -1175,7 +1175,7 @@ export default function ReportsPage() {
                           setIsOverdueModalOpen(false);
                           sinnaStore.openPatientDrawer(patient.id);
                         }}
-                        className="px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors shadow-2xs"
+                        className="px-2.5 py-1.5 rounded-xl bg-clinic-forest text-white text-xs font-semibold hover:bg-clinic-forestHover transition-colors shadow-2xs"
                       >
                         Open Chart
                       </button>
@@ -1226,7 +1226,7 @@ export default function ReportsPage() {
                     type="button"
                     onClick={() => setSelectedTimeframe(period)}
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${selectedTimeframe === period
-                      ? 'bg-slate-900 text-white shadow-xs'
+                      ? 'bg-clinic-forest text-white shadow-xs'
                       : 'bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
                       }`}
                   >
@@ -1253,7 +1253,7 @@ export default function ReportsPage() {
                   type="button"
                   onClick={() => handleDownloadPDF(selectedTimeframe)}
                   disabled={isDownloadingPDF}
-                  className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-75 disabled:cursor-wait"
+                  className="px-3.5 py-1.5 bg-clinic-forest hover:bg-clinic-forestHover text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-75 disabled:cursor-wait"
                   title="Directly download genuine A4 PDF"
                 >
                   {isDownloadingPDF ? (

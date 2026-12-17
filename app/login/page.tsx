@@ -116,11 +116,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between selection:bg-blue-100">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between selection:bg-clinic-lime selection:text-clinic-forest">
       {/* 1. TOP MINIMALIST HEADER */}
       <header className="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-xs">
+          <div className="w-8 h-8 rounded-lg bg-clinic-forest text-clinic-lime flex items-center justify-center shadow-xs">
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 2C7.5 2 4 4.5 4 8c0 3.5 1.5 6 3 9 1 2 2 5 5 5s4-3 5-5c1.5-3 3-5.5 3-9 0-3.5-3.5-6-8-6z" />
             </svg>
@@ -151,7 +151,7 @@ export default function LoginPage() {
         <div className="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-7 shadow-card">
           {/* Card Header */}
           <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-blue-50 text-blue-600 mb-3 border border-blue-100">
+            <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-clinic-wash text-clinic-emerald mb-3 border border-clinic-forest/10">
               <Lock className="w-5 h-5" />
             </div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900">
@@ -172,7 +172,7 @@ export default function LoginPage() {
 
           {successMessage && (
             <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-clinic-emerald shrink-0" />
               <span>{successMessage}</span>
             </div>
           )}
@@ -191,7 +191,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@clinic.com"
-                  className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-slate-400"
+                  className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest transition-all placeholder:text-slate-400"
                 />
               </div>
             </div>
@@ -208,7 +208,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full pl-9 pr-9 py-2.5 text-xs sm:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-slate-400"
+                  className="w-full pl-9 pr-9 py-2.5 text-xs sm:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest transition-all placeholder:text-slate-400"
                 />
                 <button
                   type="button"
@@ -227,7 +227,7 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  className="w-4 h-4 rounded border-slate-300 text-clinic-emerald focus:ring-clinic-forest"
                 />
                 <span>Remember me</span>
               </label>
@@ -236,7 +236,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 active:scale-98 transition-all flex items-center justify-center gap-2 shadow-xs disabled:opacity-70"
+              className="w-full mt-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-clinic-forest text-white hover:bg-clinic-forestHover active:scale-98 transition-all flex items-center justify-center gap-2 shadow-xs disabled:opacity-70"
             >
               {isSubmitting ? (
                 <>
@@ -261,7 +261,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => fillCredentials('doctor')}
-                className="p-2 rounded-xl bg-slate-50 hover:bg-blue-50 hover:border-blue-200 border border-slate-200 text-left transition-all"
+                className="p-2 rounded-xl bg-slate-50 hover:bg-clinic-wash hover:border-clinic-forest/20 border border-slate-200 text-left transition-all"
               >
                 <span className="font-bold text-slate-800 block text-[11px]">Doctor</span>
                 <span className="text-[10px] text-slate-500 block truncate font-mono">doctor@boledental.et</span>
@@ -270,7 +270,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => fillCredentials('reception')}
-                className="p-2 rounded-xl bg-slate-50 hover:bg-blue-50 hover:border-blue-200 border border-slate-200 text-left transition-all"
+                className="p-2 rounded-xl bg-slate-50 hover:bg-clinic-wash hover:border-clinic-forest/20 border border-slate-200 text-left transition-all"
               >
                 <span className="font-bold text-slate-800 block text-[11px]">Front Desk</span>
                 <span className="text-[10px] text-slate-500 block truncate font-mono">reception@boledental.et</span>

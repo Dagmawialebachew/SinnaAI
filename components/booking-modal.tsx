@@ -254,9 +254,9 @@ export function BookingModal({
       <div className="relative w-full max-w-2xl max-h-[92vh] bg-white rounded-2xl shadow-float border border-slate-200 flex flex-col overflow-hidden">
         
         {/* Clinical Desk Header */}
-        <div className="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div className="px-5 py-3.5 bg-clinic-forest text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-600/30 border border-blue-400/40 flex items-center justify-center text-blue-400">
+            <div className="w-8 h-8 rounded-lg bg-clinic-forestCard border border-clinic-lime/40 flex items-center justify-center text-clinic-lime">
               <Calendar className="w-4 h-4" />
             </div>
             <div>
@@ -271,7 +271,7 @@ export function BookingModal({
           <button 
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+            className="w-7 h-7 rounded-lg bg-clinic-forestHover hover:bg-clinic-forestCard text-slate-300 hover:text-white flex items-center justify-center transition-colors"
             title="Close"
           >
             <X className="w-4 h-4" />
@@ -285,7 +285,7 @@ export function BookingModal({
           <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200 space-y-3">
             <div className="flex items-center justify-between pb-1 border-b border-slate-200/60">
               <span className="font-bold text-slate-900 uppercase tracking-wider text-[10px] flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-blue-600" />
+                <User className="w-3.5 h-3.5 text-clinic-emerald" />
                 1. Patient Identity & Contact
               </span>
               <div className="flex items-center gap-1">
@@ -294,7 +294,7 @@ export function BookingModal({
                   onClick={() => setPatientMode('new')}
                   className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
                     patientMode === 'new' 
-                      ? 'bg-blue-600 text-white' 
+                      ? 'bg-clinic-forest text-white' 
                       : 'bg-white text-slate-600 border border-slate-200'
                   }`}
                 >
@@ -305,7 +305,7 @@ export function BookingModal({
                   onClick={() => setPatientMode('existing')}
                   className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
                     patientMode === 'existing' 
-                      ? 'bg-blue-600 text-white' 
+                      ? 'bg-clinic-forest text-white' 
                       : 'bg-white text-slate-600 border border-slate-200'
                   }`}
                 >
@@ -325,7 +325,7 @@ export function BookingModal({
                     const match = existingPatients.find((p) => p.name === e.target.value);
                     if (match) handleSelectExistingPatient(match);
                   }}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 >
                   <option value="">-- Choose patient from directory --</option>
                   {existingPatients.map((p) => (
@@ -348,7 +348,7 @@ export function BookingModal({
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
                   placeholder="e.g. Abebe Kebede"
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 />
               </div>
 
@@ -362,7 +362,7 @@ export function BookingModal({
                   value={patientPhone}
                   onChange={(e) => setPatientPhone(e.target.value)}
                   placeholder="+251 91 122 3344"
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 />
               </div>
 
@@ -375,7 +375,7 @@ export function BookingModal({
                   value={subcity}
                   onChange={(e) => setSubcity(e.target.value)}
                   placeholder="e.g. Bole Subcity, Woreda 03, House #142"
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 />
               </div>
             </div>
@@ -384,7 +384,7 @@ export function BookingModal({
           {/* Section 2: Clinical Service (Allows Blank / Registration Only · 0 ETB) */}
           <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200 space-y-3">
             <span className="font-bold text-slate-900 uppercase tracking-wider text-[10px] flex items-center gap-1.5 pb-1 border-b border-slate-200/60">
-              <Stethoscope className="w-3.5 h-3.5 text-blue-600" />
+              <Stethoscope className="w-3.5 h-3.5 text-clinic-emerald" />
               2. Clinical Service / Procedure
             </span>
 
@@ -395,7 +395,7 @@ export function BookingModal({
               <select
                 value={selectedServiceId}
                 onChange={(e) => handleServiceChange(e.target.value)}
-                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
               >
                 <option value="">[ None / Registration Only · 0 ETB ] (Service TBD by Doctor)</option>
                 {clinic.services.map((s) => (
@@ -418,7 +418,7 @@ export function BookingModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Mild gingival bleeding on brushing, tooth #36 cold sensitivity..."
-                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
               />
             </div>
           </div>
@@ -426,7 +426,7 @@ export function BookingModal({
           {/* Section 3: Chair & Doctor Assignment */}
           <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200 space-y-3">
             <span className="font-bold text-slate-900 uppercase tracking-wider text-[10px] flex items-center gap-1.5 pb-1 border-b border-slate-200/60">
-              <Armchair className="w-3.5 h-3.5 text-blue-600" />
+              <Armchair className="w-3.5 h-3.5 text-clinic-emerald" />
               3. Operatory Chair & Doctor Assignment
             </span>
 
@@ -441,11 +441,11 @@ export function BookingModal({
                     onClick={() => setSelectedChairNumber(1)}
                     className={`p-2 rounded-lg border text-left flex items-center gap-2 transition-all ${
                       selectedChairNumber === 1
-                        ? 'border-blue-500 bg-blue-50 text-blue-900 ring-1 ring-blue-500 font-bold'
+                        ? 'border-clinic-forest bg-clinic-wash text-clinic-ink ring-1 ring-clinic-forest font-bold'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    <span className="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-clinic-forest shrink-0" />
                     <div>
                       <p className="text-xs">Chair 1</p>
                       <p className="text-[9px] text-slate-400">Main Operatory</p>
@@ -478,7 +478,7 @@ export function BookingModal({
                   {clinic.doctors.map((doc) => {
                     const isSelected = selectedDoctorId === doc.id;
                     const initials = doc.name.includes('Senait') ? 'ST' : 'DB';
-                    const color = initials === 'ST' ? 'bg-blue-600' : 'bg-emerald-600';
+                    const color = initials === 'ST' ? 'bg-clinic-forest' : 'bg-clinic-emerald';
                     return (
                       <button
                         key={doc.id}
@@ -508,7 +508,7 @@ export function BookingModal({
           {/* Section 4: Schedule Timing */}
           <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200 space-y-3">
             <span className="font-bold text-slate-900 uppercase tracking-wider text-[10px] flex items-center gap-1.5 pb-1 border-b border-slate-200/60">
-              <Clock className="w-3.5 h-3.5 text-blue-600" />
+              <Clock className="w-3.5 h-3.5 text-clinic-emerald" />
               4. Date & Appointment Slot
             </span>
 
@@ -520,7 +520,7 @@ export function BookingModal({
                 <select
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 >
                   {availableDates.map((d: { value: string; label: string }) => (
                     <option key={d.value} value={d.value}>
@@ -537,7 +537,7 @@ export function BookingModal({
                 <select
                   value={selectedSlot}
                   onChange={(e) => setSelectedSlot(e.target.value)}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-mono font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-mono font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 >
                   {TIME_SLOTS.map((slot) => (
                     <option key={slot} value={slot}>
@@ -553,7 +553,7 @@ export function BookingModal({
           <div className="bg-slate-50/80 rounded-xl p-3.5 border border-slate-200 space-y-3">
             <div className="flex items-center justify-between pb-1 border-b border-slate-200/60">
               <span className="font-bold text-slate-900 uppercase tracking-wider text-[10px] flex items-center gap-1.5">
-                <CreditCard className="w-3.5 h-3.5 text-emerald-600" />
+                <CreditCard className="w-3.5 h-3.5 text-clinic-emerald" />
                 5. Desk Financials & Payment Rail (MoR Compliant)
               </span>
               <span className="text-[10px] font-mono text-slate-500">
@@ -593,7 +593,7 @@ export function BookingModal({
                 }`}
               >
                 <p className="text-xs">Cash</p>
-                <p className="text-[9px] text-emerald-600 font-mono">Physical Birr</p>
+                <p className="text-[9px] text-clinic-emerald font-mono">Physical Birr</p>
               </button>
 
               <button
@@ -605,12 +605,12 @@ export function BookingModal({
                 }}
                 className={`p-2 rounded-lg border text-center transition-all ${
                   paymentRail === 'telebirr'
-                    ? 'border-blue-600 bg-blue-50 text-blue-900 font-bold shadow-2xs ring-1 ring-blue-600'
+                    ? 'border-clinic-forest bg-clinic-wash text-clinic-ink font-bold shadow-2xs ring-1 ring-clinic-forest'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
               >
                 <p className="text-xs">Telebirr POS</p>
-                <p className="text-[9px] text-blue-600 font-mono">Merchant QR</p>
+                <p className="text-[9px] text-clinic-emerald font-mono">Merchant QR</p>
               </button>
 
               <button
@@ -622,12 +622,12 @@ export function BookingModal({
                 }}
                 className={`p-2 rounded-lg border text-center transition-all ${
                   paymentRail === 'cbe_birr'
-                    ? 'border-purple-600 bg-purple-50 text-purple-900 font-bold shadow-2xs ring-1 ring-purple-600'
+                    ? 'border-clinic-forest bg-clinic-wash text-clinic-ink font-bold shadow-2xs ring-1 ring-clinic-forest'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
               >
                 <p className="text-xs">CBE Birr</p>
-                <p className="text-[9px] text-purple-600 font-mono">Terminal POS</p>
+                <p className="text-[9px] text-clinic-emerald font-mono">Terminal POS</p>
               </button>
             </div>
 
@@ -648,7 +648,7 @@ export function BookingModal({
                     else if (val >= totalFeeETB && totalFeeETB > 0) setPaymentStatus('fully_paid');
                     else setPaymentStatus('deposit_paid');
                   }}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 />
               </div>
 
@@ -662,7 +662,7 @@ export function BookingModal({
                   step="50"
                   value={totalFeeETB}
                   onChange={(e) => setTotalFeeETB(Number(e.target.value) || 0)}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 />
               </div>
 
@@ -673,7 +673,7 @@ export function BookingModal({
                 <select
                   value={paymentStatus}
                   onChange={(e) => setPaymentStatus(e.target.value as any)}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 >
                   <option value="none">Unpaid / 0 ETB (Later)</option>
                   <option value="deposit_paid">Deposit Paid</option>
@@ -695,7 +695,7 @@ export function BookingModal({
 
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm flex items-center gap-1.5 transition-colors"
+              className="px-5 py-2 rounded-xl text-xs font-bold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-sm flex items-center gap-1.5 transition-colors"
             >
               <Check className="w-4 h-4" />
               <span>Confirm &amp; Schedule Appointment</span>

@@ -1055,7 +1055,7 @@ export default function PatientsPage() {
           }`}>
             <div className="flex items-center gap-3">
               <div className={`w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-xs shrink-0 ${
-                isPaid ? 'bg-emerald-600' : 'bg-amber-600'
+                isPaid ? 'bg-clinic-emerald' : 'bg-amber-600'
               }`}>
                 {isPaid ? <CheckCircle2 className="w-5 h-5" /> : <CreditCard className="w-5 h-5" />}
               </div>
@@ -1085,7 +1085,7 @@ export default function PatientsPage() {
                 type="button"
                 disabled={isOwner}
                 onClick={() => sinnaStore.resumeTreatmentSession(currentAppointment.id)}
-                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs flex items-center gap-2 shrink-0 active:scale-98"
+                className="px-4 py-2.5 rounded-xl bg-clinic-emerald hover:bg-clinic-forestHover text-white text-xs font-bold shadow-xs flex items-center gap-2 shrink-0 active:scale-98"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Resume Treatment</span>
@@ -1098,9 +1098,9 @@ export default function PatientsPage() {
       if (currentAppointment.treatmentSession?.status === 'referred' && currentAppointment.treatmentSession.referral?.status === 'pending') {
         const ref = currentAppointment.treatmentSession.referral;
         return (
-          <div className="p-4 rounded-2xl border-2 border-blue-300 bg-blue-50/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl border-2 border-clinic-emerald/30 bg-clinic-wash/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-clinic-forest text-white flex items-center justify-center shadow-xs shrink-0">
                 <Send className="w-5 h-5" />
               </div>
               <div>
@@ -1108,7 +1108,7 @@ export default function PatientsPage() {
                   <h4 className="font-bold text-slate-900 text-sm">
                     Specialist Referral → {ref.toDoctorName}
                   </h4>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-clinic-lime/25 text-clinic-forest border border-clinic-forest/20">
                     From {ref.fromDoctorName}
                   </span>
                 </div>
@@ -1122,7 +1122,7 @@ export default function PatientsPage() {
               type="button"
               disabled={isOwner}
               onClick={() => sinnaStore.acceptReferredTreatment(currentAppointment.id)}
-              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs flex items-center gap-2 shrink-0 active:scale-98"
+              className="px-4 py-2.5 rounded-xl bg-clinic-forest hover:bg-clinic-forestHover text-white text-xs font-bold shadow-xs flex items-center gap-2 shrink-0 active:scale-98"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Accept &amp; Start Treatment</span>
@@ -1166,10 +1166,10 @@ export default function PatientsPage() {
                   ({currentPatient.nameAmharic})
                 </span>
                 {isCurrentOnlineBooking && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-sky-900 border border-sky-300 shadow-2xs font-amharic">
-                    <Globe className="w-3.5 h-3.5 text-sky-600" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-clinic-wash text-clinic-ink border border-clinic-emerald/30 shadow-2xs font-amharic">
+                    <Globe className="w-3.5 h-3.5 text-clinic-emerald" />
                     <span>በኦንላይን የተያዘ</span>
-                    <span className="text-[10px] font-mono bg-sky-200/80 text-sky-950 px-1.5 py-0.2 rounded font-semibold">
+                    <span className="text-[10px] font-mono bg-clinic-lime/25 text-clinic-ink px-1.5 py-0.2 rounded font-semibold">
                       300 ETB ተከፍሏል
                     </span>
                   </span>
@@ -1180,7 +1180,7 @@ export default function PatientsPage() {
                 <span className="text-slate-300">•</span>
                 <a
                   href={`tel:${currentPatient.phone}`}
-                  className="inline-flex items-center justify-center w-6 h-6 rounded-md text-sky-600 hover:bg-slate-100 transition-colors"
+                  className="inline-flex items-center justify-center w-6 h-6 rounded-md text-clinic-emerald hover:bg-slate-100 transition-colors"
                   aria-label={`Phone: ${currentPatient.phone}`}
                   title={currentPatient.phone}
                 >
@@ -1188,7 +1188,7 @@ export default function PatientsPage() {
                 </a>
                 <a
                   href={`mailto:${currentPatient.email}`}
-                  className="inline-flex items-center justify-center w-6 h-6 rounded-md text-sky-600 hover:bg-slate-100 transition-colors"
+                  className="inline-flex items-center justify-center w-6 h-6 rounded-md text-clinic-emerald hover:bg-slate-100 transition-colors"
                   aria-label={`Email: ${currentPatient.email}`}
                   title={currentPatient.email}
                 >
@@ -1214,7 +1214,7 @@ export default function PatientsPage() {
                     className={`rounded-xl font-bold inline-flex items-center transition-all px-3 py-1.5 text-xs gap-1.5 shadow-2xs ${
                       isOwner
                         ? 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
-                        : 'bg-slate-900 hover:bg-slate-800 text-white'
+                        : 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
                     }`}
                     title={isOwner ? 'Owner audit mode: Patient check-in restricted' : 'Check in patient to clinic waiting lounge'}
                   >
@@ -1240,8 +1240,8 @@ export default function PatientsPage() {
                         : assignedChair === 2 && isChair2Busy
                         ? 'bg-slate-400 text-white cursor-not-allowed opacity-75'
                         : assignedChair === 1
-                        ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                        ? 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
+                        : 'bg-clinic-emerald hover:bg-clinic-forestHover text-white'
                     }`}
                     title={
                       isOwner
@@ -1268,8 +1268,8 @@ export default function PatientsPage() {
 
                 {currentAppointment.status === 'in_progress' && (
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                      <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-clinic-wash text-clinic-forest border border-clinic-forest/20">
+                      <span className="w-2 h-2 rounded-full bg-clinic-lime ring-1 ring-clinic-forest/30 animate-pulse" />
                       <span>In Chair {currentAppointment.chairNumber || 1}</span>
                     </span>
                     <button
@@ -1295,11 +1295,11 @@ export default function PatientsPage() {
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border shadow-2xs transition-all ${
                         isOwner
                           ? 'bg-slate-200 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
-                          : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-200 active:scale-98'
+                          : 'bg-clinic-wash hover:bg-clinic-lime/25 text-clinic-forest border-clinic-forest/20 active:scale-98'
                       }`}
                       title="Forward selected treatment(s) to another specialist doctor"
                     >
-                      <Send className="w-3.5 h-3.5 text-blue-600" />
+                      <Send className="w-3.5 h-3.5 text-clinic-emerald" />
                       <span>Send To</span>
                     </button>
                     <button
@@ -1317,7 +1317,7 @@ export default function PatientsPage() {
                       className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-2xs transition-all ${
                         isOwner
                           ? 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
-                          : 'bg-slate-900 hover:bg-slate-800 text-white hover:shadow-card active:scale-98'
+                          : 'bg-clinic-forest hover:bg-clinic-forestHover text-white hover:shadow-card active:scale-98'
                       }`}
                       title={isOwner ? 'Owner audit mode: Clinical encounter completion restricted' : 'Finish treatment encounter and send patient to cashier desk'}
                     >
@@ -1333,7 +1333,7 @@ export default function PatientsPage() {
                       type="button"
                       disabled={isOwner}
                       onClick={() => sinnaStore.resumeTreatmentSession(currentAppointment.id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs active:scale-98"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-clinic-emerald hover:bg-clinic-forestHover text-white shadow-2xs active:scale-98"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Paid · Resume Treatment</span>
@@ -1348,7 +1348,7 @@ export default function PatientsPage() {
 
                 {currentAppointment.status === 'completed' && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-clinic-emerald" />
                     <span>Completed · Sent to Cashier</span>
                   </span>
                 )}
@@ -1370,7 +1370,7 @@ export default function PatientsPage() {
                 <button
                   type="button"
                   onClick={() => setActionsMenuOpen(!actionsMenuOpen)}
-                  className="rounded-md font-medium inline-flex items-center transition-colors px-2.5 py-1.5 text-xs gap-1.5 text-sky-700 bg-sky-50 hover:bg-sky-100 active:bg-sky-150 border border-sky-200 shadow-2xs shrink-0"
+                  className="rounded-md font-medium inline-flex items-center transition-colors px-2.5 py-1.5 text-xs gap-1.5 text-clinic-forest bg-clinic-wash hover:bg-clinic-lime/25 active:bg-clinic-lime/25 border border-clinic-forest/20 shadow-2xs shrink-0"
                 >
                   <Plus className="shrink-0 w-3.5 h-3.5" />
                   <span className="hidden sm:inline font-semibold">Actions</span>
@@ -1387,7 +1387,7 @@ export default function PatientsPage() {
                       }}
                       className="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center gap-2 text-slate-700"
                     >
-                      <Calendar className="w-3.5 h-3.5 text-sky-600" />
+                      <Calendar className="w-3.5 h-3.5 text-clinic-emerald" />
                       <span>Book Appointment</span>
                     </button>
                     <button
@@ -1399,7 +1399,7 @@ export default function PatientsPage() {
                       }}
                       className="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center gap-2 text-slate-700"
                     >
-                      <ClipboardList className="w-3.5 h-3.5 text-emerald-600" />
+                      <ClipboardList className="w-3.5 h-3.5 text-clinic-emerald" />
                       <span>New Treatment Plan</span>
                     </button>
                     <button
@@ -1450,7 +1450,7 @@ export default function PatientsPage() {
             onClick={() => setActiveProfileTab('summary')}
             className={`group relative inline-flex items-center min-w-0 font-medium rounded-lg transition-all grow justify-center px-3 py-2 text-xs sm:text-sm gap-2 ${
               activeProfileTab === 'summary'
-                ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
@@ -1465,7 +1465,7 @@ export default function PatientsPage() {
             onClick={() => setActiveProfileTab('info')}
             className={`group relative inline-flex items-center min-w-0 font-medium rounded-lg transition-all grow justify-center px-3 py-2 text-xs sm:text-sm gap-2 ${
               activeProfileTab === 'info'
-                ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
@@ -1481,7 +1481,7 @@ export default function PatientsPage() {
               onClick={() => setActiveProfileTab('clinical')}
               className={`group relative inline-flex items-center min-w-0 font-medium rounded-lg transition-all grow justify-center px-3 py-2 text-xs sm:text-sm gap-2 ${
                 activeProfileTab === 'clinical'
-                  ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                  ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
               }`}
             >
@@ -1497,7 +1497,7 @@ export default function PatientsPage() {
             onClick={() => setActiveProfileTab('administration')}
             className={`group relative inline-flex items-center min-w-0 font-medium rounded-lg transition-all grow justify-center px-3 py-2 text-xs sm:text-sm gap-2 ${
               activeProfileTab === 'administration'
-                ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
@@ -1512,7 +1512,7 @@ export default function PatientsPage() {
             onClick={() => setActiveProfileTab('gallery')}
             className={`group relative inline-flex items-center min-w-0 font-medium rounded-lg transition-all grow justify-center px-3 py-2 text-xs sm:text-sm gap-2 ${
               activeProfileTab === 'gallery'
-                ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
@@ -1527,7 +1527,7 @@ export default function PatientsPage() {
             onClick={() => setActiveProfileTab('activity')}
             className={`group relative inline-flex items-center min-w-0 font-medium rounded-lg transition-all grow justify-center px-3 py-2 text-xs sm:text-sm gap-2 ${
               activeProfileTab === 'activity'
-                ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
@@ -1543,17 +1543,17 @@ export default function PatientsPage() {
           <div className="space-y-4">
             {/* Arrival Dispatch Banner (Confirmed / Online Booking) */}
             {currentAppointment && (!currentAppointment.status || currentAppointment.status === 'confirmed' || currentAppointment.status === 'pending_hold') && (
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-500/10 via-sky-500/5 to-transparent border border-blue-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-clinic-forest/10 via-clinic-forest/5 to-transparent border border-clinic-forest/20 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-clinic-forest text-white flex items-center justify-center font-bold shadow-xs shrink-0">
                     <Check className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="font-bold text-slate-900 text-sm">Today&apos;s Appointment Confirmed</h3>
                       {isCurrentOnlineBooking && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-300 font-amharic">
-                          <Globe className="w-3 h-3 text-sky-600" />
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-clinic-lime/25 text-clinic-forest border border-clinic-emerald/30 font-amharic">
+                          <Globe className="w-3 h-3 text-clinic-emerald" />
                           <span>በኦንላይን የተያዘ (Online Booking)</span>
                         </span>
                       )}
@@ -1576,7 +1576,7 @@ export default function PatientsPage() {
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 ${
                       isOwner
                         ? 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
-                        : 'bg-slate-900 hover:bg-slate-800 text-white'
+                        : 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
                     }`}
                     title={isOwner ? 'Owner audit mode: Patient check-in restricted' : 'Check In to Waiting Lounge'}
                   >
@@ -1599,8 +1599,8 @@ export default function PatientsPage() {
                         : assignedChair === 2 && isChair2Busy
                         ? 'bg-slate-400 text-white cursor-not-allowed opacity-75'
                         : assignedChair === 1
-                        ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                        ? 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
+                        : 'bg-clinic-emerald hover:bg-clinic-forestHover text-white'
                     }`}
                     title={
                       isOwner
@@ -1645,9 +1645,9 @@ export default function PatientsPage() {
 
             {/* Waiting Lounge Dispatch Banner */}
             {currentAppointment && currentAppointment.status === 'checked_in' && (
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-300 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-clinic-forest/5 to-transparent border border-emerald-300 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-clinic-emerald text-white flex items-center justify-center font-bold shadow-xs shrink-0">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
@@ -1675,8 +1675,8 @@ export default function PatientsPage() {
                         : assignedChair === 2 && isChair2Busy
                         ? 'bg-slate-400 text-white cursor-not-allowed opacity-75'
                         : assignedChair === 1
-                        ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                        ? 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
+                        : 'bg-clinic-emerald hover:bg-clinic-forestHover text-white'
                     }`}
                     title={
                       isOwner
@@ -1725,10 +1725,10 @@ export default function PatientsPage() {
             {currentAppointment && (currentAppointment.status === 'completed' || currentAppointment.seatingStatus === 'sent_to_cashier') && store.currentUser.role !== 'doctor' && (
               <div className="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 shadow-2xs flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-5 h-5 text-clinic-emerald shrink-0" />
                   <div>
                     <span className="text-xs font-bold text-emerald-900">Encounter Completed · Transferred to Cashier Desk</span>
-                    <p className="text-[11px] text-emerald-700">Patient account transferred to reception for MoR fiscal invoice &amp; receipt checkout.</p>
+                    <p className="text-[11px] text-clinic-emerald">Patient account transferred to reception for MoR fiscal invoice &amp; receipt checkout.</p>
                   </div>
                 </div>
                 <Link
@@ -1746,7 +1746,7 @@ export default function PatientsPage() {
               <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-card flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-2">
-                    <Compass className="w-3.5 h-3.5 text-sky-500" />
+                    <Compass className="w-3.5 h-3.5 text-clinic-emerald" />
                     <span>Active Plan</span>
                   </div>
                   <h3 className="font-bold text-slate-900 text-sm">
@@ -1758,13 +1758,13 @@ export default function PatientsPage() {
                         ? `${currentPatient.activePlanProgress.completed}/${currentPatient.activePlanProgress.total} treatments`
                         : '1/2 treatments'}
                     </span>
-                    <span className="font-bold text-sky-600 font-mono">
+                    <span className="font-bold text-clinic-emerald font-mono">
                       {currentPatient.activePlanProgress ? `${currentPatient.activePlanProgress.percent}%` : '50%'}
                     </span>
                   </div>
                   <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1.5">
                     <div
-                      className="h-full bg-sky-500 rounded-full"
+                      className="h-full bg-clinic-forest rounded-full"
                       style={{
                         width: `${currentPatient.activePlanProgress ? currentPatient.activePlanProgress.percent : 50}%`,
                       }}
@@ -1779,7 +1779,7 @@ export default function PatientsPage() {
                       setActiveProfileTab('clinical');
                       setClinicalSubTab('treatment_plans');
                     }}
-                    className="w-full text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center justify-between group"
+                    className="w-full text-xs font-semibold text-clinic-emerald hover:text-clinic-forest flex items-center justify-between group"
                   >
                     <span>Open plan</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -1798,10 +1798,10 @@ export default function PatientsPage() {
                     {currentAppointment && (
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap ${
                         currentAppointment.status === 'in_progress'
-                          ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                          ? 'bg-clinic-wash text-clinic-forest border border-clinic-forest/20'
                           : currentAppointment.status === 'checked_in'
                           ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : 'bg-emerald-50 text-clinic-emerald border border-emerald-200'
                       }`}>
                         {currentAppointment.status === 'in_progress' ? 'In Chair' : currentAppointment.status === 'checked_in' ? 'Waiting' : 'Confirmed'}
                       </span>
@@ -1838,7 +1838,7 @@ export default function PatientsPage() {
                         className={`w-full py-1.5 px-2.5 rounded-xl text-xs font-bold transition-colors text-center shadow-2xs flex items-center justify-center gap-1.5 ${
                           isOwner
                             ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                            : 'bg-slate-900 hover:bg-slate-800 text-white'
+                            : 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
                         }`}
                       >
                         <Check className={`w-3.5 h-3.5 ${isOwner ? 'text-slate-400' : 'text-emerald-400'}`} />
@@ -1870,8 +1870,8 @@ export default function PatientsPage() {
                           isOwner || (assignedChair === 1 ? isChair1Busy : isChair2Busy)
                             ? 'bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed'
                             : assignedChair === 1
-                            ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                            : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                            ? 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
+                            : 'bg-clinic-emerald hover:bg-clinic-forestHover text-white'
                         }`}
                       >
                         <Armchair className="w-3.5 h-3.5" />
@@ -1899,7 +1899,7 @@ export default function PatientsPage() {
                     }}
                     title={isOwner ? 'Owner audit view: Appointment booking restricted' : 'Schedule appointment'}
                     className={`w-full text-xs font-semibold flex items-center justify-between group ${
-                      isOwner ? 'text-slate-400 cursor-not-allowed' : 'text-sky-600 hover:text-sky-700'
+                      isOwner ? 'text-slate-400 cursor-not-allowed' : 'text-clinic-emerald hover:text-clinic-forest'
                     }`}
                   >
                     <span>{isOwner ? 'Schedule appointment (Locked)' : 'Schedule appointment'}</span>
@@ -1936,7 +1936,7 @@ export default function PatientsPage() {
                   <button
                     type="button"
                     onClick={() => setActiveProfileTab('activity')}
-                    className="w-full text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center justify-between group"
+                    className="w-full text-xs font-semibold text-clinic-emerald hover:text-clinic-forest flex items-center justify-between group"
                   >
                     <span>Open appointment</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -1947,18 +1947,18 @@ export default function PatientsPage() {
               {/* Card 4: BALANCE (Reception/Cashier/Owner) OR PERSONAL INFORMATION (Doctor) */}
               {store.currentUser.role === 'doctor' ? (
                 <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-card flex flex-col justify-between relative overflow-hidden">
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-blue-600" />
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-clinic-forest" />
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
-                        <User className="w-3.5 h-3.5 text-blue-600" />
+                        <User className="w-3.5 h-3.5 text-clinic-emerald" />
                         <span>Personal Information</span>
                       </div>
                       {!isEditingPersonalInfo ? (
                         <button
                           type="button"
                           onClick={() => handleStartEditPersonalInfo(currentPatient)}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-clinic-emerald hover:text-clinic-forest transition-colors"
                         >
                           <Pencil className="w-3 h-3" />
                           <span>Edit</span>
@@ -2006,7 +2006,7 @@ export default function PatientsPage() {
                             type="text"
                             value={editName}
                             onChange={(e) => setEditName(e.target.value)}
-                            className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
+                            className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-clinic-forest bg-white"
                           />
                         </div>
                         <div>
@@ -2015,7 +2015,7 @@ export default function PatientsPage() {
                             type="text"
                             value={editNameAmharic}
                             onChange={(e) => setEditNameAmharic(e.target.value)}
-                            className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white font-amharic"
+                            className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-clinic-forest bg-white font-amharic"
                           />
                         </div>
                         <div className="grid grid-cols-2 gap-1.5">
@@ -2025,7 +2025,7 @@ export default function PatientsPage() {
                               type="text"
                               value={editPhone}
                               onChange={(e) => setEditPhone(e.target.value)}
-                              className="w-full px-2 py-1 text-xs rounded-lg border border-slate-200 font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
+                              className="w-full px-2 py-1 text-xs rounded-lg border border-slate-200 font-mono focus:outline-none focus:ring-1 focus:ring-clinic-forest bg-white"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-1">
@@ -2035,7 +2035,7 @@ export default function PatientsPage() {
                                 type="number"
                                 value={editAge}
                                 onChange={(e) => setEditAge(parseInt(e.target.value, 10) || 30)}
-                                className="w-full px-1.5 py-1 text-xs rounded-lg border border-slate-200 font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
+                                className="w-full px-1.5 py-1 text-xs rounded-lg border border-slate-200 font-mono focus:outline-none focus:ring-1 focus:ring-clinic-forest bg-white"
                               />
                             </div>
                             <div>
@@ -2043,7 +2043,7 @@ export default function PatientsPage() {
                               <select
                                 value={editGender}
                                 onChange={(e) => setEditGender(e.target.value as 'Female' | 'Male')}
-                                className="w-full px-1 py-1 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
+                                className="w-full px-1 py-1 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-clinic-forest bg-white"
                               >
                                 <option value="Female">F</option>
                                 <option value="Male">M</option>
@@ -2062,7 +2062,7 @@ export default function PatientsPage() {
                           <button
                             type="button"
                             onClick={() => handleSavePersonalInfo(currentPatient.id)}
-                            className="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-2xs transition-colors"
+                            className="px-3 py-1 rounded-lg text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-colors"
                           >
                             Save
                           </button>
@@ -2076,7 +2076,7 @@ export default function PatientsPage() {
                       <button
                         type="button"
                         onClick={() => setActiveProfileTab('info')}
-                        className="w-full text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center justify-between group"
+                        className="w-full text-xs font-semibold text-clinic-emerald hover:text-clinic-forest flex items-center justify-between group"
                       >
                         <span>Full registration demographics</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -2089,7 +2089,7 @@ export default function PatientsPage() {
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500" />
                   <div>
                     <div className="flex items-center gap-2 text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-1">
-                      <Wallet className="w-3.5 h-3.5 text-emerald-600" />
+                      <Wallet className="w-3.5 h-3.5 text-clinic-emerald" />
                       <span>Balance</span>
                     </div>
                     <p className="text-xs text-slate-500">Total collected / paid</p>
@@ -2107,7 +2107,7 @@ export default function PatientsPage() {
                     <button
                       type="button"
                       onClick={() => setActiveProfileTab('administration')}
-                      className="w-full text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center justify-between group"
+                      className="w-full text-xs font-semibold text-clinic-emerald hover:text-clinic-forest flex items-center justify-between group"
                     >
                       <span>Open ledger</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -2120,7 +2120,7 @@ export default function PatientsPage() {
               <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-card flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-2">
-                    <Stethoscope className="w-3.5 h-3.5 text-blue-600" />
+                    <Stethoscope className="w-3.5 h-3.5 text-clinic-emerald" />
                     <span>Diagnoses</span>
                   </div>
                   <p className="text-xs font-semibold text-slate-800">
@@ -2142,7 +2142,7 @@ export default function PatientsPage() {
                       setActiveProfileTab('clinical');
                       setClinicalSubTab('diagnosis');
                     }}
-                    className="w-full text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center justify-between group"
+                    className="w-full text-xs font-semibold text-clinic-emerald hover:text-clinic-forest flex items-center justify-between group"
                   >
                     <span>Open dental chart</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -2177,7 +2177,7 @@ export default function PatientsPage() {
                   <button
                     type="button"
                     onClick={() => setActiveProfileTab('info')}
-                    className="w-full text-xs font-semibold text-sky-600 hover:text-sky-700 flex items-center justify-between group"
+                    className="w-full text-xs font-semibold text-clinic-emerald hover:text-clinic-forest flex items-center justify-between group"
                   >
                     <span>Edit medical history</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -2191,16 +2191,16 @@ export default function PatientsPage() {
               {/* Card 7: Quick Actions */}
               <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-card">
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                  <Sparkles className="w-3.5 h-3.5 text-clinic-emerald" />
                   <span>Quick Actions</span>
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <button
                     type="button"
                     onClick={() => setBookingModalOpen(true)}
-                    className="p-2.5 rounded-xl border border-sky-200 bg-sky-50/70 hover:bg-sky-100/90 text-sky-900 font-semibold text-xs flex flex-col items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                    className="p-2.5 rounded-xl border border-clinic-forest/20 bg-clinic-wash/70 hover:bg-clinic-lime/25 text-clinic-ink font-semibold text-xs flex flex-col items-center justify-center gap-1.5 transition-colors shadow-2xs"
                   >
-                    <Calendar className="w-4 h-4 text-sky-600" />
+                    <Calendar className="w-4 h-4 text-clinic-emerald" />
                     <span>Appointment</span>
                   </button>
 
@@ -2250,7 +2250,7 @@ export default function PatientsPage() {
                     <span className="text-xs font-medium text-slate-800">Email Alerts</span>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input type="checkbox" defaultChecked className="sr-only peer" />
-                      <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500" />
+                      <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-clinic-forest" />
                     </label>
                   </div>
 
@@ -2258,7 +2258,7 @@ export default function PatientsPage() {
                     <span className="text-xs font-medium text-slate-800">AfroMessage SMS & WhatsApp</span>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input type="checkbox" defaultChecked className="sr-only peer" />
-                      <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500" />
+                      <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-clinic-forest" />
                     </label>
                   </div>
                 </div>
@@ -2297,7 +2297,7 @@ export default function PatientsPage() {
                 </div>
               ) : (
                 <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2 text-emerald-900 text-xs font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-clinic-emerald shrink-0" />
                   <span>No known allergies</span>
                 </div>
               )}
@@ -2378,7 +2378,7 @@ export default function PatientsPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="font-bold text-slate-900 text-sm">{currentPatient.name}</p>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-clinic-emerald border border-emerald-200">
                       Active
                     </span>
                   </div>
@@ -2488,7 +2488,7 @@ export default function PatientsPage() {
 
               <div>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  <Check className="w-3 h-3 text-emerald-600" />
+                  <Check className="w-3 h-3 text-clinic-emerald" />
                   Verified Patient Record
                 </span>
               </div>
@@ -2551,11 +2551,11 @@ export default function PatientsPage() {
                 onClick={() => setClinicalSubTab('diagnosis')}
                 className={`inline-flex items-center justify-center gap-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap px-3.5 py-1.5 flex-1 ${
                   clinicalSubTab === 'diagnosis'
-                    ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                    ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Stethoscope className="w-4 h-4 shrink-0 text-sky-600" />
+                <Stethoscope className="w-4 h-4 shrink-0 text-clinic-emerald" />
                 <span>Diagnosis</span>
               </button>
 
@@ -2566,11 +2566,11 @@ export default function PatientsPage() {
                 onClick={() => setClinicalSubTab('treatment_plans')}
                 className={`inline-flex items-center justify-center gap-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap px-3.5 py-1.5 flex-1 ${
                   clinicalSubTab === 'treatment_plans'
-                    ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                    ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <ClipboardList className="w-4 h-4 shrink-0 text-emerald-600" />
+                <ClipboardList className="w-4 h-4 shrink-0 text-clinic-emerald" />
                 <span>Treatment plans</span>
               </button>
 
@@ -2581,11 +2581,11 @@ export default function PatientsPage() {
                 onClick={() => setClinicalSubTab('appointments')}
                 className={`inline-flex items-center justify-center gap-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap px-3.5 py-1.5 flex-1 ${
                   clinicalSubTab === 'appointments'
-                    ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                    ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Calendar className="w-4 h-4 shrink-0 text-indigo-600" />
+                <Calendar className="w-4 h-4 shrink-0 text-clinic-emerald" />
                 <span>Appointments</span>
               </button>
 
@@ -2596,7 +2596,7 @@ export default function PatientsPage() {
                 onClick={() => setClinicalSubTab('history')}
                 className={`inline-flex items-center justify-center gap-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap px-3.5 py-1.5 flex-1 ${
                   clinicalSubTab === 'history'
-                    ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                    ? 'bg-clinic-lime/25 text-clinic-forest ring-1 ring-clinic-forest/20 shadow-xs font-semibold'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -2614,10 +2614,10 @@ export default function PatientsPage() {
                 {currentAppointment && (currentAppointment.status === 'completed' || currentAppointment.seatingStatus === 'sent_to_cashier') && store.currentUser.role !== 'doctor' && (
                   <div className="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 shadow-2xs flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-clinic-emerald shrink-0" />
                       <div>
                         <span className="text-xs font-bold text-emerald-900">Treatment Completed · Dispatched to Cashier Desk</span>
-                        <p className="text-[11px] text-emerald-700">Patient chart archived for this visit. Reception cashier bill is ready.</p>
+                        <p className="text-[11px] text-clinic-emerald">Patient chart archived for this visit. Reception cashier bill is ready.</p>
                       </div>
                     </div>
                     <Link
@@ -2656,10 +2656,10 @@ export default function PatientsPage() {
                 {currentAppointment && (currentAppointment.status === 'completed' || currentAppointment.seatingStatus === 'sent_to_cashier') && store.currentUser.role !== 'doctor' && (
                   <div className="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 shadow-2xs flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-clinic-emerald shrink-0" />
                       <div>
                         <span className="text-xs font-bold text-emerald-900">Treatment Completed · Dispatched to Cashier Desk</span>
-                        <p className="text-[11px] text-emerald-700">Patient chart archived for this visit. Reception cashier bill is ready.</p>
+                        <p className="text-[11px] text-clinic-emerald">Patient chart archived for this visit. Reception cashier bill is ready.</p>
                       </div>
                     </div>
                     <Link
@@ -2695,7 +2695,7 @@ export default function PatientsPage() {
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
                     <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-indigo-600" />
+                      <Calendar className="w-4 h-4 text-clinic-emerald" />
                       <span>Appointments & Operatory Visits</span>
                     </h4>
                     <p className="text-xs text-slate-500 mt-0.5">{clinic.name} Chair Scheduling Record</p>
@@ -2703,7 +2703,7 @@ export default function PatientsPage() {
                   <button
                     type="button"
                     onClick={() => setBookingModalOpen(true)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs transition-colors flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-colors flex items-center gap-1.5"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>New Appointment</span>
@@ -2713,10 +2713,10 @@ export default function PatientsPage() {
                 <div className="space-y-3 text-xs">
                   {/* Next appointment */}
                   {currentPatient.nextAppointment && (
-                    <div className="p-4 rounded-xl border border-sky-200 bg-sky-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-4 rounded-xl border border-clinic-forest/20 bg-clinic-wash/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-200">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-clinic-lime/25 text-clinic-forest border border-clinic-forest/20">
                             Upcoming Visit
                           </span>
                           <span className="font-bold text-slate-900">{currentPatient.nextAppointment.date}</span>
@@ -2730,7 +2730,7 @@ export default function PatientsPage() {
                           onClick={() => {
                             sinnaStore.toastSuccess('Checked In', `${currentPatient.name} marked as Arrived & Checked In.`);
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-2xs transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-clinic-forest hover:bg-clinic-forestHover text-white font-semibold text-xs shadow-2xs transition-colors"
                         >
                           Check In Patient
                         </button>
@@ -2746,14 +2746,14 @@ export default function PatientsPage() {
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-semibold text-slate-900">{currentPatient.lastVisit?.date || 'Oct 02, 2026 09:30 AM'}</span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-clinic-emerald border border-emerald-200">
                               Completed
                             </span>
                           </div>
                           <p className="text-slate-600 mt-0.5">{currentPatient.lastVisit?.procedure || 'Routine Oral Health Evaluation & Debridement'}</p>
                           <p className="text-[11px] text-slate-400">Chair 1 · Provider: {currentPatient.lastVisit?.doctor || 'Dr. Senait Tadesse'}</p>
                         </div>
-                        <span className="font-mono font-semibold text-emerald-700 self-start sm:self-auto">1,500 ETB Paid</span>
+                        <span className="font-mono font-semibold text-clinic-emerald self-start sm:self-auto">1,500 ETB Paid</span>
                       </div>
                     </div>
                   </div>
@@ -2798,7 +2798,7 @@ export default function PatientsPage() {
 
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
                     <p className="font-bold text-slate-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-sky-600" />
+                      <FileText className="w-3.5 h-3.5 text-clinic-emerald" />
                       <span>Radiographic & Examination Notes</span>
                     </p>
                     <p className="text-slate-600 leading-relaxed">
@@ -2820,14 +2820,14 @@ export default function PatientsPage() {
               <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
                 <div>
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <Receipt className="w-4 h-4 text-emerald-600" />
+                    <Receipt className="w-4 h-4 text-clinic-emerald" />
                     <span>Fiscal Transactions & Receipts (MoR Verified)</span>
                   </h3>
                   <p className="text-xs text-slate-500 font-mono">TIN: 0049283711 · Ethiopian Birr (ETB)</p>
                 </div>
                 <Link
                   href="/payments"
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-2xs flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-clinic-forest text-white hover:bg-clinic-forestHover shadow-2xs flex items-center gap-1.5"
                 >
                   <CreditCard className="w-3.5 h-3.5" />
                   <span>Cashier Desk</span>
@@ -2841,7 +2841,7 @@ export default function PatientsPage() {
                     <p className="text-slate-500">Service: Routine Cleaning & Scaling</p>
                   </div>
                   <div className="text-right font-mono">
-                    <p className="font-bold text-emerald-700">1,500 ETB</p>
+                    <p className="font-bold text-clinic-emerald">1,500 ETB</p>
                     <p className="text-slate-400 text-[10px]">CBE Birr POS</p>
                   </div>
                 </div>
@@ -2852,7 +2852,7 @@ export default function PatientsPage() {
                     <p className="text-slate-500">Chapa Online Gateway</p>
                   </div>
                   <div className="text-right font-mono">
-                    <p className="font-bold text-emerald-700">300 ETB</p>
+                    <p className="font-bold text-clinic-emerald">300 ETB</p>
                     <p className="text-slate-400 text-[10px]">Online Card</p>
                   </div>
                 </div>
@@ -2869,31 +2869,31 @@ export default function PatientsPage() {
             <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
               <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
                 <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <ImageIcon className="w-4 h-4 text-blue-600" />
+                  <ImageIcon className="w-4 h-4 text-clinic-emerald" />
                   <span>Diagnostic Radiographs & Imaging</span>
                 </h3>
                 <span className="text-xs text-slate-500 font-mono">Digital Sensor 2.0 (High Resolution)</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-xl border border-slate-200 overflow-hidden bg-slate-950 p-2 text-center text-xs text-slate-300">
-                  <div className="h-44 bg-slate-900 rounded-lg flex items-center justify-center font-mono text-slate-500 text-xs border border-slate-800">
+                <div className="rounded-xl border border-slate-200 overflow-hidden bg-clinic-forest p-2 text-center text-xs text-slate-300">
+                  <div className="h-44 bg-clinic-forest rounded-lg flex items-center justify-center font-mono text-slate-500 text-xs border border-slate-800">
                     [Bitewing Posterior X-Ray]
                   </div>
                   <p className="mt-2 font-semibold text-white">Posterior Right Bitewing</p>
                   <p className="text-[10px] text-slate-400">10/08/2026 · Caries check #16</p>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 overflow-hidden bg-slate-950 p-2 text-center text-xs text-slate-300">
-                  <div className="h-44 bg-slate-900 rounded-lg flex items-center justify-center font-mono text-slate-500 text-xs border border-slate-800">
+                <div className="rounded-xl border border-slate-200 overflow-hidden bg-clinic-forest p-2 text-center text-xs text-slate-300">
+                  <div className="h-44 bg-clinic-forest rounded-lg flex items-center justify-center font-mono text-slate-500 text-xs border border-slate-800">
                     [IOPA Periapical #36]
                   </div>
                   <p className="mt-2 font-semibold text-white">IOPA Tooth #36 (Endo)</p>
                   <p className="text-[10px] text-slate-400">10/08/2026 · Working length</p>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 overflow-hidden bg-slate-950 p-2 text-center text-xs text-slate-300">
-                  <div className="h-44 bg-slate-900 rounded-lg flex items-center justify-center font-mono text-slate-500 text-xs border border-slate-800">
+                <div className="rounded-xl border border-slate-200 overflow-hidden bg-clinic-forest p-2 text-center text-xs text-slate-300">
+                  <div className="h-44 bg-clinic-forest rounded-lg flex items-center justify-center font-mono text-slate-500 text-xs border border-slate-800">
                     [Orthopantomogram OPG Full Arch]
                   </div>
                   <p className="mt-2 font-semibold text-white">Panoramic Radiograph (OPG)</p>
@@ -2917,7 +2917,7 @@ export default function PatientsPage() {
                   onClick={() => setActivityFilter('all')}
                   className={`px-3 py-1.5 rounded-lg transition-colors ${
                     activityFilter === 'all'
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-clinic-forest text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -2929,7 +2929,7 @@ export default function PatientsPage() {
                   onClick={() => setActivityFilter('administrative')}
                   className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors ${
                     activityFilter === 'administrative'
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-clinic-forest text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -2942,7 +2942,7 @@ export default function PatientsPage() {
                   onClick={() => setActivityFilter('diagnosis')}
                   className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors ${
                     activityFilter === 'diagnosis'
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-clinic-forest text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -2955,7 +2955,7 @@ export default function PatientsPage() {
                   onClick={() => setActivityFilter('treatment')}
                   className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors ${
                     activityFilter === 'treatment'
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-clinic-forest text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -2968,7 +2968,7 @@ export default function PatientsPage() {
                   onClick={() => setActivityFilter('plan')}
                   className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors ${
                     activityFilter === 'plan'
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-clinic-forest text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -2981,7 +2981,7 @@ export default function PatientsPage() {
                   onClick={() => setActivityFilter('clinical')}
                   className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg transition-colors ${
                     activityFilter === 'clinical'
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-clinic-forest text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -3001,7 +3001,7 @@ export default function PatientsPage() {
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold shadow-2xs self-end sm:self-auto transition-colors ${
                   isOwner
                     ? 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-300'
-                    : 'bg-sky-500 hover:bg-sky-600 text-white'
+                    : 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
                 }`}
               >
                 <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -3020,9 +3020,9 @@ export default function PatientsPage() {
                 const borderAccent = isTreatment
                   ? 'border-l-4 border-l-emerald-500'
                   : isDiagnosis
-                  ? 'border-l-4 border-l-blue-500'
+                  ? 'border-l-4 border-l-clinic-forest'
                   : isPlan
-                  ? 'border-l-4 border-l-indigo-500'
+                  ? 'border-l-4 border-l-clinic-forest'
                   : isClinical
                   ? 'border-l-4 border-l-rose-500'
                   : 'border-l-4 border-l-slate-400';
@@ -3041,11 +3041,11 @@ export default function PatientsPage() {
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                             isTreatment
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              ? 'bg-emerald-50 text-clinic-emerald border border-emerald-200'
                               : isDiagnosis
-                              ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                              ? 'bg-clinic-wash text-clinic-forest border border-clinic-forest/20'
                               : isPlan
-                              ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                              ? 'bg-clinic-wash text-clinic-forest border border-clinic-forest/20'
                               : 'bg-slate-100 text-slate-700 border border-slate-200'
                           }`}
                         >
@@ -3119,7 +3119,7 @@ export default function PatientsPage() {
                   <select
                     value={newNoteCategory}
                     onChange={(e) => setNewNoteCategory(e.target.value as any)}
-                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-sky-500 bg-white"
+                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-clinic-forest bg-white"
                   >
                     <option value="administrative">Administrative</option>
                     <option value="clinical">Clinical Observation</option>
@@ -3136,7 +3136,7 @@ export default function PatientsPage() {
                     value={newNoteContent}
                     onChange={(e) => setNewNoteContent(e.target.value)}
                     placeholder="Enter clinical observations, follow-up recommendations, or patient requests..."
-                    className="w-full p-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-sky-500"
+                    className="w-full p-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                     required
                   />
                 </div>
@@ -3151,7 +3151,7 @@ export default function PatientsPage() {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold shadow-2xs"
+                    className="px-4 py-2 rounded-xl bg-clinic-forest hover:bg-clinic-forestHover text-white font-semibold shadow-2xs"
                   >
                     Save Note
                   </button>
@@ -3222,7 +3222,7 @@ export default function PatientsPage() {
             <button
               type="button"
               onClick={() => setNewPatientModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-colors"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               <span>New patient</span>
@@ -3264,7 +3264,7 @@ export default function PatientsPage() {
           }}
           className={`p-3.5 rounded-2xl border text-left transition-all ${
             dateTab === 'all' && !onlineOnly && !withDebtOnly
-              ? 'bg-gradient-to-br from-[#E6FAF2] via-[#EDFDF7] to-[#F2FCF8] border-[#34D399] ring-2 ring-emerald-400/30 shadow-card'
+              ? 'bg-gradient-to-br from-clinic-wash via-brand-surface to-brand-surface border-clinic-emerald ring-2 ring-emerald-400/30 shadow-card'
               : 'bg-white hover:bg-slate-50/80 text-slate-800 border-slate-200/90 shadow-2xs'
           }`}
         >
@@ -3273,7 +3273,7 @@ export default function PatientsPage() {
               All Directory
             </span>
             {dateTab === 'all' && !onlineOnly && !withDebtOnly ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900 text-white text-[9px] font-bold tracking-wider uppercase">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-clinic-forest text-white text-[9px] font-bold tracking-wider uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Active
               </span>
@@ -3284,7 +3284,7 @@ export default function PatientsPage() {
           <div className="text-2xl font-black text-slate-900 tracking-tight">
             {directoryStats.total}
           </div>
-          <p className={`text-[10px] mt-0.5 truncate ${dateTab === 'all' && !onlineOnly && !withDebtOnly ? 'text-emerald-700 font-medium' : 'text-slate-400'}`}>
+          <p className={`text-[10px] mt-0.5 truncate ${dateTab === 'all' && !onlineOnly && !withDebtOnly ? 'text-clinic-emerald font-medium' : 'text-slate-400'}`}>
             Master Patient Records
           </p>
         </button>
@@ -3295,7 +3295,7 @@ export default function PatientsPage() {
           onClick={() => setDateTab('today')}
           className={`p-3.5 rounded-2xl border text-left transition-all ${
             dateTab === 'today'
-              ? 'bg-gradient-to-br from-[#E6FAF2] via-[#EDFDF7] to-[#F2FCF8] border-[#34D399] ring-2 ring-emerald-400/30 shadow-card'
+              ? 'bg-gradient-to-br from-clinic-wash via-brand-surface to-brand-surface border-clinic-emerald ring-2 ring-emerald-400/30 shadow-card'
               : 'bg-white hover:bg-slate-50/80 text-slate-800 border-slate-200/90 shadow-2xs'
           }`}
         >
@@ -3304,18 +3304,18 @@ export default function PatientsPage() {
               Visiting Today
             </span>
             {dateTab === 'today' ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900 text-white text-[9px] font-bold tracking-wider uppercase">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-clinic-forest text-white text-[9px] font-bold tracking-wider uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Active
               </span>
             ) : (
-              <Calendar className="w-4 h-4 text-emerald-600" />
+              <Calendar className="w-4 h-4 text-clinic-emerald" />
             )}
           </div>
           <div className="text-2xl font-black text-slate-900 tracking-tight">
             {directoryStats.todayCount}
           </div>
-          <p className={`text-[10px] mt-0.5 truncate ${dateTab === 'today' ? 'text-emerald-700 font-medium' : 'text-slate-400'}`}>
+          <p className={`text-[10px] mt-0.5 truncate ${dateTab === 'today' ? 'text-clinic-emerald font-medium' : 'text-slate-400'}`}>
             Live Chairs & Waiting
           </p>
         </button>
@@ -3326,7 +3326,7 @@ export default function PatientsPage() {
           onClick={() => setDateTab('tomorrow')}
           className={`p-3.5 rounded-2xl border text-left transition-all ${
             dateTab === 'tomorrow'
-              ? 'bg-gradient-to-br from-[#E6FAF2] via-[#EDFDF7] to-[#F2FCF8] border-[#34D399] ring-2 ring-emerald-400/30 shadow-card'
+              ? 'bg-gradient-to-br from-clinic-wash via-brand-surface to-brand-surface border-clinic-emerald ring-2 ring-emerald-400/30 shadow-card'
               : 'bg-white hover:bg-slate-50/80 text-slate-800 border-slate-200/90 shadow-2xs'
           }`}
         >
@@ -3335,18 +3335,18 @@ export default function PatientsPage() {
               Visiting Tomorrow
             </span>
             {dateTab === 'tomorrow' ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900 text-white text-[9px] font-bold tracking-wider uppercase">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-clinic-forest text-white text-[9px] font-bold tracking-wider uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Active
               </span>
             ) : (
-              <Clock className="w-4 h-4 text-sky-600" />
+              <Clock className="w-4 h-4 text-clinic-emerald" />
             )}
           </div>
           <div className="text-2xl font-black text-slate-900 tracking-tight">
             {directoryStats.tomorrowCount}
           </div>
-          <p className={`text-[10px] mt-0.5 truncate ${dateTab === 'tomorrow' ? 'text-emerald-700 font-medium' : 'text-slate-400'}`}>
+          <p className={`text-[10px] mt-0.5 truncate ${dateTab === 'tomorrow' ? 'text-clinic-emerald font-medium' : 'text-slate-400'}`}>
             Upcoming Appointments
           </p>
         </button>
@@ -3357,7 +3357,7 @@ export default function PatientsPage() {
           onClick={() => setOnlineOnly(!onlineOnly)}
           className={`p-3.5 rounded-2xl border text-left transition-all ${
             onlineOnly
-              ? 'bg-gradient-to-br from-[#E6FAF2] via-[#EDFDF7] to-[#F2FCF8] border-[#34D399] ring-2 ring-emerald-400/30 shadow-card'
+              ? 'bg-gradient-to-br from-clinic-wash via-brand-surface to-brand-surface border-clinic-emerald ring-2 ring-emerald-400/30 shadow-card'
               : 'bg-white hover:bg-slate-50/80 text-slate-800 border-slate-200/90 shadow-2xs'
           }`}
         >
@@ -3366,18 +3366,18 @@ export default function PatientsPage() {
               Online Bookings
             </span>
             {onlineOnly ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900 text-white text-[9px] font-bold tracking-wider uppercase">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-clinic-forest text-white text-[9px] font-bold tracking-wider uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Active
               </span>
             ) : (
-              <Globe className="w-4 h-4 text-indigo-600" />
+              <Globe className="w-4 h-4 text-clinic-emerald" />
             )}
           </div>
           <div className="text-2xl font-black text-slate-900 tracking-tight">
             {directoryStats.onlineCount}
           </div>
-          <p className={`text-[10px] mt-0.5 truncate ${onlineOnly ? 'text-emerald-700 font-medium' : 'text-slate-400'}`}>
+          <p className={`text-[10px] mt-0.5 truncate ${onlineOnly ? 'text-clinic-emerald font-medium' : 'text-slate-400'}`}>
             300 ETB Deposit Hold
           </p>
         </button>
@@ -3389,7 +3389,7 @@ export default function PatientsPage() {
             onClick={() => setWithDebtOnly(!withDebtOnly)}
             className={`p-3.5 rounded-2xl border text-left transition-all col-span-2 sm:col-span-1 ${
               withDebtOnly
-                ? 'bg-gradient-to-br from-[#E6FAF2] via-[#EDFDF7] to-[#F2FCF8] border-[#34D399] ring-2 ring-emerald-400/30 shadow-card'
+                ? 'bg-gradient-to-br from-clinic-wash via-brand-surface to-brand-surface border-clinic-emerald ring-2 ring-emerald-400/30 shadow-card'
                 : 'bg-white hover:bg-slate-50/80 text-slate-800 border-slate-200/90 shadow-2xs'
             }`}
           >
@@ -3398,7 +3398,7 @@ export default function PatientsPage() {
                 With Balance
               </span>
               {withDebtOnly ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900 text-white text-[9px] font-bold tracking-wider uppercase">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-clinic-forest text-white text-[9px] font-bold tracking-wider uppercase">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Active
                 </span>
@@ -3409,7 +3409,7 @@ export default function PatientsPage() {
             <div className="text-2xl font-black text-slate-900 tracking-tight font-mono">
               {directoryStats.totalDebtETB.toLocaleString()} <span className="text-xs font-sans font-medium text-slate-500">ETB</span>
             </div>
-            <p className={`text-[10px] mt-0.5 truncate ${withDebtOnly ? 'text-emerald-700 font-medium' : 'text-slate-400'}`}>
+            <p className={`text-[10px] mt-0.5 truncate ${withDebtOnly ? 'text-clinic-emerald font-medium' : 'text-slate-400'}`}>
               {directoryStats.debtCount} Patients with Debt
             </p>
           </button>
@@ -3424,7 +3424,7 @@ export default function PatientsPage() {
             onClick={() => setDateTab('all')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
               dateTab === 'all'
-                ? 'bg-emerald-600 text-white shadow-xs font-bold'
+                ? 'bg-clinic-emerald text-white shadow-xs font-bold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
@@ -3440,8 +3440,8 @@ export default function PatientsPage() {
             onClick={() => setDateTab('today')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
               dateTab === 'today'
-                ? 'bg-emerald-600 text-white shadow-xs font-bold'
-                : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/60'
+                ? 'bg-clinic-emerald text-white shadow-xs font-bold'
+                : 'text-slate-600 hover:text-clinic-emerald hover:bg-emerald-50/60'
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -3456,13 +3456,13 @@ export default function PatientsPage() {
             onClick={() => setDateTab('tomorrow')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
               dateTab === 'tomorrow'
-                ? 'bg-emerald-600 text-white shadow-xs font-bold'
-                : 'text-slate-600 hover:text-sky-700 hover:bg-sky-50/60'
+                ? 'bg-clinic-emerald text-white shadow-xs font-bold'
+                : 'text-slate-600 hover:text-clinic-forest hover:bg-clinic-wash/60'
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
             <span>Tomorrow</span>
-            <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${dateTab === 'tomorrow' ? 'bg-emerald-700 text-white' : 'bg-sky-100 text-sky-800'}`}>
+            <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${dateTab === 'tomorrow' ? 'bg-emerald-700 text-white' : 'bg-clinic-lime/25 text-clinic-forest'}`}>
               {directoryStats.tomorrowCount}
             </span>
           </button>
@@ -3472,7 +3472,7 @@ export default function PatientsPage() {
             onClick={() => setDateTab('yesterday')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
               dateTab === 'yesterday'
-                ? 'bg-emerald-600 text-white shadow-xs font-bold'
+                ? 'bg-clinic-emerald text-white shadow-xs font-bold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
@@ -3485,7 +3485,7 @@ export default function PatientsPage() {
             onClick={() => setDateTab('upcoming')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
               dateTab === 'upcoming'
-                ? 'bg-emerald-600 text-white shadow-xs font-bold'
+                ? 'bg-clinic-emerald text-white shadow-xs font-bold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
@@ -3501,7 +3501,7 @@ export default function PatientsPage() {
               ? 'bg-emerald-50 border-emerald-300 text-emerald-900 ring-1 ring-emerald-300'
               : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
           }`}>
-            <Calendar className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <Calendar className="w-3.5 h-3.5 text-clinic-emerald shrink-0" />
             <input
               type="date"
               value={customDate}
@@ -3528,7 +3528,7 @@ export default function PatientsPage() {
                 placeholder="Search by name, phone..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-7 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1.5 focus:ring-sky-500 shadow-2xs transition-colors"
+                className="w-full pl-9 pr-7 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1.5 focus:ring-clinic-forest shadow-2xs transition-colors"
               />
               {searchQuery && (
                 <button
@@ -3547,7 +3547,7 @@ export default function PatientsPage() {
                 <select
                   value={doctorFilter}
                   onChange={(e) => setDoctorFilter(e.target.value as any)}
-                  className="appearance-none pl-7 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+                  className="appearance-none pl-7 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 >
                   <option value="all">Specialist: All Doctors</option>
                   <option value="senait">Dr. Senait Tadesse (Chair 1)</option>
@@ -3563,7 +3563,7 @@ export default function PatientsPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as any)}
-                className="appearance-none pl-6 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+                className="appearance-none pl-6 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
               >
                 <option value="active">Status · Active</option>
                 <option value="all">Status · All</option>
@@ -3579,7 +3579,7 @@ export default function PatientsPage() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="appearance-none pl-7 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+              className="appearance-none pl-7 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
             >
               <option value="last_visit">Sort · Last visit / schedule</option>
               <option value="name">Sort · Patient Name (A-Z)</option>
@@ -3604,11 +3604,11 @@ export default function PatientsPage() {
               onClick={() => setOnlineOnly(!onlineOnly)}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-semibold transition-all shadow-2xs ${
                 onlineOnly
-                  ? 'bg-indigo-600 border-indigo-600 text-white font-bold'
+                  ? 'bg-clinic-forest border-clinic-forest text-white font-bold'
                   : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
-              <Globe className={`w-3.5 h-3.5 ${onlineOnly ? 'text-white' : 'text-indigo-600'}`} />
+              <Globe className={`w-3.5 h-3.5 ${onlineOnly ? 'text-white' : 'text-clinic-emerald'}`} />
               <span>Online Bookings</span>
             </button>
 
@@ -3634,7 +3634,7 @@ export default function PatientsPage() {
               onClick={() => setOnlyDoNotContact(!onlyDoNotContact)}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-semibold transition-all shadow-2xs ${
                 onlyDoNotContact
-                  ? 'bg-slate-900 border-slate-900 text-white'
+                  ? 'bg-clinic-forest border-slate-900 text-white'
                   : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -3690,7 +3690,7 @@ export default function PatientsPage() {
                   setStatusFilter('active');
                   if (!isDoctor) setDoctorFilter('all');
                 }}
-                className="mt-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-2xs transition-colors"
+                className="mt-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-clinic-forest text-white hover:bg-clinic-forestHover shadow-2xs transition-colors"
               >
                 Reset All Filters
               </button>
@@ -3743,27 +3743,27 @@ export default function PatientsPage() {
                       <div className={`w-10 h-10 rounded-full border font-bold text-xs flex items-center justify-center transition-colors shadow-2xs ${
                         isCancelled
                           ? 'bg-rose-100 border-rose-300 text-rose-800'
-                          : 'bg-slate-100 border-slate-200 text-slate-700 group-hover:border-sky-300 group-hover:text-sky-700'
+                          : 'bg-slate-100 border-slate-200 text-slate-700 group-hover:border-clinic-emerald/30 group-hover:text-clinic-forest'
                       }`}>
                         {initials}
                       </div>
 
                       {/* Live Chair / Waiting indicator beacon */}
                       {isInChair && (
-                        <span className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-blue-500 rounded-full ring-2 ring-white animate-pulse" />
+                        <span className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-clinic-forest rounded-full ring-2 ring-white animate-pulse" />
                       )}
                       {!isInChair && isWaiting && (
                         <span className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full ring-2 ring-white animate-pulse" />
                       )}
                       {!isInChair && !isWaiting && info.isOnline && (
-                        <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-sky-500 rounded-full ring-2 ring-white" />
+                        <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-clinic-forest rounded-full ring-2 ring-white" />
                       )}
                     </div>
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className={`font-semibold text-xs transition-colors truncate ${
-                          isCancelled ? 'text-rose-600 font-bold group-hover:text-rose-700' : 'text-slate-900 group-hover:text-sky-700'
+                          isCancelled ? 'text-rose-600 font-bold group-hover:text-rose-700' : 'text-slate-900 group-hover:text-clinic-forest'
                         }`}>
                           {displayName}
                         </p>
@@ -3806,13 +3806,13 @@ export default function PatientsPage() {
                     {/* Schedule / Visit Badge */}
                     {info.isToday ? (
                       <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse shrink-0" />
-                        <Calendar className="w-3 h-3 text-emerald-600 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-clinic-emerald animate-pulse shrink-0" />
+                        <Calendar className="w-3 h-3 text-clinic-emerald shrink-0" />
                         <span>Today {info.time}</span>
                       </span>
                     ) : info.isTomorrow ? (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-300 flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0">
-                        <Clock className="w-3 h-3 text-sky-600 shrink-0" />
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-clinic-wash text-clinic-forest border border-clinic-emerald/30 flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0">
+                        <Clock className="w-3 h-3 text-clinic-emerald shrink-0" />
                         <span>Tomorrow {info.time}</span>
                       </span>
                     ) : info.isUpcoming ? (
@@ -3824,8 +3824,8 @@ export default function PatientsPage() {
 
                     {/* Online Reservation Badge */}
                     {info.isOnline && (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 flex items-center gap-1 shadow-2xs font-amharic hidden sm:inline-flex whitespace-nowrap shrink-0">
-                        <Globe className="w-3 h-3 text-indigo-600 shrink-0" />
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-clinic-wash text-clinic-ink border border-clinic-forest/20 flex items-center gap-1 shadow-2xs font-amharic hidden sm:inline-flex whitespace-nowrap shrink-0">
+                        <Globe className="w-3 h-3 text-clinic-emerald shrink-0" />
                         <span>በኦንላይን (300 ETB)</span>
                       </span>
                     )}
@@ -3874,7 +3874,7 @@ export default function PatientsPage() {
                     placeholder="e.g. Tigist Alemu"
                     value={newPatientForm.name}
                     onChange={(e) => setNewPatientForm({ ...newPatientForm, name: e.target.value })}
-                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-sky-500"
+                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                   />
                 </div>
                 <div>
@@ -3884,7 +3884,7 @@ export default function PatientsPage() {
                     placeholder="e.g. ትዕግስት አለሙ ደስታ"
                     value={newPatientForm.nameAmharic}
                     onChange={(e) => setNewPatientForm({ ...newPatientForm, nameAmharic: e.target.value })}
-                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-sky-500 font-amharic"
+                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-clinic-forest font-amharic"
                   />
                 </div>
               </div>
@@ -3897,7 +3897,7 @@ export default function PatientsPage() {
                     required
                     value={newPatientForm.phone}
                     onChange={(e) => setNewPatientForm({ ...newPatientForm, phone: e.target.value })}
-                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-sky-500 font-mono"
+                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-clinic-forest font-mono"
                   />
                 </div>
                 <div>
@@ -3907,7 +3907,7 @@ export default function PatientsPage() {
                     placeholder="patient@gmail.com"
                     value={newPatientForm.email}
                     onChange={(e) => setNewPatientForm({ ...newPatientForm, email: e.target.value })}
-                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-sky-500"
+                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                   />
                 </div>
               </div>
@@ -3919,7 +3919,7 @@ export default function PatientsPage() {
                     type="number"
                     value={newPatientForm.age}
                     onChange={(e) => setNewPatientForm({ ...newPatientForm, age: Number(e.target.value) })}
-                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-sky-500"
+                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                   />
                 </div>
                 <div>
@@ -3927,7 +3927,7 @@ export default function PatientsPage() {
                   <select
                     value={newPatientForm.gender}
                     onChange={(e) => setNewPatientForm({ ...newPatientForm, gender: e.target.value as any })}
-                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-sky-500 bg-white"
+                    className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-clinic-forest bg-white"
                   >
                     <option value="Female">Female</option>
                     <option value="Male">Male</option>
@@ -3942,7 +3942,7 @@ export default function PatientsPage() {
                   placeholder="e.g. Penicillin, Nickel allergy"
                   value={newPatientForm.allergies}
                   onChange={(e) => setNewPatientForm({ ...newPatientForm, allergies: e.target.value })}
-                  className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-sky-500"
+                  className="w-full p-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 />
               </div>
 
@@ -4010,7 +4010,7 @@ export default function PatientsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold shadow-2xs"
+                  className="px-4 py-2 rounded-xl bg-clinic-forest hover:bg-clinic-forestHover text-white font-semibold shadow-2xs"
                 >
                   Save & Register
                 </button>

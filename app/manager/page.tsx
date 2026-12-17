@@ -144,7 +144,7 @@ export default function DayCloseManagerPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2 border-b border-slate-200/60">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-            <FileSpreadsheet className="w-6 h-6 text-blue-600" />
+            <FileSpreadsheet className="w-6 h-6 text-clinic-emerald" />
             Day Close & Cash Reconciliation
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -155,7 +155,7 @@ export default function DayCloseManagerPage() {
         <div className="flex items-center gap-2">
           {store.isDayClosed ? (
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-clinic-forest text-white text-xs font-semibold shadow-xs">
                 <Lock className="w-3.5 h-3.5 text-emerald-400" />
                 Day Closed & Locked
               </span>
@@ -198,7 +198,7 @@ export default function DayCloseManagerPage() {
         <div className="bg-white rounded-xl p-5 border border-slate-200/70 shadow-[0_1px_3px_rgba(0,0,0,0.03)] flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Telebirr</span>
-            <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
+            <div className="w-8 h-8 rounded-lg bg-clinic-wash border border-clinic-forest/10 flex items-center justify-center text-clinic-emerald">
               <Smartphone className="w-4 h-4" />
             </div>
           </div>
@@ -215,7 +215,7 @@ export default function DayCloseManagerPage() {
         <div className="bg-white rounded-xl p-5 border border-slate-200/70 shadow-[0_1px_3px_rgba(0,0,0,0.03)] flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">CBE Birr</span>
-            <div className="w-8 h-8 rounded-lg bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600">
+            <div className="w-8 h-8 rounded-lg bg-clinic-wash border border-clinic-forest/10 flex items-center justify-center text-clinic-emerald">
               <Building2 className="w-4 h-4" />
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function DayCloseManagerPage() {
         <div className="bg-white rounded-xl p-5 border border-slate-200/70 shadow-[0_1px_3px_rgba(0,0,0,0.03)] flex flex-col justify-between">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Grand Total Today</span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-clinic-emerald">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
@@ -280,7 +280,7 @@ export default function DayCloseManagerPage() {
                 placeholder={cashTotal.toString()}
                 value={countedCashInput}
                 onChange={(e) => setCountedCashInput(e.target.value)}
-                className="w-full px-3 py-1.5 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white"
+                className="w-full px-3 py-1.5 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest bg-white"
               />
               <span className="text-xs font-semibold text-slate-500">ETB</span>
             </div>
@@ -290,8 +290,8 @@ export default function DayCloseManagerPage() {
           <div className="p-4 rounded-xl border flex flex-col justify-between text-xs space-y-1">
             <span className="text-slate-500 font-medium block">Drawer Balance Check:</span>
             {isVarianceZero ? (
-              <div className="flex items-center gap-1.5 text-emerald-700 font-bold text-sm">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="flex items-center gap-1.5 text-clinic-emerald font-bold text-sm">
+                <CheckCircle2 className="w-4 h-4 text-clinic-emerald" />
                 <span>0 ETB Variance (Balanced)</span>
               </div>
             ) : cashVariance < 0 ? (
@@ -300,7 +300,7 @@ export default function DayCloseManagerPage() {
                 <span>{Math.abs(cashVariance).toLocaleString()} ETB Shortage</span>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 text-blue-700 font-bold text-sm">
+              <div className="flex items-center gap-1.5 text-clinic-forest font-bold text-sm">
                 <span>+ {cashVariance.toLocaleString()} ETB Overage</span>
               </div>
             )}
@@ -318,7 +318,7 @@ export default function DayCloseManagerPage() {
               <button
                 type="button"
                 onClick={() => setZReportOpen(true)}
-                className="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-xs hover:bg-slate-800 shadow-xs flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-clinic-forest text-white font-semibold text-xs hover:bg-clinic-forestHover shadow-xs flex items-center gap-2"
               >
                 <Printer className="w-4 h-4" />
                 <span>View / Print MoR Z-Report ({store.dayCloseReport.zReportNumber})</span>
@@ -327,7 +327,7 @@ export default function DayCloseManagerPage() {
               <button
                 type="button"
                 onClick={handleCloseDay}
-                className="px-6 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-xs hover:bg-blue-700 shadow-xs flex items-center gap-2 active:scale-98 transition-all"
+                className="px-6 py-2.5 rounded-xl bg-clinic-forest text-white font-semibold text-xs hover:bg-clinic-forestHover shadow-xs flex items-center gap-2 active:scale-98 transition-all"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Close Day & Generate MoR Z-Report</span>
@@ -427,9 +427,9 @@ export default function DayCloseManagerPage() {
 
                   const borderClass =
                     tx.method === 'telebirr_manual'
-                      ? 'border-l-blue-600 bg-blue-50/15 hover:bg-blue-50/30'
+                      ? 'border-l-clinic-forest bg-clinic-wash/15 hover:bg-clinic-wash/30'
                       : tx.method === 'cbe_manual'
-                      ? 'border-l-purple-600 bg-purple-50/15 hover:bg-purple-50/30'
+                      ? 'border-l-clinic-forest bg-clinic-wash/15 hover:bg-clinic-wash/30'
                       : 'border-l-slate-400 hover:bg-slate-50/80';
 
                   return (
@@ -467,13 +467,13 @@ export default function DayCloseManagerPage() {
                             <span>Cash Drawer</span>
                           </span>
                         ) : tx.method === 'telebirr_manual' ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-200 shadow-2xs">
-                            <Smartphone className="w-3 h-3 text-blue-600" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-clinic-wash text-clinic-forest font-semibold text-xs border border-clinic-forest/20 shadow-2xs">
+                            <Smartphone className="w-3 h-3 text-clinic-emerald" />
                             <span>Telebirr</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 font-semibold text-xs border border-purple-200 shadow-2xs">
-                            <Building2 className="w-3 h-3 text-purple-600" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-clinic-wash text-clinic-forest font-semibold text-xs border border-clinic-forest/20 shadow-2xs">
+                            <Building2 className="w-3 h-3 text-clinic-emerald" />
                             <span>CBE Birr</span>
                           </span>
                         )}

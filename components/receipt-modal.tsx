@@ -47,7 +47,7 @@ export function ReceiptModal({ clinic: clinicProp, appointment, transaction, isO
         {/* Actions Bar */}
         <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0 print:hidden">
           <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-clinic-emerald" />
             Receipt Preview ({receiptNumber})
           </span>
           <div className="flex items-center gap-2">
@@ -94,7 +94,7 @@ export function ReceiptModal({ clinic: clinicProp, appointment, transaction, isO
               <span>{appointment.doctorName}</span>
             </div>
             {contract && (
-              <div className="flex justify-between text-blue-700 font-semibold">
+              <div className="flex justify-between text-clinic-forest font-semibold">
                 <span>PLAN CODE:</span>
                 <span>{contract.id} (Visit {contract.completedVisitsCount}/{contract.estimatedVisits})</span>
               </div>
@@ -112,7 +112,7 @@ export function ReceiptModal({ clinic: clinicProp, appointment, transaction, isO
               <span>{finalAmount.toLocaleString()} ETB</span>
             </div>
             {appointment.depositPaidETB > 0 && !contract && (
-              <div className="flex justify-between text-[11px] text-emerald-600 font-semibold">
+              <div className="flex justify-between text-[11px] text-clinic-emerald font-semibold">
                 <span>Less: Deposit (Chapa Online)</span>
                 <span>-{appointment.depositPaidETB.toLocaleString()} ETB</span>
               </div>
@@ -146,14 +146,14 @@ export function ReceiptModal({ clinic: clinicProp, appointment, transaction, isO
             </div>
             <div className="flex justify-between text-[11px] text-slate-500">
               <span>BALANCE OUTSTANDING:</span>
-              <span className={`font-bold ${contract ? (contract.remainingBalanceETB === 0 ? 'text-emerald-700' : 'text-amber-700') : 'text-emerald-700'}`}>
+              <span className={`font-bold ${contract ? (contract.remainingBalanceETB === 0 ? 'text-clinic-emerald' : 'text-amber-700') : 'text-clinic-emerald'}`}>
                 {contract
                   ? `${contract.remainingBalanceETB.toLocaleString()} ETB ${contract.remainingBalanceETB === 0 ? '(PAID IN FULL)' : '(COURSE BALANCE)'}`
                   : '0.00 ETB (PAID IN FULL)'}
               </span>
             </div>
             {contract && contract.prepaidCreditETB > 0 && (
-              <div className="flex justify-between text-[11px] text-blue-700 font-bold">
+              <div className="flex justify-between text-[11px] text-clinic-forest font-bold">
                 <span>PREPAID CREDIT RESERVE:</span>
                 <span>{contract.prepaidCreditETB.toLocaleString()} ETB</span>
               </div>

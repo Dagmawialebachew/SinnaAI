@@ -463,7 +463,7 @@ export function TreatmentPlanWorkspace({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100">
             <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-slate-900 text-white font-mono font-bold text-sm flex items-center justify-center shadow-2xs shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-clinic-forest text-white font-mono font-bold text-sm flex items-center justify-center shadow-2xs shrink-0">
                 {activePlan.patientInitials || 'PT'}
               </div>
               <div>
@@ -472,7 +472,7 @@ export function TreatmentPlanWorkspace({
                     <button
                       type="button"
                       onClick={() => onOpenPatientRecord(activePlan.patientId)}
-                      className="text-lg font-bold text-slate-900 hover:text-blue-600 transition-colors text-left"
+                      className="text-lg font-bold text-slate-900 hover:text-clinic-forest transition-colors text-left"
                       title="Open Patient Profile"
                     >
                       {activePlan.patientName}
@@ -480,13 +480,13 @@ export function TreatmentPlanWorkspace({
                   ) : (
                     <Link
                       href={`/patients?patientId=${activePlan.patientId}`}
-                      className="text-lg font-bold text-slate-900 hover:text-blue-600 transition-colors text-left"
+                      className="text-lg font-bold text-slate-900 hover:text-clinic-forest transition-colors text-left"
                       title="Open Patient Profile"
                     >
                       {activePlan.patientName}
                     </Link>
                   )}
-                  <span className="font-mono text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg">
+                  <span className="font-mono text-xs font-bold text-clinic-forest bg-clinic-wash border border-clinic-forest/20 px-2 py-0.5 rounded-lg">
                     {patientMrn || activePlan.id}
                   </span>
                   <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -521,9 +521,9 @@ export function TreatmentPlanWorkspace({
 
               <Link
                 href="/quotes"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-2xs transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-colors"
               >
-                <Receipt className="w-3.5 h-3.5 text-blue-400" />
+                <Receipt className="w-3.5 h-3.5 text-clinic-emerald" />
                 <span>Stage Formal Quote</span>
               </Link>
             </div>
@@ -537,7 +537,7 @@ export function TreatmentPlanWorkspace({
             </div>
             <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
               <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Procedures Staged</span>
-              <span className="text-base font-extrabold text-blue-700 font-mono">{procedures.length}</span>
+              <span className="text-base font-extrabold text-clinic-forest font-mono">{procedures.length}</span>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
               <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Attending Specialist</span>
@@ -545,7 +545,7 @@ export function TreatmentPlanWorkspace({
             </div>
             <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
               <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Compliance</span>
-              <span className="text-xs font-semibold text-emerald-700 block mt-1">MoR 0049283711</span>
+              <span className="text-xs font-semibold text-clinic-emerald block mt-1">MoR 0049283711</span>
             </div>
           </div>
         </div>
@@ -559,7 +559,7 @@ export function TreatmentPlanWorkspace({
           {isProtocolFolded ? (
             <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all hover:border-slate-300">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-emerald-50 text-clinic-emerald border border-emerald-200 flex items-center justify-center font-bold text-xs shrink-0">
                   <ClipboardList className="w-4 h-4" />
                 </div>
                 <div>
@@ -567,7 +567,7 @@ export function TreatmentPlanWorkspace({
                     <h4 className="font-bold text-slate-900 text-sm">
                       {activePlanTitle || activePlan?.title || 'Clinical Care Protocol'}
                     </h4>
-                    <span className="font-mono text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+                    <span className="font-mono text-xs font-bold text-clinic-emerald bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
                       {calculatedProgress.percent}% Completed
                     </span>
                   </div>
@@ -591,7 +591,7 @@ export function TreatmentPlanWorkspace({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                 <div>
                   <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <ClipboardList className="w-4 h-4 text-emerald-600" />
+                    <ClipboardList className="w-4 h-4 text-clinic-emerald" />
                     <span>{activePlanTitle || activePlan?.title || 'General Restorative Plan'}</span>
                   </h4>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -609,7 +609,7 @@ export function TreatmentPlanWorkspace({
                   </Link>
                   <Link
                     href="/invoices"
-                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-2xs transition-colors flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-colors flex items-center gap-1.5"
                   >
                     <Receipt className="w-3.5 h-3.5" />
                     <span>Issue Fiscal MoR Invoice</span>
@@ -629,7 +629,7 @@ export function TreatmentPlanWorkspace({
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <span className="text-slate-700">Phase Completion Progress</span>
-                  <span className="font-mono text-emerald-700 font-bold">
+                  <span className="font-mono text-clinic-emerald font-bold">
                     {calculatedProgress.percent}%
                   </span>
                 </div>
@@ -671,7 +671,7 @@ export function TreatmentPlanWorkspace({
                       <div key={proc.id} className="p-3 bg-white flex items-center justify-between hover:bg-slate-50/60 transition-colors">
                         <div className="flex items-center gap-3 min-w-0">
                           {proc.status === 'completed' ? (
-                            <span className="w-6 h-6 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0">
+                            <span className="w-6 h-6 rounded-md bg-emerald-100 text-clinic-emerald flex items-center justify-center font-bold text-xs shrink-0">
                               <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                             </span>
                           ) : (
@@ -712,7 +712,7 @@ export function TreatmentPlanWorkspace({
           {isOdontogramFolded ? (
             <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all hover:border-slate-300">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-clinic-wash text-clinic-forest border border-clinic-forest/20 flex items-center justify-center font-bold text-xs shrink-0">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M4 4h4v4H4z M16 4h4v4h-4z M4 16h4v4H4z M16 16h4v4h-4z" />
                   </svg>
@@ -768,10 +768,10 @@ export function TreatmentPlanWorkspace({
 
               {/* Selected Tooth Clinical Action Inspector (Appears when a tooth is selected) */}
               {selectedTooth && (
-                <div className="bg-blue-50/70 border border-blue-200/90 rounded-2xl p-4 shadow-card animate-spring-pop space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-blue-100">
+                <div className="bg-clinic-wash/70 border border-clinic-forest/20 rounded-2xl p-4 shadow-card animate-spring-pop space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-clinic-forest/10">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-8 h-8 rounded-xl bg-blue-600 text-white font-mono font-bold flex items-center justify-center text-sm shadow-2xs">
+                      <span className="w-8 h-8 rounded-xl bg-clinic-forest text-white font-mono font-bold flex items-center justify-center text-sm shadow-2xs">
                         {selectedTooth}
                       </span>
                       <div>
@@ -779,7 +779,7 @@ export function TreatmentPlanWorkspace({
                           FDI Tooth #{selectedTooth} Quick Diagnosis &amp; Restorative Staging
                         </h4>
                         <p className="text-xs text-slate-500">
-                          Current Condition: <span className="font-bold uppercase text-blue-700">{(activePlan.chartNotation && activePlan.chartNotation[selectedTooth]) || 'Healthy / Sound'}</span>
+                          Current Condition: <span className="font-bold uppercase text-clinic-forest">{(activePlan.chartNotation && activePlan.chartNotation[selectedTooth]) || 'Healthy / Sound'}</span>
                         </p>
                       </div>
                     </div>
@@ -813,7 +813,7 @@ export function TreatmentPlanWorkspace({
                         onClick={() => handleSetToothStatus(st.val)}
                         className={`px-2.5 py-1 rounded-lg border transition-all text-xs ${
                           activePlan.chartNotation && activePlan.chartNotation[selectedTooth] === st.val
-                            ? 'ring-2 ring-blue-600 font-bold ' + st.color
+                            ? 'ring-2 ring-clinic-forest font-bold ' + st.color
                             : 'hover:bg-slate-100 ' + st.color
                         }`}
                       >
@@ -833,12 +833,12 @@ export function TreatmentPlanWorkspace({
                           key={p.id}
                           type="button"
                           onClick={() => handleApplyToothProcedure(p)}
-                          className="p-2.5 rounded-xl border border-slate-200/90 bg-white hover:bg-blue-50 hover:border-blue-300 text-left transition-all group shadow-2xs"
+                          className="p-2.5 rounded-xl border border-slate-200/90 bg-white hover:bg-clinic-wash hover:border-clinic-emerald/30 text-left transition-all group shadow-2xs"
                         >
-                          <p className="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate">
+                          <p className="text-xs font-bold text-slate-900 group-hover:text-clinic-forest truncate">
                             {p.name}
                           </p>
-                          <p className="text-[11px] font-mono font-semibold text-blue-600 mt-0.5">
+                          <p className="text-[11px] font-mono font-semibold text-clinic-emerald mt-0.5">
                             +{p.feeETB.toLocaleString()} ETB
                           </p>
                         </button>
@@ -860,7 +860,7 @@ export function TreatmentPlanWorkspace({
           {isGridFolded ? (
             <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all hover:border-slate-300">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-clinic-wash text-clinic-forest border border-clinic-forest/20 flex items-center justify-center font-bold text-xs shrink-0">
                   <ClipboardList className="w-4 h-4" />
                 </div>
                 <div>
@@ -916,13 +916,13 @@ export function TreatmentPlanWorkspace({
           {isLedgerFolded ? (
             <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all hover:border-slate-300">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-clinic-wash text-clinic-forest border border-clinic-forest/20 flex items-center justify-center font-bold text-xs shrink-0">
                   <Layers className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-bold text-slate-900 text-sm">Staged Treatment Procedures Ledger</h4>
-                    <span className="font-mono text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
+                    <span className="font-mono text-xs font-bold text-clinic-forest bg-clinic-wash border border-clinic-forest/20 px-2 py-0.5 rounded-md">
                       {procedures.length} {procedures.length === 1 ? 'item' : 'items'}
                     </span>
                     <span className="font-mono text-xs font-extrabold text-slate-900">
@@ -948,11 +948,11 @@ export function TreatmentPlanWorkspace({
             <div className="bg-white border border-slate-200/90 rounded-2xl shadow-card overflow-hidden">
               <div className="p-4 px-5 border-b border-slate-100 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-blue-600" />
+                  <Layers className="w-4 h-4 text-clinic-emerald" />
                   <h3 className="font-bold text-slate-900 text-sm">
                     Staged Treatment Procedures Ledger
                   </h3>
-                  <span className="font-mono text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                  <span className="font-mono text-xs font-bold text-clinic-forest bg-clinic-wash border border-clinic-forest/20 px-2 py-0.5 rounded-full">
                     {procedures.length} {procedures.length === 1 ? 'item' : 'items'}
                   </span>
                 </div>
@@ -1021,7 +1021,7 @@ export function TreatmentPlanWorkspace({
                   <div className="p-4 px-5 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-semibold">
                     <div className="flex items-center gap-2">
                       <span className="text-slate-600">Total Treatment Estimate (MoR Compliant):</span>
-                      <span className="font-mono font-extrabold text-blue-700 text-base">
+                      <span className="font-mono font-extrabold text-clinic-forest text-base">
                         {planTotalETB.toLocaleString()} ETB
                       </span>
                     </div>
@@ -1058,10 +1058,10 @@ export function TreatmentPlanWorkspace({
                             <button
                               type="button"
                               onClick={() => setReferralModalOpen(true)}
-                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold shadow-2xs active:scale-98 transition-all"
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-clinic-wash hover:bg-clinic-lime/25 text-clinic-forest border border-clinic-forest/20 font-bold shadow-2xs active:scale-98 transition-all"
                               title="Forward selected treatments to another specialist doctor"
                             >
-                              <Send className="w-3.5 h-3.5 text-blue-600" />
+                              <Send className="w-3.5 h-3.5 text-clinic-emerald" />
                               <span>Send To</span>
                             </button>
 
@@ -1073,7 +1073,7 @@ export function TreatmentPlanWorkspace({
                                   notes: `Staged treatment plan: ${procedures.map((p) => p.name).join(', ')}`,
                                 });
                               }}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-xs active:scale-98 transition-all"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-clinic-forest hover:bg-clinic-forestHover text-white font-bold shadow-xs active:scale-98 transition-all"
                               title="Complete encounter and send treatment plan monies directly to Cashier Desk"
                             >
                               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -1087,7 +1087,7 @@ export function TreatmentPlanWorkspace({
                             <button
                               type="button"
                               onClick={() => sinnaStore.resumeTreatmentSession(activeAppointment.id)}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs active:scale-98 transition-all"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-clinic-emerald hover:bg-clinic-forestHover text-white font-bold shadow-xs active:scale-98 transition-all"
                             >
                               <RotateCcw className="w-4 h-4" />
                               <span>Payment Confirmed · Resume Treatment</span>
@@ -1116,7 +1116,7 @@ export function TreatmentPlanWorkspace({
         {isNotesFolded ? (
           <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all hover:border-slate-300">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center font-bold text-xs shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-clinic-wash text-clinic-forest border border-clinic-forest/20 flex items-center justify-center font-bold text-xs shrink-0">
                 <FileText className="w-4 h-4" />
               </div>
               <div>
@@ -1145,7 +1145,7 @@ export function TreatmentPlanWorkspace({
           <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-card space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-blue-600" />
+                <FileText className="w-4 h-4 text-clinic-emerald" />
                 <h3 className="font-bold text-slate-900 text-sm">
                   Clinical Notes &amp; Treatment History
                 </h3>
@@ -1155,7 +1155,7 @@ export function TreatmentPlanWorkspace({
                 <button
                   type="button"
                   onClick={() => setNoteModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-800 hover:bg-blue-100 transition-colors shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-clinic-wash text-clinic-forest hover:bg-clinic-lime/25 transition-colors shadow-2xs"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Note</span>
@@ -1180,7 +1180,7 @@ export function TreatmentPlanWorkspace({
                   onClick={() => setNotesFilter(filter)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold capitalize transition-all ${
                     notesFilter === filter
-                      ? 'bg-slate-900 text-white font-bold shadow-2xs'
+                      ? 'bg-clinic-forest text-white font-bold shadow-2xs'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -1227,7 +1227,7 @@ export function TreatmentPlanWorkspace({
               value={noteInputText}
               onChange={(e) => setNoteInputText(e.target.value)}
               placeholder="e.g. Tooth 16 occlusal caries excavated to firm dentin. 37% phosphoric acid etch 15s, composite restored in 2mm increments. Bite verified."
-              className="w-full p-3 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 bg-slate-50/50"
+              className="w-full p-3 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest bg-slate-50/50"
             />
             <div className="flex justify-end gap-2">
               <button
@@ -1240,7 +1240,7 @@ export function TreatmentPlanWorkspace({
               <button
                 type="button"
                 onClick={handleAddNote}
-                className="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 shadow-2xs"
+                className="px-4 py-1.5 rounded-xl bg-clinic-forest text-white text-xs font-semibold hover:bg-clinic-forestHover shadow-2xs"
               >
                 Save Note
               </button>
@@ -1254,7 +1254,7 @@ export function TreatmentPlanWorkspace({
          ========================================================================= */}
       {appliedToast && (
         <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full animate-spring-pop">
-          <div className="bg-slate-900 text-white rounded-2xl p-4 shadow-2xl border border-slate-800 flex items-center justify-between gap-3 text-xs">
+          <div className="bg-clinic-forest text-white rounded-2xl p-4 shadow-2xl border border-slate-800 flex items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
                 <Check className="w-4 h-4 stroke-[2.5]" />

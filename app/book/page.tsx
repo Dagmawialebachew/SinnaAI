@@ -22,7 +22,7 @@ function BookPageContent() {
 
 export default function BookPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center text-white font-mono text-sm">Loading Sinna Bio-Link...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-clinic-forest flex items-center justify-center text-white font-mono text-sm">Loading Sinna Bio-Link...</div>}>
       <BookPageContent />
     </Suspense>
   );

@@ -299,7 +299,7 @@ export default function AdminPage() {
                 <p className="text-sm font-bold text-slate-800">{store.currentUser.name}</p>
                 <p className="text-xs text-slate-500">{store.currentUser.title}</p>
               </div>
-              <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-clinic-wash text-clinic-forest border border-clinic-forest/20">
                 Front Desk Staff
               </span>
             </div>
@@ -308,7 +308,7 @@ export default function AdminPage() {
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/login"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-2xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-clinic-forest text-white hover:bg-clinic-forestHover transition-all shadow-2xs"
             >
               <KeyRound className="w-4 h-4" />
               <span>Sign In as Doctor / Director</span>
@@ -368,10 +368,10 @@ export default function AdminPage() {
 
         {/* Live Storage Alert Banner */}
         <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+          <div className="flex items-center gap-2 text-clinic-emerald bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="font-medium">Live Reactivity Active</span>
-            <span className="text-emerald-600">· Edits update Doctor Odontograms, Reception Desk, and MoR Receipts in real time</span>
+            <span className="text-clinic-emerald">· Edits update Doctor Odontograms, Reception Desk, and MoR Receipts in real time</span>
           </div>
           <div className="text-slate-500 text-[11px] font-mono">
             Active Clinic: <span className="font-semibold text-slate-800">{clinic.name}</span>
@@ -381,7 +381,7 @@ export default function AdminPage() {
 
       {/* Floating Save Toast */}
       {saveToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-medium animate-fade-in border border-slate-800">
+        <div className="fixed bottom-6 right-6 z-50 bg-clinic-forest text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-medium animate-fade-in border border-slate-800">
           <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           <span>{saveToast}</span>
         </div>
@@ -392,7 +392,7 @@ export default function AdminPage() {
         <button
           onClick={() => setActiveTab('clinic')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'clinic'
-              ? 'border-blue-600 text-blue-600 bg-white'
+              ? 'border-clinic-forest text-clinic-emerald bg-white'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
             }`}
         >
@@ -403,7 +403,7 @@ export default function AdminPage() {
         <button
           onClick={() => setActiveTab('doctors')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'doctors'
-              ? 'border-blue-600 text-blue-600 bg-white'
+              ? 'border-clinic-forest text-clinic-emerald bg-white'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
             }`}
         >
@@ -414,7 +414,7 @@ export default function AdminPage() {
         <button
           onClick={() => setActiveTab('services')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'services'
-              ? 'border-blue-600 text-blue-600 bg-white'
+              ? 'border-clinic-forest text-clinic-emerald bg-white'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
             }`}
         >
@@ -425,7 +425,7 @@ export default function AdminPage() {
         <button
           onClick={() => setActiveTab('chairs')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'chairs'
-              ? 'border-blue-600 text-blue-600 bg-white'
+              ? 'border-clinic-forest text-clinic-emerald bg-white'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
             }`}
         >
@@ -436,11 +436,11 @@ export default function AdminPage() {
         <button
           onClick={() => setActiveTab('ai')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'ai'
-              ? 'border-blue-600 text-blue-600 bg-white'
+              ? 'border-clinic-forest text-clinic-emerald bg-white'
               : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
             }`}
         >
-          <Sparkles className="w-4 h-4 text-sky-500" />
+          <Sparkles className="w-4 h-4 text-clinic-emerald" />
           <span>Sinna AI Copilot (Gemini & RAG)</span>
         </button>
       </div>
@@ -454,8 +454,8 @@ export default function AdminPage() {
           <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-900 text-white uppercase tracking-wider mb-2">
-                  <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-clinic-forest text-white uppercase tracking-wider mb-2">
+                  <Sparkles className="w-3.5 h-3.5 text-clinic-emerald" />
                   <span>1-Click Practice White-Label & Presentation Switcher</span>
                 </div>
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">
@@ -480,12 +480,12 @@ export default function AdminPage() {
                 <Link
                   href="/book"
                   target="_blank"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold border border-sky-200 transition-colors shadow-2xs group"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-clinic-wash hover:bg-clinic-lime/25 text-clinic-forest text-xs font-semibold border border-clinic-forest/20 transition-colors shadow-2xs group"
                   title="Open live patient bio-link / landing page in new tab"
                 >
-                  <Globe className="w-3.5 h-3.5 text-sky-600" />
+                  <Globe className="w-3.5 h-3.5 text-clinic-emerald" />
                   <span>Live Landing Page</span>
-                  <ExternalLink className="w-3 h-3 text-sky-500 group-hover:translate-x-0.5 transition-transform" />
+                  <ExternalLink className="w-3 h-3 text-clinic-emerald group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -500,17 +500,17 @@ export default function AdminPage() {
                     type="button"
                     onClick={() => sinnaStore.setActiveClinic(preset.slug)}
                     className={`relative p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-3 ${isActive
-                        ? 'border-sky-600 bg-sky-50/70 shadow-xs ring-2 ring-sky-500/20'
+                        ? 'border-clinic-forest bg-clinic-wash/70 shadow-xs ring-2 ring-clinic-forest/20'
                         : 'border-slate-200 bg-slate-50/60 hover:bg-white hover:border-slate-300'
                       }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-1 mb-1">
-                        <span className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${isActive ? 'bg-sky-600 text-white' : 'bg-slate-200/80 text-slate-600'
+                        <span className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${isActive ? 'bg-clinic-forest text-white' : 'bg-slate-200/80 text-slate-600'
                           }`}>
                           {preset.badge}
                         </span>
-                        {isActive && <Check className="w-4 h-4 text-sky-600" />}
+                        {isActive && <Check className="w-4 h-4 text-clinic-emerald" />}
                       </div>
                       <p className="font-bold text-slate-900 text-sm leading-tight mt-1">
                         {preset.name}
@@ -523,7 +523,7 @@ export default function AdminPage() {
 
                     <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-mono text-slate-500">
                       <span>Prefix: {preset.prefix}-MRN</span>
-                      <span className={`text-xs font-semibold ${isActive ? 'text-sky-700 font-bold' : 'text-slate-400'}`}>
+                      <span className={`text-xs font-semibold ${isActive ? 'text-clinic-forest font-bold' : 'text-slate-400'}`}>
                         {isActive ? 'Active Brand' : 'Click to Apply'}
                       </span>
                     </div>
@@ -543,21 +543,21 @@ export default function AdminPage() {
                   value={customBrandName}
                   onChange={(e) => setCustomBrandName(e.target.value)}
                   placeholder="Custom Clinic Name (e.g. Lucy Dental Specialty)..."
-                  className="flex-1 px-3 py-2 text-xs bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                  className="flex-1 px-3 py-2 text-xs bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest"
                 />
                 <input
                   type="text"
                   value={customBrandLocation}
                   onChange={(e) => setCustomBrandLocation(e.target.value)}
                   placeholder="Location (e.g. Mexico Square, Addis Ababa)..."
-                  className="sm:w-64 px-3 py-2 text-xs bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                  className="sm:w-64 px-3 py-2 text-xs bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest"
                 />
                 <button
                   type="submit"
                   disabled={!customBrandName.trim()}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white flex items-center justify-center gap-1.5 shrink-0 shadow-2xs transition-all"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover disabled:opacity-40 text-white flex items-center justify-center gap-1.5 shrink-0 shadow-2xs transition-all"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                  <Sparkles className="w-3.5 h-3.5 text-clinic-emerald" />
                   <span>Apply Custom Brand</span>
                 </button>
               </div>
@@ -576,7 +576,7 @@ export default function AdminPage() {
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 shadow-2xs transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-clinic-forest text-white hover:bg-clinic-forestHover shadow-2xs transition-colors"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Save Clinic Profile</span>
@@ -593,7 +593,7 @@ export default function AdminPage() {
                   value={clinicName}
                   onChange={(e) => setClinicName(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest"
                 />
               </div>
 
@@ -606,7 +606,7 @@ export default function AdminPage() {
                   value={tinNumber}
                   onChange={(e) => setTinNumber(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
+                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest font-mono"
                 />
                 <p className="text-[11px] text-slate-500 mt-1">
                   Printed on all POS fiscal thermal receipts and Z-Reports.
@@ -622,7 +622,7 @@ export default function AdminPage() {
                   value={clinicLocation}
                   onChange={(e) => setClinicLocation(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest"
                 />
               </div>
 
@@ -635,7 +635,7 @@ export default function AdminPage() {
                   value={clinicPhone}
                   onChange={(e) => setClinicPhone(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
+                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest font-mono"
                 />
               </div>
 
@@ -647,7 +647,7 @@ export default function AdminPage() {
                   type="text"
                   value={clinicTaglineEn}
                   onChange={(e) => setClinicTaglineEn(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest"
                 />
               </div>
 
@@ -659,7 +659,7 @@ export default function AdminPage() {
                   type="text"
                   value={clinicTaglineAm}
                   onChange={(e) => setClinicTaglineAm(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest"
                 />
               </div>
 
@@ -671,7 +671,7 @@ export default function AdminPage() {
                   type="text"
                   value={clinicOpenHours}
                   onChange={(e) => setClinicOpenHours(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest"
                 />
               </div>
 
@@ -683,7 +683,7 @@ export default function AdminPage() {
                   type="number"
                   value={depositPolicyETB}
                   onChange={(e) => setDepositPolicyETB(Number(e.target.value))}
-                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
+                  className="w-full px-3.5 py-2 text-sm bg-slate-50 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest font-mono"
                 />
                 <p className="text-[11px] text-slate-500 mt-1">
                   Amount required for online holds via Telebirr or CBE Birr.
@@ -708,7 +708,7 @@ export default function AdminPage() {
             </div>
             <button
               onClick={() => handleOpenDoctorModal()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-clinic-forest text-white hover:bg-clinic-forestHover shadow-2xs transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Specialist</span>
@@ -729,7 +729,7 @@ export default function AdminPage() {
                     <h3 className="text-sm font-bold text-slate-900 truncate">
                       {doc.name}
                     </h3>
-                    <p className="text-xs font-medium text-blue-600 truncate">
+                    <p className="text-xs font-medium text-clinic-emerald truncate">
                       {doc.specialty}
                     </p>
                     <p className="text-xs text-slate-500 mt-1 line-clamp-1">
@@ -784,7 +784,7 @@ export default function AdminPage() {
             </div>
             <button
               onClick={() => handleOpenServiceModal()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-clinic-forest text-white hover:bg-clinic-forestHover shadow-2xs transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Dental Service</span>
@@ -821,7 +821,7 @@ export default function AdminPage() {
                     </td>
                     <td className="py-3 px-3">
                       {srv.depositRequired ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-clinic-emerald border border-emerald-200 font-mono">
                           {srv.depositAmountETB} ETB
                         </span>
                       ) : (
@@ -875,7 +875,7 @@ export default function AdminPage() {
                 className="p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 font-bold text-xs flex items-center justify-center border border-blue-200">
+                  <span className="w-8 h-8 rounded-lg bg-clinic-wash text-clinic-forest font-bold text-xs flex items-center justify-center border border-clinic-forest/20">
                     #{chair.chairNumber}
                   </span>
                   <select
@@ -911,7 +911,7 @@ export default function AdminPage() {
                         chair.status
                       )
                     }
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                   />
                 </div>
 
@@ -930,7 +930,7 @@ export default function AdminPage() {
                         chair.status
                       )
                     }
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                   />
                 </div>
 
@@ -955,7 +955,7 @@ export default function AdminPage() {
                 <h2 className="text-base font-bold text-slate-900">
                   Sinna AI Clinical Copilot & RAG System
                 </h2>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-100 text-sky-800 border border-sky-200">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-clinic-lime/25 text-clinic-forest border border-clinic-forest/20">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Gemini 3.8 Flash Active
                 </span>
@@ -970,11 +970,11 @@ export default function AdminPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-800 mb-1">
-                <Sparkles className="w-4 h-4 text-sky-600" />
+                <Sparkles className="w-4 h-4 text-clinic-emerald" />
                 <span>Gemini API Integration</span>
               </div>
               <p className="text-xs text-slate-600 mb-2">
-                Powered by official <code className="text-sky-700 font-mono text-[11px] font-semibold">gemini-3.8-flash</code> with temperature locked at <code className="text-sky-700 font-mono text-[11px]">0.15</code> for strict clinical truthfulness.
+                Powered by official <code className="text-clinic-forest font-mono text-[11px] font-semibold">gemini-3.8-flash</code> with temperature locked at <code className="text-clinic-forest font-mono text-[11px]">0.15</code> for strict clinical truthfulness.
               </p>
               <div className="text-[11px] text-slate-500 font-mono bg-white p-2 rounded-lg border border-slate-200">
                 ENV: GEMINI_API_KEY
@@ -983,7 +983,7 @@ export default function AdminPage() {
 
             <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-800 mb-1">
-                <Database className="w-4 h-4 text-emerald-600" />
+                <Database className="w-4 h-4 text-clinic-emerald" />
                 <span>Live Database Grounding</span>
               </div>
               <p className="text-xs text-slate-600">
@@ -993,7 +993,7 @@ export default function AdminPage() {
 
             <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-800 mb-1">
-                <ShieldCheck className="w-4 h-4 text-blue-600" />
+                <ShieldCheck className="w-4 h-4 text-clinic-emerald" />
                 <span>Trilingual Localization</span>
               </div>
               <p className="text-xs text-slate-600">
@@ -1013,7 +1013,7 @@ export default function AdminPage() {
                   <span className="font-semibold text-slate-800">1. Nahome Dental Speciality Clinic Profile &amp; Hours</span>
                   <p className="text-[11px] text-slate-500">Morning Star Mall 3rd Floor, Bole Medhanialem · Mon-Sat 8:30 AM - 7:00 PM · MoR TIN: 0049283711</p>
                 </div>
-                <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
+                <span className="text-[10px] text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs">
@@ -1021,7 +1021,7 @@ export default function AdminPage() {
                   <span className="font-semibold text-slate-800">2. Official Ethiopian Birr (ETB) Fee Schedule</span>
                   <p className="text-[11px] text-slate-500">Cleaning (1,500 ETB), Emergency (1,200 ETB), RCT (4,500 - 6,800 ETB), Braces (45k - 95k ETB), Implants (28k ETB)</p>
                 </div>
-                <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
+                <span className="text-[10px] text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs">
@@ -1029,7 +1029,7 @@ export default function AdminPage() {
                   <span className="font-semibold text-slate-800">3. 300 ETB Reservation Deposit & AfroMessage SMS Policy</span>
                   <p className="text-[11px] text-slate-500">100% credited toward bill upon arrival · Telebirr SuperApp & CBE Birr verification · Automated SMS confirmations</p>
                 </div>
-                <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
+                <span className="text-[10px] text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs">
@@ -1037,7 +1037,7 @@ export default function AdminPage() {
                   <span className="font-semibold text-slate-800">4. Attending Specialists Register</span>
                   <p className="text-[11px] text-slate-500">Dr. Senait Tadesse (Lead Orthodontist & Director) · Dr. Dawit Bekele (Oral Surgeon & Implantologist)</p>
                 </div>
-                <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
+                <span className="text-[10px] text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs">
@@ -1045,7 +1045,7 @@ export default function AdminPage() {
                   <span className="font-semibold text-slate-800">5. FDI World Dental Federation 32-Tooth Standard</span>
                   <p className="text-[11px] text-slate-500">Full 11-48 two-digit tooth chart mapping with root anatomy & quadrant restorative staging</p>
                 </div>
-                <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
+                <span className="text-[10px] text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs">
@@ -1053,7 +1053,7 @@ export default function AdminPage() {
                   <span className="font-semibold text-slate-800">6. Post-Operative Emergency Care Protocols</span>
                   <p className="text-[11px] text-slate-500">Post-extraction dry socket prevention · Acute pulpal pain management · Chemical burn warnings</p>
                 </div>
-                <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
+                <span className="text-[10px] text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>
               </div>
             </div>
           </div>
@@ -1086,7 +1086,7 @@ export default function AdminPage() {
                   value={docName}
                   onChange={(e) => setDocName(e.target.value)}
                   required
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
                 />
               </div>
 
@@ -1100,7 +1100,7 @@ export default function AdminPage() {
                   value={docSpecialty}
                   onChange={(e) => setDocSpecialty(e.target.value)}
                   required
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
                 />
               </div>
 
@@ -1113,7 +1113,7 @@ export default function AdminPage() {
                   placeholder="e.g. Lead Specialist (DDS, 11 yrs exp)"
                   value={docTitleEn}
                   onChange={(e) => setDocTitleEn(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
                 />
               </div>
 
@@ -1126,7 +1126,7 @@ export default function AdminPage() {
                   placeholder="e.g. ዋና የጥርስ ህክምና ስፔሻሊስት"
                   value={docTitleAm}
                   onChange={(e) => setDocTitleAm(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-sans"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 font-sans"
                 />
               </div>
 
@@ -1149,7 +1149,7 @@ export default function AdminPage() {
                           }
                         }}
                         className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all ${active
-                            ? 'bg-blue-600 text-white border-blue-600'
+                            ? 'bg-clinic-forest text-white border-clinic-forest'
                             : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
                           }`}
                       >
@@ -1170,7 +1170,7 @@ export default function AdminPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold shadow-2xs"
+                  className="px-4 py-2 rounded-xl bg-clinic-forest text-white hover:bg-clinic-forestHover font-semibold shadow-2xs"
                 >
                   {editingDoctorId ? 'Save Changes' : 'Add Doctor'}
                 </button>
@@ -1206,7 +1206,7 @@ export default function AdminPage() {
                   value={srvNameEn}
                   onChange={(e) => setSrvNameEn(e.target.value)}
                   required
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
                 />
               </div>
 
@@ -1219,7 +1219,7 @@ export default function AdminPage() {
                   placeholder="e.g. የጥርስ ሙሌት"
                   value={srvNameAm}
                   onChange={(e) => setSrvNameAm(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-sans"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 font-sans"
                 />
               </div>
 
@@ -1233,7 +1233,7 @@ export default function AdminPage() {
                     value={srvPriceETB}
                     onChange={(e) => setSrvPriceETB(Number(e.target.value))}
                     required
-                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-mono"
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 font-mono"
                   />
                 </div>
                 <div>
@@ -1245,7 +1245,7 @@ export default function AdminPage() {
                     value={srvDuration}
                     onChange={(e) => setSrvDuration(Number(e.target.value))}
                     required
-                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-mono"
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 font-mono"
                   />
                 </div>
               </div>
@@ -1256,7 +1256,7 @@ export default function AdminPage() {
                     type="checkbox"
                     checked={srvDepositReq}
                     onChange={(e) => setSrvDepositReq(e.target.checked)}
-                    className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                    className="w-4 h-4 rounded border-slate-300 text-clinic-emerald focus:ring-clinic-forest"
                   />
                   <span className="font-semibold text-slate-700">Require Pre-Appointment Deposit</span>
                 </label>
@@ -1269,7 +1269,7 @@ export default function AdminPage() {
                       type="number"
                       value={srvDepositETB}
                       onChange={(e) => setSrvDepositETB(Number(e.target.value))}
-                      className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-mono"
+                      className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 font-mono"
                     />
                   </div>
                 )}
@@ -1284,7 +1284,7 @@ export default function AdminPage() {
                   placeholder="Brief clinical description..."
                   value={srvDescription}
                   onChange={(e) => setSrvDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
                 />
               </div>
 
@@ -1298,7 +1298,7 @@ export default function AdminPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 font-semibold shadow-2xs"
+                  className="px-4 py-2 rounded-xl bg-clinic-forest text-white hover:bg-clinic-forestHover font-semibold shadow-2xs"
                 >
                   {editingServiceId ? 'Save Changes' : 'Add Service'}
                 </button>

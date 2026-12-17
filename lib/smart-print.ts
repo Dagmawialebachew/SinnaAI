@@ -62,7 +62,7 @@ export function smartPrint({
         }
         body {
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          color: #0f172a;
+          color: #0F291A;
           background: #ffffff;
           margin: 0;
           padding: 0;
@@ -90,9 +90,9 @@ export function smartPrint({
           font-size: ${isThermal ? '8px' : '8.5pt'};
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: #475569;
+          color: #526058;
           font-weight: 700;
-          background: #f8fafc;
+          background: #F7F8F7;
         }
         .tnum {
           font-variant-numeric: tabular-nums;
@@ -103,7 +103,7 @@ export function smartPrint({
         .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
         .font-bold { font-weight: 700; }
         .font-semibold { font-weight: 600; }
-        .text-muted { color: #64748b; }
+        .text-muted { color: #526058; }
         .text-sm { font-size: 9.5pt; }
         .text-xs { font-size: 8.5pt; }
         .divider {
@@ -111,7 +111,7 @@ export function smartPrint({
           margin: 10px 0;
         }
         .double-divider {
-          border-top: 2px solid #0f172a;
+          border-top: 2px solid #133622;
           margin: 12px 0;
         }
       </style>
@@ -160,61 +160,61 @@ export function printTreatmentQuote(quote: {
   const html = `
     <div style="max-width: 100%; margin: 0 auto;">
       <!-- Clinic Header -->
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #133622; padding-bottom: 12px; margin-bottom: 16px;">
         <div>
-          <h1 style="margin: 0; font-size: 18pt; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; text-transform: uppercase;">
+          <h1 style="margin: 0; font-size: 18pt; font-weight: 800; color: #0F291A; letter-spacing: -0.02em; text-transform: uppercase;">
             ${clinicName}
           </h1>
-          <p style="margin: 2px 0 0 0; font-size: 9.5pt; color: #475569;" class="ethiopic">
+          <p style="margin: 2px 0 0 0; font-size: 9.5pt; color: #526058;" class="ethiopic">
             ቦሌ ዴንታል ስቱዲዮ ኃ/የተ/የግ/ማህበር · Addis Ababa, Ethiopia
           </p>
-          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #64748b;">
+          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #526058;">
             ${clinicLocation} · Tel: ${clinicPhone}
           </p>
-          <p style="margin: 2px 0 0 0; font-size: 8.5pt; font-family: monospace; font-weight: 700; color: #0284c7;">
+          <p style="margin: 2px 0 0 0; font-size: 8.5pt; font-family: monospace; font-weight: 700; color: #133622;">
             MoR TIN: ${tinNumber}
           </p>
         </div>
         <div style="text-align: right;">
-          <div style="display: inline-block; padding: 4px 10px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 6px; margin-bottom: 6px;">
-            <span style="font-size: 8pt; font-weight: 700; color: #0369a1; text-transform: uppercase; letter-spacing: 0.05em;">
+          <div style="display: inline-block; padding: 4px 10px; background: #F7F8F7; border: 1px solid #16794B; border-radius: 6px; margin-bottom: 6px;">
+            <span style="font-size: 8pt; font-weight: 700; color: #133622; text-transform: uppercase; letter-spacing: 0.05em;">
               FORMAL TREATMENT ESTIMATE
             </span>
           </div>
-          <p style="margin: 0; font-family: monospace; font-size: 13pt; font-weight: 700; color: #0f172a;">
+          <p style="margin: 0; font-family: monospace; font-size: 13pt; font-weight: 700; color: #0F291A;">
             ${quote.quoteNumber}
           </p>
-          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #64748b;">
+          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #526058;">
             Version: ${quote.version} · Status: <strong>${quote.status}</strong>
           </p>
         </div>
       </div>
 
       <!-- Patient & Estimate Meta Box -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 18px;" class="avoid-break">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 18px;" class="avoid-break">
         <div>
-          <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">
+          <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #526058; font-weight: 700;">
             Patient Information / የታካሚ መረጃ
           </div>
-          <div style="font-size: 11pt; font-weight: 700; color: #0f172a; margin-top: 3px;">
+          <div style="font-size: 11pt; font-weight: 700; color: #0F291A; margin-top: 3px;">
             ${quote.patientName}
           </div>
-          ${quote.patientNameAmharic ? `<div style="font-size: 9.5pt; color: #475569;" class="ethiopic">${quote.patientNameAmharic}</div>` : ''}
-          <div style="font-family: monospace; font-size: 8.5pt; color: #64748b; margin-top: 2px;">
+          ${quote.patientNameAmharic ? `<div style="font-size: 9.5pt; color: #526058;" class="ethiopic">${quote.patientNameAmharic}</div>` : ''}
+          <div style="font-family: monospace; font-size: 8.5pt; color: #526058; margin-top: 2px;">
             MRN: ${quote.patientMrn}
           </div>
         </div>
         <div style="text-align: right;">
-          <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">
+          <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #526058; font-weight: 700;">
             Estimate Validity & Provider
           </div>
-          <div style="font-size: 9pt; color: #334155; margin-top: 3px;">
+          <div style="font-size: 9pt; color: #0F291A; margin-top: 3px;">
             Date of Estimate: <strong>${quote.date}</strong>
           </div>
-          <div style="font-size: 9pt; color: #059669; font-weight: 600; margin-top: 2px;">
+          <div style="font-size: 9pt; color: #16794B; font-weight: 600; margin-top: 2px;">
             Valid Until: ${quote.validUntil}
           </div>
-          <div style="font-size: 8.5pt; color: #64748b; margin-top: 2px;">
+          <div style="font-size: 8.5pt; color: #526058; margin-top: 2px;">
             Attending: <strong>${quote.doctorName}</strong>
           </div>
         </div>
@@ -222,7 +222,7 @@ export function printTreatmentQuote(quote: {
 
       <!-- Itemized Procedures Table -->
       <div class="avoid-break">
-        <h3 style="font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.05em; color: #334155; margin: 0 0 6px 0;">
+        <h3 style="font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A; margin: 0 0 6px 0;">
           Planned Clinical Procedures & Fees (FDI World Dental Standard)
         </h3>
         <table>
@@ -237,14 +237,14 @@ export function printTreatmentQuote(quote: {
           <tbody>
             ${quote.procedures.map((p, idx) => `
               <tr>
-                <td style="color: #64748b; font-size: 9pt;">${idx + 1}</td>
-                <td style="font-weight: 600; color: #1e293b;">
+                <td style="color: #526058; font-size: 9pt;">${idx + 1}</td>
+                <td style="font-weight: 600; color: #0F291A;">
                   ${p.description}
                 </td>
-                <td style="text-align: center; font-family: monospace; font-weight: 700; color: #0284c7;">
+                <td style="text-align: center; font-family: monospace; font-weight: 700; color: #133622;">
                   ${p.toothNumber ? `#${p.toothNumber}` : '—'}
                 </td>
-                <td style="text-align: right; font-family: monospace; font-weight: 700; color: #0f172a;">
+                <td style="text-align: right; font-family: monospace; font-weight: 700; color: #0F291A;">
                   ${p.feeETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB
                 </td>
               </tr>
@@ -255,25 +255,25 @@ export function printTreatmentQuote(quote: {
 
       <!-- Financial Totals Summary -->
       <div style="display: flex; justify-content: flex-end; margin-top: 12px;" class="avoid-break">
-        <div style="width: 340px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;">
-          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #475569; margin-bottom: 4px;">
+        <div style="width: 340px; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;">
+          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #526058; margin-bottom: 4px;">
             <span>Net:</span>
             <span class="font-mono font-medium">${tax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #0284c7; margin-bottom: 6px;">
+          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #133622; margin-bottom: 6px;">
             <span>VAT (15%):</span>
             <span class="font-mono font-medium">+${tax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
           </div>
-          <div style="border-top: 2px solid #0f172a; padding-top: 8px; display: flex; justify-content: space-between; font-size: 11pt; font-weight: 800; color: #0f172a;">
+          <div style="border-top: 2px solid #133622; padding-top: 8px; display: flex; justify-content: space-between; font-size: 11pt; font-weight: 800; color: #0F291A;">
             <span>Total Estimate:</span>
-            <span class="font-mono" style="color: #0284c7;">${quote.amountETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
+            <span class="font-mono" style="color: #133622;">${quote.amountETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
           </div>
         </div>
       </div>
 
       <!-- Ethiopian Financial & Clinical Policy Notes -->
-      <div style="margin-top: 20px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; font-size: 8.5pt; color: #475569;" class="avoid-break">
-        <strong style="color: #0f172a; text-transform: uppercase; font-size: 8pt; letter-spacing: 0.05em; display: block; margin-bottom: 4px;">
+      <div style="margin-top: 20px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; font-size: 8.5pt; color: #526058;" class="avoid-break">
+        <strong style="color: #0F291A; text-transform: uppercase; font-size: 8pt; letter-spacing: 0.05em; display: block; margin-bottom: 4px;">
           Ethiopian Fiscal & Clinical Agreement Notes
         </strong>
         <p style="margin: 2px 0;">• All fees are denominated in Ethiopian Birr (ETB) and valid for 30 days from date of clinical issuance.</p>
@@ -284,20 +284,20 @@ export function printTreatmentQuote(quote: {
       <!-- Signatures Box -->
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; padding-top: 12px;" class="avoid-break">
         <div>
-          <div style="border-bottom: 1px solid #475569; height: 35px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #334155; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 35px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Attending Dentist: ${quote.doctorName}
           </div>
-          <div style="font-size: 8pt; color: #64748b;">
+          <div style="font-size: 8pt; color: #526058;">
             ${clinicName} Clinical Stamp & Signature
           </div>
         </div>
         <div>
-          <div style="border-bottom: 1px solid #475569; height: 35px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #334155; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 35px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Patient Acceptance: ${quote.patientName}
           </div>
-          <div style="font-size: 8pt; color: #64748b;">
+          <div style="font-size: 8pt; color: #526058;">
             Date of Acceptance: _____________________
           </div>
         </div>
@@ -342,20 +342,20 @@ export function printFiscalInvoice(invoice: {
   const html = `
     <div style="max-width: 100%; margin: 0 auto;">
       <!-- MoR Official Header -->
-      <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px;">
-        <div style="font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #475569;">
+      <div style="text-align: center; border-bottom: 2px solid #133622; padding-bottom: 12px; margin-bottom: 16px;">
+        <div style="font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #526058;">
           FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA · MINISTRY OF REVENUES (MoR)
         </div>
-        <div style="font-size: 8pt; color: #64748b;" class="ethiopic">
+        <div style="font-size: 8pt; color: #526058;" class="ethiopic">
           የኢትዮጵያ ፌዴራላዊ ዴሞክራሲያዊ ሪፐብሊክ የገቢዎች ሚኒስቴር
         </div>
-        <h1 style="margin: 6px 0 2px 0; font-size: 17pt; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+        <h1 style="margin: 6px 0 2px 0; font-size: 17pt; font-weight: 800; color: #0F291A; text-transform: uppercase;">
           ${clinicName}
         </h1>
-        <p style="margin: 0; font-size: 8.5pt; color: #475569;">
+        <p style="margin: 0; font-size: 8.5pt; color: #526058;">
           ${clinicLocation} · Tel: ${clinicPhone}
         </p>
-        <div style="display: flex; justify-content: center; gap: 16px; margin-top: 6px; font-family: monospace; font-size: 9pt; font-weight: 700; color: #0f172a;">
+        <div style="display: flex; justify-content: center; gap: 16px; margin-top: 6px; font-family: monospace; font-size: 9pt; font-weight: 700; color: #0F291A;">
           <span>TIN: ${tinNumber}</span>
           <span>•</span>
           <span>Fiscal Register: BDS-FSC-AA-03</span>
@@ -367,48 +367,48 @@ export function printFiscalInvoice(invoice: {
       <!-- Title & Invoice Meta -->
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
         <div>
-          <span style="display: inline-block; padding: 4px 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; font-size: 8.5pt; font-weight: 700; color: #065f46; text-transform: uppercase; letter-spacing: 0.05em;">
+          <span style="display: inline-block; padding: 4px 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; font-size: 8.5pt; font-weight: 700; color: #133622; text-transform: uppercase; letter-spacing: 0.05em;">
             ELECTRONIC FISCAL TAX INVOICE & RECEIPT
           </span>
-          <p style="margin: 4px 0 0 0; font-size: 9pt; color: #475569;" class="ethiopic">
+          <p style="margin: 4px 0 0 0; font-size: 9pt; color: #526058;" class="ethiopic">
             የኤሌክትሮኒክ የግብር ደረሰኝ
           </p>
         </div>
         <div style="text-align: right;">
-          <p style="margin: 0; font-family: monospace; font-size: 13pt; font-weight: 800; color: #0f172a;">
+          <p style="margin: 0; font-family: monospace; font-size: 13pt; font-weight: 800; color: #0F291A;">
             ${invoice.invoiceNumber}
           </p>
-          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #64748b;">
+          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #526058;">
             Issue Date: <strong>${invoice.issueDate}</strong> · Due Date: <strong>${invoice.dueDate}</strong>
           </p>
-          <p style="margin: 2px 0 0 0; font-size: 8.5pt; font-weight: 700; color: ${invoice.balanceETB === 0 ? '#059669' : '#d97706'};">
+          <p style="margin: 2px 0 0 0; font-size: 8.5pt; font-weight: 700; color: ${invoice.balanceETB === 0 ? '#16794B' : '#d97706'};">
             Status: ${invoice.status.toUpperCase()}
           </p>
         </div>
       </div>
 
       <!-- Billed Patient Info -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;" class="avoid-break">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;" class="avoid-break">
         <div>
-          <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">
+          <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #526058; font-weight: 700;">
             Customer / Patient Demographics
           </div>
-          <div style="font-size: 11pt; font-weight: 700; color: #0f172a; margin-top: 2px;">
+          <div style="font-size: 11pt; font-weight: 700; color: #0F291A; margin-top: 2px;">
             ${invoice.patientName}
           </div>
-          ${invoice.patientNameAmharic ? `<div style="font-size: 9.5pt; color: #475569;" class="ethiopic">${invoice.patientNameAmharic}</div>` : ''}
-          <div style="font-family: monospace; font-size: 8.5pt; color: #64748b; margin-top: 2px;">
+          ${invoice.patientNameAmharic ? `<div style="font-size: 9.5pt; color: #526058;" class="ethiopic">${invoice.patientNameAmharic}</div>` : ''}
+          <div style="font-family: monospace; font-size: 8.5pt; color: #526058; margin-top: 2px;">
             MRN: ${invoice.patientMrn}
           </div>
         </div>
         <div style="text-align: right;">
-          <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">
+          <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: #526058; font-weight: 700;">
             Clinical Attending Doctor
           </div>
-          <div style="font-size: 10pt; font-weight: 600; color: #1e293b; margin-top: 2px;">
+          <div style="font-size: 10pt; font-weight: 600; color: #0F291A; margin-top: 2px;">
             ${invoice.doctorName}
           </div>
-          <div style="font-size: 8.5pt; color: #64748b; margin-top: 2px;">
+          <div style="font-size: 8.5pt; color: #526058; margin-top: 2px;">
             ${clinicName} Clinical Directorate
           </div>
         </div>
@@ -428,14 +428,14 @@ export function printFiscalInvoice(invoice: {
           <tbody>
             ${itemsList.map((it, idx) => `
               <tr>
-                <td style="color: #64748b; font-size: 9pt;">${idx + 1}</td>
-                <td style="font-weight: 600; color: #1e293b;">
+                <td style="color: #526058; font-size: 9pt;">${idx + 1}</td>
+                <td style="font-weight: 600; color: #0F291A;">
                   ${it.description}
                 </td>
-                <td style="text-align: center; font-family: monospace; font-weight: 700; color: #0284c7;">
+                <td style="text-align: center; font-family: monospace; font-weight: 700; color: #133622;">
                   ${it.toothNumber ? `#${it.toothNumber}` : '—'}
                 </td>
-                <td style="text-align: right; font-family: monospace; font-weight: 700; color: #0f172a;">
+                <td style="text-align: right; font-family: monospace; font-weight: 700; color: #0F291A;">
                   ${it.amountETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB
                 </td>
               </tr>
@@ -446,24 +446,24 @@ export function printFiscalInvoice(invoice: {
 
       <!-- Financial Tax Breakdown -->
       <div style="display: flex; justify-content: flex-end; margin-top: 12px;" class="avoid-break">
-        <div style="width: 340px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;">
-          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #475569; margin-bottom: 4px;">
+        <div style="width: 340px; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;">
+          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #526058; margin-bottom: 4px;">
             <span>Net:</span>
             <span class="font-mono font-medium">${tax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #0284c7; margin-bottom: 4px;">
+          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #133622; margin-bottom: 4px;">
             <span>VAT (15%):</span>
             <span class="font-mono font-medium">+${tax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
           </div>
-          <div style="border-top: 1px dashed #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; font-size: 9.5pt; font-weight: 700; color: #0f172a; margin-bottom: 6px;">
+          <div style="border-top: 1px dashed #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; font-size: 9.5pt; font-weight: 700; color: #0F291A; margin-bottom: 6px;">
             <span>Gross Total:</span>
             <span class="font-mono">${invoice.totalETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
           </div>
-          <div style="border-top: 1px solid #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; font-size: 10pt; font-weight: 700; color: #059669; margin-bottom: 4px;">
+          <div style="border-top: 1px solid #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; font-size: 10pt; font-weight: 700; color: #16794B; margin-bottom: 4px;">
             <span>Settled:</span>
             <span class="font-mono">${paidETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 10pt; font-weight: 700; color: ${invoice.balanceETB > 0 ? '#b91c1c' : '#0f172a'};">
+          <div style="display: flex; justify-content: space-between; font-size: 10pt; font-weight: 700; color: ${invoice.balanceETB > 0 ? '#b91c1c' : '#0F291A'};">
             <span>Balance:</span>
             <span class="font-mono">${invoice.balanceETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
           </div>
@@ -472,17 +472,17 @@ export function printFiscalInvoice(invoice: {
 
       <!-- MoR Legal Declaration & QR Placeholder -->
       <div style="margin-top: 20px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;" class="avoid-break">
-        <div style="font-size: 8pt; color: #475569; max-width: 75%;">
-          <strong style="color: #0f172a; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px;">
+        <div style="font-size: 8pt; color: #526058; max-width: 75%;">
+          <strong style="color: #0F291A; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px;">
             Official Tax Invoice & Receipt
           </strong>
           ${clinicName} Certified Healthcare Practice. MoR TIN: ${tinNumber}.
         </div>
-        <div style="border: 1px dashed #64748b; padding: 6px; text-align: center; border-radius: 4px;">
-          <div style="font-family: monospace; font-size: 7.5pt; font-weight: 700; color: #0f172a;">
+        <div style="border: 1px dashed #526058; padding: 6px; text-align: center; border-radius: 4px;">
+          <div style="font-family: monospace; font-size: 7.5pt; font-weight: 700; color: #0F291A;">
             MoR-VERIFIED
           </div>
-          <div style="font-size: 7pt; color: #64748b;">
+          <div style="font-size: 7pt; color: #526058;">
             TIN ${tinNumber}
           </div>
         </div>
@@ -491,16 +491,16 @@ export function printFiscalInvoice(invoice: {
       <!-- Cashier Signature Block -->
       <div style="display: flex; justify-content: space-between; margin-top: 32px; padding-top: 10px;" class="avoid-break">
         <div style="width: 250px;">
-          <div style="border-bottom: 1px solid #475569; height: 30px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #334155; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 30px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Authorized Cashier / Front Desk Officer
           </div>
-          <div style="font-size: 8pt; color: #64748b;">
+          <div style="font-size: 8pt; color: #526058;">
             Helen Tadesse · ${clinicName} Cashier
           </div>
         </div>
         <div style="width: 250px; text-align: right;">
-          <div style="font-size: 8pt; color: #64748b; margin-top: 34px;">
+          <div style="font-size: 8pt; color: #526058; margin-top: 34px;">
             System Generated: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}
           </div>
         </div>
@@ -545,50 +545,50 @@ export function printPatientChart(patient: {
   const html = `
     <div style="max-width: 100%; margin: 0 auto;">
       <!-- Hospital Clinical Header -->
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #133622; padding-bottom: 10px; margin-bottom: 14px;">
         <div>
-          <h1 style="margin: 0; font-size: 16pt; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+          <h1 style="margin: 0; font-size: 16pt; font-weight: 800; color: #0F291A; text-transform: uppercase;">
             ${clinicName} · CLINICAL DENTAL CHART
           </h1>
-          <p style="margin: 2px 0 0 0; font-size: 9pt; color: #475569;" class="ethiopic">
+          <p style="margin: 2px 0 0 0; font-size: 9pt; color: #526058;" class="ethiopic">
             የታካሚ የህክምና መዝገብ እና ካርድ · ${clinicLocation}
           </p>
-          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #64748b;">
+          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #526058;">
             Hotline: ${clinicPhone} · Lead Surgeon: Dr. Senait Tadesse
           </p>
         </div>
         <div style="text-align: right;">
-          <div style="display: inline-block; padding: 3px 8px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 8pt; font-weight: 700; color: #334155;">
+          <div style="display: inline-block; padding: 3px 8px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 8pt; font-weight: 700; color: #0F291A;">
             CONFIDENTIAL CLINICAL RECORD
           </div>
-          <p style="margin: 4px 0 0 0; font-family: monospace; font-size: 13pt; font-weight: 700; color: #0284c7;">
+          <p style="margin: 4px 0 0 0; font-family: monospace; font-size: 13pt; font-weight: 700; color: #133622;">
             ${patient.mrn}
           </p>
         </div>
       </div>
 
       <!-- Patient Demographics Section -->
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px;" class="avoid-break">
+      <div style="background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px;" class="avoid-break">
         <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px;">
           <div>
-            <div style="font-size: 8pt; text-transform: uppercase; color: #64748b; font-weight: 700;">Patient Name</div>
-            <div style="font-size: 11pt; font-weight: 700; color: #0f172a;">${patient.name}</div>
-            ${patient.nameAmharic ? `<div style="font-size: 9.5pt; color: #475569;" class="ethiopic">${patient.nameAmharic}</div>` : ''}
+            <div style="font-size: 8pt; text-transform: uppercase; color: #526058; font-weight: 700;">Patient Name</div>
+            <div style="font-size: 11pt; font-weight: 700; color: #0F291A;">${patient.name}</div>
+            ${patient.nameAmharic ? `<div style="font-size: 9.5pt; color: #526058;" class="ethiopic">${patient.nameAmharic}</div>` : ''}
           </div>
           <div>
-            <div style="font-size: 8pt; text-transform: uppercase; color: #64748b; font-weight: 700;">Age / Gender</div>
-            <div style="font-size: 10pt; font-weight: 600; color: #1e293b;">${patient.age} yrs · ${patient.gender}</div>
-            <div style="font-size: 8pt; color: #64748b;">DOB: ${patient.dob}</div>
+            <div style="font-size: 8pt; text-transform: uppercase; color: #526058; font-weight: 700;">Age / Gender</div>
+            <div style="font-size: 10pt; font-weight: 600; color: #0F291A;">${patient.age} yrs · ${patient.gender}</div>
+            <div style="font-size: 8pt; color: #526058;">DOB: ${patient.dob}</div>
           </div>
           <div>
-            <div style="font-size: 8pt; text-transform: uppercase; color: #64748b; font-weight: 700;">Telephone</div>
-            <div style="font-size: 9.5pt; font-family: monospace; font-weight: 600; color: #1e293b;">${patient.phone}</div>
-            <div style="font-size: 8pt; color: #64748b;">${patient.email || '—'}</div>
+            <div style="font-size: 8pt; text-transform: uppercase; color: #526058; font-weight: 700;">Telephone</div>
+            <div style="font-size: 9.5pt; font-family: monospace; font-weight: 600; color: #0F291A;">${patient.phone}</div>
+            <div style="font-size: 8pt; color: #526058;">${patient.email || '—'}</div>
           </div>
           <div>
-            <div style="font-size: 8pt; text-transform: uppercase; color: #64748b; font-weight: 700;">Location</div>
-            <div style="font-size: 9.5pt; font-weight: 600; color: #1e293b;">${patient.subcity || 'Bole Subcity'}</div>
-            <div style="font-size: 8pt; color: #64748b;">Addis Ababa</div>
+            <div style="font-size: 8pt; text-transform: uppercase; color: #526058; font-weight: 700;">Location</div>
+            <div style="font-size: 9.5pt; font-weight: 600; color: #0F291A;">${patient.subcity || 'Bole Subcity'}</div>
+            <div style="font-size: 8pt; color: #526058;">Addis Ababa</div>
           </div>
         </div>
       </div>
@@ -623,10 +623,10 @@ export function printPatientChart(patient: {
       <!-- Active Clinical Diagnoses & Treatment Plan -->
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;" class="avoid-break">
         <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
-          <h4 style="margin: 0 0 6px 0; font-size: 9pt; text-transform: uppercase; color: #334155; font-weight: 700;">
+          <h4 style="margin: 0 0 6px 0; font-size: 9pt; text-transform: uppercase; color: #0F291A; font-weight: 700;">
             Current Untreated Diagnoses
           </h4>
-          <ul style="margin: 0; padding-left: 18px; font-size: 8.5pt; color: #475569;">
+          <ul style="margin: 0; padding-left: 18px; font-size: 8.5pt; color: #526058;">
             ${patient.diagnosesUntreated && patient.diagnosesUntreated.length > 0
               ? patient.diagnosesUntreated.map((d) => `<li style="margin-bottom: 3px;">${d}</li>`).join('')
               : '<li>No active untreated pathology registered.</li>'
@@ -634,44 +634,44 @@ export function printPatientChart(patient: {
           </ul>
         </div>
         <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
-          <h4 style="margin: 0 0 6px 0; font-size: 9pt; text-transform: uppercase; color: #334155; font-weight: 700;">
+          <h4 style="margin: 0 0 6px 0; font-size: 9pt; text-transform: uppercase; color: #0F291A; font-weight: 700;">
             Active Staged Treatment Plan
           </h4>
-          <p style="margin: 0 0 4px 0; font-size: 9.5pt; font-weight: 700; color: #0284c7;">
+          <p style="margin: 0 0 4px 0; font-size: 9.5pt; font-weight: 700; color: #133622;">
             ${patient.activePlanTitle || 'General Oral Health Staging Plan'}
           </p>
-          <div style="font-size: 8.5pt; color: #64748b;">
-            Outstanding Balance: <strong style="color: #0f172a;">${(patient.balanceETB || 0).toLocaleString()} ETB</strong>
+          <div style="font-size: 8.5pt; color: #526058;">
+            Outstanding Balance: <strong style="color: #0F291A;">${(patient.balanceETB || 0).toLocaleString()} ETB</strong>
           </div>
-          <div style="font-size: 8.5pt; color: #64748b;">
-            Total Settled: <strong style="color: #059669;">${(patient.totalPaidETB || 0).toLocaleString()} ETB</strong>
+          <div style="font-size: 8.5pt; color: #526058;">
+            Total Settled: <strong style="color: #16794B;">${(patient.totalPaidETB || 0).toLocaleString()} ETB</strong>
           </div>
         </div>
       </div>
 
       <!-- FDI Odontogram Summary Table -->
       <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px;" class="avoid-break">
-        <h4 style="margin: 0 0 6px 0; font-size: 9pt; text-transform: uppercase; color: #334155; font-weight: 700;">
+        <h4 style="margin: 0 0 6px 0; font-size: 9pt; text-transform: uppercase; color: #0F291A; font-weight: 700;">
           FDI World Dental Federation Odontogram Summary
         </h4>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 8.5pt;">
           <div>
-            <strong style="color: #0f172a;">Maxillary Arch (Upper 18-28):</strong>
-            <p style="margin: 2px 0; color: #475569;">#18, #17, #16 MO Composite, #15, #14, #13, #12, #11, #21, #22, #23, #24, #25, #26, #27, #28</p>
+            <strong style="color: #0F291A;">Maxillary Arch (Upper 18-28):</strong>
+            <p style="margin: 2px 0; color: #526058;">#18, #17, #16 MO Composite, #15, #14, #13, #12, #11, #21, #22, #23, #24, #25, #26, #27, #28</p>
           </div>
           <div>
-            <strong style="color: #0f172a;">Mandibular Arch (Lower 48-38):</strong>
-            <p style="margin: 2px 0; color: #475569;">#48, #47, #46, #45, #44, #43, #42, #41, #31, #32, #33, #34, #35, #36 RCT + Crown, #37, #38</p>
+            <strong style="color: #0F291A;">Mandibular Arch (Lower 48-38):</strong>
+            <p style="margin: 2px 0; color: #526058;">#48, #47, #46, #45, #44, #43, #42, #41, #31, #32, #33, #34, #35, #36 RCT + Crown, #37, #38</p>
           </div>
         </div>
       </div>
 
       <!-- Doctor Notes -->
       <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-bottom: 24px;" class="avoid-break">
-        <h4 style="margin: 0 0 4px 0; font-size: 9pt; text-transform: uppercase; color: #334155; font-weight: 700;">
+        <h4 style="margin: 0 0 4px 0; font-size: 9pt; text-transform: uppercase; color: #0F291A; font-weight: 700;">
           Clinical Chart Notes
         </h4>
-        <p style="margin: 0; font-size: 8.5pt; color: #475569; line-height: 1.5;">
+        <p style="margin: 0; font-size: 8.5pt; color: #526058; line-height: 1.5;">
           ${patient.notes || 'Patient is cooperative and compliant with oral hygiene guidelines. Periodontal probing depths within normal limits (2-3mm). Regular recall scheduled.'}
         </p>
       </div>
@@ -679,15 +679,15 @@ export function printPatientChart(patient: {
       <!-- Doctor Signature Block -->
       <div style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 10px;" class="avoid-break">
         <div style="width: 250px;">
-          <div style="border-bottom: 1px solid #334155; height: 35px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #1e293b; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #133622; height: 35px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Dr. Senait Tadesse, DDS
           </div>
-          <div style="font-size: 8pt; color: #64748b;">
+          <div style="font-size: 8pt; color: #526058;">
             Clinical Director & Lead Surgeon
           </div>
         </div>
-        <div style="text-align: right; font-size: 8pt; color: #64748b;">
+        <div style="text-align: right; font-size: 8pt; color: #526058;">
           Printed: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}
         </div>
       </div>
@@ -722,8 +722,8 @@ export function printThermalReceipt(data: {
   const html = `
     <div style="font-family: monospace; text-align: center; font-size: 10px; line-height: 1.35; padding: 2px;">
       <div style="font-weight: 800; font-size: 13px; text-transform: uppercase;">${clinicName}</div>
-      <div style="font-size: 9px; color: #334155;">${clinicLocation}</div>
-      <div style="font-size: 9px; color: #334155;">TIN: ${tin} • Tel: ${clinicPhone}</div>
+      <div style="font-size: 9px; color: #0F291A;">${clinicLocation}</div>
+      <div style="font-size: 9px; color: #0F291A;">TIN: ${tin} • Tel: ${clinicPhone}</div>
       <div class="divider"></div>
       
       <div style="text-align: left; font-size: 9.5px; margin: 4px 0;">
@@ -756,11 +756,11 @@ export function printThermalReceipt(data: {
       </div>
       
       <div class="divider"></div>
-      <div style="display: flex; justify-content: space-between; font-size: 9px; color: #475569;">
+      <div style="display: flex; justify-content: space-between; font-size: 9px; color: #526058;">
         <span>NET:</span>
         <span style="font-family: monospace;">${tax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
       </div>
-      <div style="display: flex; justify-content: space-between; font-size: 9px; color: #0284c7;">
+      <div style="display: flex; justify-content: space-between; font-size: 9px; color: #133622;">
         <span>VAT (15%):</span>
         <span style="font-family: monospace;">+${tax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
       </div>
@@ -769,13 +769,13 @@ export function printThermalReceipt(data: {
         <span>TOTAL PAID:</span>
         <span style="font-family: monospace;">${data.amountETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
       </div>
-      <div style="display: flex; justify-content: space-between; font-size: 9px; color: #0284c7; margin-top: 2px;">
+      <div style="display: flex; justify-content: space-between; font-size: 9px; color: #133622; margin-top: 2px;">
         <span>METHOD:</span>
         <strong>${data.paymentMethod.toUpperCase()}</strong>
       </div>
       
       <div class="divider"></div>
-      <div style="font-size: 8px; color: #475569; margin-top: 4px;">
+      <div style="font-size: 8px; color: #526058; margin-top: 4px;">
         Ministry of Revenues Official Tax Receipt<br/>
         Thank you for choosing ${clinicName}!
       </div>
@@ -824,50 +824,50 @@ export function printTreatmentPlan(plan: {
   const html = `
     <div style="max-width: 100%; margin: 0 auto;">
       <!-- Clinic Header -->
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #133622; padding-bottom: 12px; margin-bottom: 16px;">
         <div>
-          <h1 style="margin: 0; font-size: 17pt; font-weight: 800; color: #0f172a; text-transform: uppercase;">
+          <h1 style="margin: 0; font-size: 17pt; font-weight: 800; color: #0F291A; text-transform: uppercase;">
             ${clinicName}
           </h1>
-          <p style="margin: 2px 0 0 0; font-size: 9.5pt; color: #475569;" class="ethiopic">
+          <p style="margin: 2px 0 0 0; font-size: 9.5pt; color: #526058;" class="ethiopic">
             የጥርስ ህክምና እቅድ እና የክፍያ ዝርዝር · Addis Ababa, Ethiopia
           </p>
-          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #64748b;">
+          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #526058;">
             ${clinicLocation} · Tel: ${clinicPhone} · MoR TIN: ${tinNumber}
           </p>
         </div>
         <div style="text-align: right;">
           <div style="display: inline-block; padding: 4px 10px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; margin-bottom: 4px;">
-            <span style="font-size: 8pt; font-weight: 700; color: #166534; text-transform: uppercase; letter-spacing: 0.05em;">
+            <span style="font-size: 8pt; font-weight: 700; color: #133622; text-transform: uppercase; letter-spacing: 0.05em;">
               CLINICAL TREATMENT PLAN
             </span>
           </div>
-          <p style="margin: 0; font-family: monospace; font-size: 12pt; font-weight: 700; color: #0f172a;">
+          <p style="margin: 0; font-family: monospace; font-size: 12pt; font-weight: 700; color: #0F291A;">
             ${plan.id}
           </p>
-          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #64748b;">
+          <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #526058;">
             Status: <strong>${plan.status.toUpperCase()}</strong>
           </p>
         </div>
       </div>
 
       <!-- Plan & Patient Meta -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;" class="avoid-break">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;" class="avoid-break">
         <div>
-          <div style="font-size: 8pt; text-transform: uppercase; color: #64748b; font-weight: 700;">Patient</div>
-          <div style="font-size: 11pt; font-weight: 700; color: #0f172a; margin-top: 2px;">${plan.patientName}</div>
-          <div style="font-size: 9pt; color: #475569; margin-top: 2px;">Plan: <strong>${plan.title}</strong></div>
+          <div style="font-size: 8pt; text-transform: uppercase; color: #526058; font-weight: 700;">Patient</div>
+          <div style="font-size: 11pt; font-weight: 700; color: #0F291A; margin-top: 2px;">${plan.patientName}</div>
+          <div style="font-size: 9pt; color: #526058; margin-top: 2px;">Plan: <strong>${plan.title}</strong></div>
         </div>
         <div style="text-align: right;">
-          <div style="font-size: 8pt; text-transform: uppercase; color: #64748b; font-weight: 700;">Attending Clinician</div>
-          <div style="font-size: 10pt; font-weight: 600; color: #1e293b; margin-top: 2px;">${plan.doctorName || 'Dr. Senait Tadesse'}</div>
-          <div style="font-size: 8.5pt; color: #64748b; margin-top: 2px;">Lead Surgeon & Clinical Director</div>
+          <div style="font-size: 8pt; text-transform: uppercase; color: #526058; font-weight: 700;">Attending Clinician</div>
+          <div style="font-size: 10pt; font-weight: 600; color: #0F291A; margin-top: 2px;">${plan.doctorName || 'Dr. Senait Tadesse'}</div>
+          <div style="font-size: 8.5pt; color: #526058; margin-top: 2px;">Lead Surgeon & Clinical Director</div>
         </div>
       </div>
 
       <!-- Planned Procedures Table -->
       <div class="avoid-break">
-        <h3 style="font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.05em; color: #334155; margin: 0 0 6px 0;">
+        <h3 style="font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A; margin: 0 0 6px 0;">
           Staged Clinical Procedures (FDI World Dental Federation Notation)
         </h3>
         <table>
@@ -883,15 +883,15 @@ export function printTreatmentPlan(plan: {
           <tbody>
             ${plan.procedures.map((p, idx) => `
               <tr>
-                <td style="color: #64748b; font-size: 9pt;">${idx + 1}</td>
-                <td style="font-weight: 600; color: #1e293b;">${p.name || p.procedureName || 'Clinical Dental Procedure'}</td>
-                <td style="text-align: center; font-family: monospace; font-weight: 700; color: #0284c7;">
+                <td style="color: #526058; font-size: 9pt;">${idx + 1}</td>
+                <td style="font-weight: 600; color: #0F291A;">${p.name || p.procedureName || 'Clinical Dental Procedure'}</td>
+                <td style="text-align: center; font-family: monospace; font-weight: 700; color: #133622;">
                   ${p.toothNumber ? (p.toothNumber === 'whole_mouth' ? 'Whole Arch' : `#${p.toothNumber}`) : '—'}
                 </td>
-                <td style="text-align: center; font-size: 8.5pt; font-weight: 600; color: #475569;">
+                <td style="text-align: center; font-size: 8.5pt; font-weight: 600; color: #526058;">
                   ${p.status}
                 </td>
-                <td style="text-align: right; font-family: monospace; font-weight: 700; color: #0f172a;">
+                <td style="text-align: right; font-family: monospace; font-weight: 700; color: #0F291A;">
                   ${p.feeETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
                 </td>
               </tr>
@@ -902,18 +902,18 @@ export function printTreatmentPlan(plan: {
 
       <!-- Total -->
       <div style="display: flex; justify-content: flex-end; margin-top: 12px;" class="avoid-break">
-        <div style="width: 340px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;">
-          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #475569; margin-bottom: 4px;">
+        <div style="width: 340px; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;">
+          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #526058; margin-bottom: 4px;">
             <span>Net:</span>
             <span class="font-mono font-medium">${tax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #0284c7; margin-bottom: 6px;">
+          <div style="display: flex; justify-content: space-between; font-size: 8.5pt; color: #133622; margin-bottom: 6px;">
             <span>VAT (15%):</span>
             <span class="font-mono font-medium">+${tax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
           </div>
-          <div style="border-top: 2px solid #0f172a; padding-top: 8px; display: flex; justify-content: space-between; font-size: 11pt; font-weight: 800; color: #0f172a;">
+          <div style="border-top: 2px solid #133622; padding-top: 8px; display: flex; justify-content: space-between; font-size: 11pt; font-weight: 800; color: #0F291A;">
             <span>Total:</span>
-            <span class="font-mono" style="color: #0284c7;">${plan.totalFeeETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
+            <span class="font-mono" style="color: #133622;">${plan.totalFeeETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
           </div>
         </div>
       </div>
@@ -921,12 +921,12 @@ export function printTreatmentPlan(plan: {
       ${plan.clinicalNotes && plan.clinicalNotes.length > 0 ? `
         <!-- Doctor Clinical Notes -->
         <div style="margin-top: 18px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;" class="avoid-break">
-          <h4 style="margin: 0 0 6px 0; font-size: 9pt; text-transform: uppercase; color: #334155; font-weight: 700;">
+          <h4 style="margin: 0 0 6px 0; font-size: 9pt; text-transform: uppercase; color: #0F291A; font-weight: 700;">
             Attending Clinician Progress & Staging Notes
           </h4>
           ${plan.clinicalNotes.map((n) => `
-            <div style="font-size: 8.5pt; color: #475569; margin-bottom: 6px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 4px;">
-              <strong style="color: #1e293b;">${n.authorName}:</strong> ${n.content}
+            <div style="font-size: 8.5pt; color: #526058; margin-bottom: 6px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 4px;">
+              <strong style="color: #0F291A;">${n.authorName}:</strong> ${n.content}
             </div>
           `).join('')}
         </div>
@@ -935,20 +935,20 @@ export function printTreatmentPlan(plan: {
       <!-- Signature Block -->
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; padding-top: 10px;" class="avoid-break">
         <div>
-          <div style="border-bottom: 1px solid #475569; height: 35px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #334155; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 35px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Attending Clinician Signature
           </div>
-          <div style="font-size: 8pt; color: #64748b;">
+          <div style="font-size: 8pt; color: #526058;">
             ${clinicName} Clinical Directorate
           </div>
         </div>
         <div>
-          <div style="border-bottom: 1px solid #475569; height: 35px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #334155; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 35px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Patient Staging Consent
           </div>
-          <div style="font-size: 8pt; color: #64748b;">
+          <div style="font-size: 8pt; color: #526058;">
             Date: _____________________
           </div>
         </div>
@@ -1035,93 +1035,93 @@ export function getDailyReportHTML(data?: DailyReportData, clinic?: Clinic): str
   ];
 
   return `
-    <div style="max-width: 100%; margin: 0 auto; color: #0f172a; font-family: 'Inter', -apple-system, sans-serif; font-size: 9pt; line-height: 1.45;">
+    <div style="max-width: 100%; margin: 0 auto; color: #0F291A; font-family: 'Inter', -apple-system, sans-serif; font-size: 9pt; line-height: 1.45;">
       
       <!-- Official Ministry of Revenues & Clinic Header -->
-      <div style="border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px;">
+      <div style="border-bottom: 2px solid #133622; padding-bottom: 12px; margin-bottom: 16px;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
           <div>
-            <div style="font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #475569;">
+            <div style="font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #526058;">
               FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA · MINISTRY OF REVENUES (MoR)
             </div>
-            <div style="font-size: 7.5pt; color: #64748b; font-family: 'Noto Sans Ethiopic', sans-serif;">
+            <div style="font-size: 7.5pt; color: #526058; font-family: 'Noto Sans Ethiopic', sans-serif;">
               የኢትዮጵያ ፌዴራላዊ ዴሞክራሲያዊ ሪፐብሊክ የገቢዎች ሚኒስቴር · የክሊኒክ ዕለታዊ ኦዲት
             </div>
-            <h1 style="margin: 4px 0 0 0; font-size: 16pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; color: #0f172a;">
+            <h1 style="margin: 4px 0 0 0; font-size: 16pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; color: #0F291A;">
               ${clinicName}
             </h1>
-            <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #475569;">
+            <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #526058;">
               ${clinicLocation} · Tel: ${clinicPhone}
             </p>
           </div>
 
-          <div style="text-align: right; font-family: monospace; font-size: 8.5pt; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px;">
-            <div style="font-weight: 800; font-size: 10pt; color: #0f172a;">DAILY PRACTICE AUDIT</div>
-            <div style="color: #64748b; font-size: 8pt; margin-top: 2px;">Ref: <strong>${zNumber}</strong></div>
-            <div style="color: #0f172a; font-weight: 700; margin-top: 2px;">TIN: ${tin}</div>
-            <div style="color: #64748b; font-size: 7.5pt;">Register: BDS-FSC-AA-03</div>
+          <div style="text-align: right; font-family: monospace; font-size: 8.5pt; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px;">
+            <div style="font-weight: 800; font-size: 10pt; color: #0F291A;">DAILY PRACTICE AUDIT</div>
+            <div style="color: #526058; font-size: 8pt; margin-top: 2px;">Ref: <strong>${zNumber}</strong></div>
+            <div style="color: #0F291A; font-weight: 700; margin-top: 2px;">TIN: ${tin}</div>
+            <div style="color: #526058; font-size: 7.5pt;">Register: BDS-FSC-AA-03</div>
           </div>
         </div>
       </div>
 
       <!-- Shift & Operatory Meta -->
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; font-size: 8.5pt;">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; font-size: 8.5pt;">
         <div>
-          <span style="color: #64748b; text-transform: uppercase; font-size: 7.5pt; font-weight: 700; display: block;">Report Date</span>
-          <strong style="color: #0f172a;">${reportDate}</strong>
+          <span style="color: #526058; text-transform: uppercase; font-size: 7.5pt; font-weight: 700; display: block;">Report Date</span>
+          <strong style="color: #0F291A;">${reportDate}</strong>
         </div>
         <div>
-          <span style="color: #64748b; text-transform: uppercase; font-size: 7.5pt; font-weight: 700; display: block;">Shift Officer</span>
-          <strong style="color: #0f172a;">${supervisor}</strong>
+          <span style="color: #526058; text-transform: uppercase; font-size: 7.5pt; font-weight: 700; display: block;">Shift Officer</span>
+          <strong style="color: #0F291A;">${supervisor}</strong>
         </div>
         <div>
-          <span style="color: #64748b; text-transform: uppercase; font-size: 7.5pt; font-weight: 700; display: block;">Active Operatories</span>
-          <strong style="color: #0f172a;">Chair 1 & Chair 2 (100% Online)</strong>
+          <span style="color: #526058; text-transform: uppercase; font-size: 7.5pt; font-weight: 700; display: block;">Active Operatories</span>
+          <strong style="color: #0F291A;">Chair 1 & Chair 2 (100% Online)</strong>
         </div>
         <div>
-          <span style="color: #64748b; text-transform: uppercase; font-size: 7.5pt; font-weight: 700; display: block;">Fiscal Reconciliation</span>
-          <strong style="color: #059669;">Zero Variance · Balanced</strong>
+          <span style="color: #526058; text-transform: uppercase; font-size: 7.5pt; font-weight: 700; display: block;">Fiscal Reconciliation</span>
+          <strong style="color: #16794B;">Zero Variance · Balanced</strong>
         </div>
       </div>
 
       <!-- 4 Top Executive Summary Numbers -->
       <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;">
-        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #059669; border-radius: 6px; padding: 8px 12px;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Gross Billed</div>
-          <div style="font-size: 13pt; font-weight: 800; font-family: monospace; color: #0f172a; margin-top: 2px;">
+        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #16794B; border-radius: 6px; padding: 8px 12px;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Gross Billed</div>
+          <div style="font-size: 13pt; font-weight: 800; font-family: monospace; color: #0F291A; margin-top: 2px;">
             ${billed.toLocaleString(undefined, { minimumFractionDigits: 2 })} <span style="font-size: 8.5pt; font-weight: 600;">ETB</span>
           </div>
-          <div style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">100% Tax Compliant</div>
+          <div style="font-size: 7.5pt; color: #526058; margin-top: 2px;">100% Tax Compliant</div>
         </div>
 
-        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #0284c7; border-radius: 6px; padding: 8px 12px;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Total Collected</div>
-          <div style="font-size: 13pt; font-weight: 800; font-family: monospace; color: #0284c7; margin-top: 2px;">
+        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #133622; border-radius: 6px; padding: 8px 12px;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Total Collected</div>
+          <div style="font-size: 13pt; font-weight: 800; font-family: monospace; color: #133622; margin-top: 2px;">
             ${collected.toLocaleString(undefined, { minimumFractionDigits: 2 })} <span style="font-size: 8.5pt; font-weight: 600;">ETB</span>
           </div>
-          <div style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">Realized Cash & POS</div>
+          <div style="font-size: 7.5pt; color: #526058; margin-top: 2px;">Realized Cash & POS</div>
         </div>
 
-        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #6366f1; border-radius: 6px; padding: 8px 12px;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Drawer Variance</div>
-          <div style="font-size: 13pt; font-weight: 800; font-family: monospace; color: #059669; margin-top: 2px;">
+        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #133622; border-radius: 6px; padding: 8px 12px;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Drawer Variance</div>
+          <div style="font-size: 13pt; font-weight: 800; font-family: monospace; color: #16794B; margin-top: 2px;">
             ${Math.abs(variance).toFixed(2)} <span style="font-size: 8.5pt; font-weight: 600;">ETB</span>
           </div>
-          <div style="font-size: 7.5pt; color: #059669; margin-top: 2px;">Exact Physical Match</div>
+          <div style="font-size: 7.5pt; color: #16794B; margin-top: 2px;">Exact Physical Match</div>
         </div>
 
         <div style="border: 1px solid #cbd5e1; border-left: 3px solid #f59e0b; border-radius: 6px; padding: 8px 12px;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Patient Encounters</div>
-          <div style="font-size: 13pt; font-weight: 800; font-family: monospace; color: #0f172a; margin-top: 2px;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Patient Encounters</div>
+          <div style="font-size: 13pt; font-weight: 800; font-family: monospace; color: #0F291A; margin-top: 2px;">
             ${patientsCount} <span style="font-size: 8.5pt; font-weight: 600;">Pts</span>
           </div>
-          <div style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">${treatmentsCount} Procedures charted</div>
+          <div style="font-size: 7.5pt; color: #526058; margin-top: 2px;">${treatmentsCount} Procedures charted</div>
         </div>
       </div>
 
       <!-- Financial Reconciliation by Tender Rail -->
       <div style="margin-bottom: 18px;">
-        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
           1. Financial Reconciliation by Payment Rail (የክፍያ መንገዶች ማጠቃለያ)
         </h3>
         <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt; border: 1px solid #cbd5e1;">
@@ -1137,39 +1137,39 @@ export function getDailyReportHTML(data?: DailyReportData, clinic?: Clinic): str
           <tbody>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <td style="padding: 6px 10px; font-weight: 600;">CBE Birr POS / Debit Card</td>
-              <td style="padding: 6px 10px; color: #64748b; font-family: monospace;">Commercial Bank of Ethiopia (Terminal #04)</td>
+              <td style="padding: 6px 10px; color: #526058; font-family: monospace;">Commercial Bank of Ethiopia (Terminal #04)</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace;">2</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">${cbeTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-              <td style="padding: 6px 10px; text-align: center; color: #059669; font-weight: 700;">0.00</td>
+              <td style="padding: 6px 10px; text-align: center; color: #16794B; font-weight: 700;">0.00</td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
               <td style="padding: 6px 10px; font-weight: 600;">Telebirr SuperApp</td>
-              <td style="padding: 6px 10px; color: #64748b; font-family: monospace;">Ethio Telecom Merchant (ID: 94821)</td>
+              <td style="padding: 6px 10px; color: #526058; font-family: monospace;">Ethio Telecom Merchant (ID: 94821)</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace;">2</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">${telebirrTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-              <td style="padding: 6px 10px; text-align: center; color: #059669; font-weight: 700;">0.00</td>
+              <td style="padding: 6px 10px; text-align: center; color: #16794B; font-weight: 700;">0.00</td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <td style="padding: 6px 10px; font-weight: 600;">Direct Debit / Bank Transfer</td>
-              <td style="padding: 6px 10px; color: #64748b; font-family: monospace;">CBE & Awash RTGS Settlement Batch</td>
+              <td style="padding: 6px 10px; color: #526058; font-family: monospace;">CBE & Awash RTGS Settlement Batch</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace;">1</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">${transferTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-              <td style="padding: 6px 10px; text-align: center; color: #059669; font-weight: 700;">0.00</td>
+              <td style="padding: 6px 10px; text-align: center; color: #16794B; font-weight: 700;">0.00</td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
               <td style="padding: 6px 10px; font-weight: 600;">Physical Cash (Counted)</td>
-              <td style="padding: 6px 10px; color: #64748b; font-family: monospace;">Cash Drawer (200 / 100 / 50 Birr denominations)</td>
+              <td style="padding: 6px 10px; color: #526058; font-family: monospace;">Cash Drawer (200 / 100 / 50 Birr denominations)</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace;">1</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">${cashCounted.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-              <td style="padding: 6px 10px; text-align: center; color: #059669; font-weight: 700;">0.00</td>
+              <td style="padding: 6px 10px; text-align: center; color: #16794B; font-weight: 700;">0.00</td>
             </tr>
-            <tr style="background: #f8fafc; font-weight: 800; border-top: 2px solid #0f172a;">
+            <tr style="background: #F7F8F7; font-weight: 800; border-top: 2px solid #133622;">
               <td colspan="2" style="padding: 8px 10px; text-transform: uppercase;">Total Reconciled Collections</td>
               <td style="padding: 8px 10px; text-align: right; font-family: monospace;">${patientsCount}</td>
-              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #0f172a;">
+              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #0F291A;">
                 ${collected.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 8px 10px; text-align: center; color: #059669;">0.00 ETB</td>
+              <td style="padding: 8px 10px; text-align: center; color: #16794B;">0.00 ETB</td>
             </tr>
           </tbody>
         </table>
@@ -1177,7 +1177,7 @@ export function getDailyReportHTML(data?: DailyReportData, clinic?: Clinic): str
 
       <!-- Today's Clinical Patient Encounters Table -->
       <div style="margin-bottom: 18px;" class="avoid-break">
-        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
           2. Operatory Patient Log & Clinical Procedures (የቀኑ ታካሚዎች እና የህክምና ዝርዝር)
         </h3>
         <table style="width: 100%; border-collapse: collapse; font-size: 8pt; border: 1px solid #cbd5e1;">
@@ -1195,13 +1195,13 @@ export function getDailyReportHTML(data?: DailyReportData, clinic?: Clinic): str
           <tbody>
             ${encounters.map((enc, idx) => `
               <tr style="border-bottom: 1px solid #e2e8f0; background: ${idx % 2 === 1 ? '#fafafa' : '#ffffff'};">
-                <td style="padding: 5px 8px; font-family: monospace; color: #64748b;">${enc.time}</td>
-                <td style="padding: 5px 8px; font-weight: 700; color: #0f172a;">${enc.patientName}</td>
-                <td style="padding: 5px 8px; font-family: monospace; color: #64748b; font-size: 7.5pt;">${enc.mrn}</td>
-                <td style="padding: 5px 8px; color: #334155;">${enc.procedure}</td>
-                <td style="padding: 5px 8px; color: #475569;">${enc.doctor}</td>
-                <td style="padding: 5px 8px; color: #64748b; font-size: 7.5pt;">${enc.method}</td>
-                <td style="padding: 5px 8px; text-align: right; font-family: monospace; font-weight: 700; color: #0f172a;">
+                <td style="padding: 5px 8px; font-family: monospace; color: #526058;">${enc.time}</td>
+                <td style="padding: 5px 8px; font-weight: 700; color: #0F291A;">${enc.patientName}</td>
+                <td style="padding: 5px 8px; font-family: monospace; color: #526058; font-size: 7.5pt;">${enc.mrn}</td>
+                <td style="padding: 5px 8px; color: #0F291A;">${enc.procedure}</td>
+                <td style="padding: 5px 8px; color: #526058;">${enc.doctor}</td>
+                <td style="padding: 5px 8px; color: #526058; font-size: 7.5pt;">${enc.method}</td>
+                <td style="padding: 5px 8px; text-align: right; font-family: monospace; font-weight: 700; color: #0F291A;">
                   ${enc.amountETB.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </td>
               </tr>
@@ -1212,7 +1212,7 @@ export function getDailyReportHTML(data?: DailyReportData, clinic?: Clinic): str
 
       <!-- Doctor Production & Productivity Breakdown -->
       <div style="margin-bottom: 22px;" class="avoid-break">
-        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
           3. Clinician Production & Efficiency (የዶክተሮች የስራ ክንውን)
         </h3>
         <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt; border: 1px solid #cbd5e1;">
@@ -1227,12 +1227,12 @@ export function getDailyReportHTML(data?: DailyReportData, clinic?: Clinic): str
           <tbody>
             ${doctors.map((doc) => `
               <tr style="border-bottom: 1px solid #e2e8f0;">
-                <td style="padding: 6px 10px; font-weight: 700; color: #0f172a;">${doc.doctorName}</td>
-                <td style="padding: 6px 10px; color: #475569; font-family: monospace;">${doc.encountersCount} patients</td>
-                <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0f172a;">
+                <td style="padding: 6px 10px; font-weight: 700; color: #0F291A;">${doc.doctorName}</td>
+                <td style="padding: 6px 10px; color: #526058; font-family: monospace;">${doc.encountersCount} patients</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0F291A;">
                   ${doc.productionETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
                 </td>
-                <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #0284c7; font-weight: 700;">
+                <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #133622; font-weight: 700;">
                   ${doc.sharePercent}%
                 </td>
               </tr>
@@ -1244,40 +1244,40 @@ export function getDailyReportHTML(data?: DailyReportData, clinic?: Clinic): str
       <!-- Signatures & Official Directorate Seal -->
       <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 24px; padding-top: 14px; border-top: 1px solid #cbd5e1;" class="avoid-break">
         <div>
-          <div style="font-size: 7.5pt; font-weight: 700; color: #64748b; text-transform: uppercase;">
+          <div style="font-size: 7.5pt; font-weight: 700; color: #526058; text-transform: uppercase;">
             Prepared & Counted by:
           </div>
-          <div style="border-bottom: 1px solid #475569; height: 35px; margin-top: 4px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #0f172a; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 35px; margin-top: 4px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Helen Tadesse
           </div>
-          <div style="font-size: 7.5pt; color: #64748b;">
+          <div style="font-size: 7.5pt; color: #526058;">
             Chief Cashier & Front Desk Officer
           </div>
         </div>
 
         <div>
-          <div style="font-size: 7.5pt; font-weight: 700; color: #64748b; text-transform: uppercase;">
+          <div style="font-size: 7.5pt; font-weight: 700; color: #526058; text-transform: uppercase;">
             Verified & Audited by:
           </div>
-          <div style="border-bottom: 1px solid #475569; height: 35px; margin-top: 4px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #0f172a; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 35px; margin-top: 4px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Dr. Senait Tadesse
           </div>
-          <div style="font-size: 7.5pt; color: #64748b;">
+          <div style="font-size: 7.5pt; color: #526058;">
             Clinical Director & Lead Specialist
           </div>
         </div>
 
         <div style="text-align: center;">
-          <div style="font-size: 7.5pt; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px;">
+          <div style="font-size: 7.5pt; font-weight: 700; color: #526058; text-transform: uppercase; margin-bottom: 4px;">
             Official Fiscal Stamp
           </div>
           <div style="display: inline-block; width: 85px; height: 85px; border: 2px dashed #94a3b8; border-radius: 50%; padding: 6px; box-sizing: border-box;">
-            <div style="font-size: 6.5pt; font-weight: 800; color: #475569; text-transform: uppercase; margin-top: 14px;">
+            <div style="font-size: 6.5pt; font-weight: 800; color: #526058; text-transform: uppercase; margin-top: 14px;">
               ${clinicName.toUpperCase().slice(0, 16)}
             </div>
-            <div style="font-size: 6.5pt; color: #059669; font-weight: 700;">
+            <div style="font-size: 6.5pt; color: #16794B; font-weight: 700;">
               MoR AUDITED
             </div>
             <div style="font-size: 6pt; color: #94a3b8; font-family: monospace;">
@@ -1381,31 +1381,31 @@ export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): s
   ];
 
   return `
-    <div style="max-width: 100%; margin: 0 auto; color: #0f172a; font-family: 'Inter', -apple-system, sans-serif; font-size: 9pt; line-height: 1.45;">
+    <div style="max-width: 100%; margin: 0 auto; color: #0F291A; font-family: 'Inter', -apple-system, sans-serif; font-size: 9pt; line-height: 1.45;">
       
       <!-- Executive Header -->
-      <div style="border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px;">
+      <div style="border-bottom: 2px solid #133622; padding-bottom: 12px; margin-bottom: 16px;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
           <div>
-            <div style="font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #475569;">
+            <div style="font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #526058;">
               FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA · CLINICAL AUDIT DIRECTORATE
             </div>
-            <div style="font-size: 7.5pt; color: #64748b; font-family: 'Noto Sans Ethiopic', sans-serif;">
+            <div style="font-size: 7.5pt; color: #526058; font-family: 'Noto Sans Ethiopic', sans-serif;">
               የክሊኒካል አፈጻጸም፣ የታካሚዎች ፍሰት እና የፋይናንስ ሳምንታዊ ኦዲት
             </div>
-            <h1 style="margin: 4px 0 0 0; font-size: 16pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; color: #0f172a;">
+            <h1 style="margin: 4px 0 0 0; font-size: 16pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; color: #0F291A;">
               ${clinicName}
             </h1>
-            <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #475569;">
+            <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #526058;">
               ${clinicLocation} · Tel: ${clinicPhone}
             </p>
           </div>
 
-          <div style="text-align: right; font-family: monospace; font-size: 8.5pt; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px;">
-            <div style="font-weight: 800; font-size: 10pt; color: #0f172a;">EXECUTIVE WEEKLY AUDIT</div>
-            <div style="color: #64748b; font-size: 8pt; margin-top: 2px;">Session: <strong>Q4 · Week 41</strong></div>
-            <div style="color: #0f172a; font-weight: 700; margin-top: 2px;">TIN: ${tin}</div>
-            <div style="color: #64748b; font-size: 7.5pt;">MoR Register: BDS-FSC-AA-03</div>
+          <div style="text-align: right; font-family: monospace; font-size: 8.5pt; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px;">
+            <div style="font-weight: 800; font-size: 10pt; color: #0F291A;">EXECUTIVE WEEKLY AUDIT</div>
+            <div style="color: #526058; font-size: 8pt; margin-top: 2px;">Session: <strong>Q4 · Week 41</strong></div>
+            <div style="color: #0F291A; font-weight: 700; margin-top: 2px;">TIN: ${tin}</div>
+            <div style="color: #526058; font-size: 7.5pt;">MoR Register: BDS-FSC-AA-03</div>
           </div>
         </div>
       </div>
@@ -1413,52 +1413,52 @@ export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): s
       <!-- Sub-header Period Badge -->
       <div style="background: #f1f5f9; border-radius: 6px; padding: 8px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt;">
         <div>
-          <span style="color: #64748b; text-transform: uppercase; font-size: 7.5pt; font-weight: 700;">Reporting Window:</span>{' '}
-          <strong style="color: #0f172a;">${weekLabel}</strong>
+          <span style="color: #526058; text-transform: uppercase; font-size: 7.5pt; font-weight: 700;">Reporting Window:</span>{' '}
+          <strong style="color: #0F291A;">${weekLabel}</strong>
         </div>
-        <div style="font-family: monospace; font-size: 8pt; color: #475569;">
+        <div style="font-family: monospace; font-size: 8pt; color: #526058;">
           Operatory Capacity: <strong>2 Chairs (108 Operating Hours)</strong>
         </div>
       </div>
 
       <!-- 4 Top Executive KPI Metrics -->
       <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;">
-        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #0284c7; border-radius: 6px; padding: 10px 12px;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Gross Production</div>
-          <div style="font-size: 14pt; font-weight: 800; font-family: monospace; color: #0f172a; margin-top: 2px;">
+        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #133622; border-radius: 6px; padding: 10px 12px;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Gross Production</div>
+          <div style="font-size: 14pt; font-weight: 800; font-family: monospace; color: #0F291A; margin-top: 2px;">
             ${grossProduction.toLocaleString(undefined, { minimumFractionDigits: 2 })} <span style="font-size: 8.5pt; font-weight: 600;">ETB</span>
           </div>
-          <div style="font-size: 7.5pt; color: #0284c7; margin-top: 2px; font-weight: 600;">+14.2% vs previous week</div>
+          <div style="font-size: 7.5pt; color: #133622; margin-top: 2px; font-weight: 600;">+14.2% vs previous week</div>
         </div>
 
-        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #059669; border-radius: 6px; padding: 10px 12px;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Net Collections</div>
-          <div style="font-size: 14pt; font-weight: 800; font-family: monospace; color: #059669; margin-top: 2px;">
+        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #16794B; border-radius: 6px; padding: 10px 12px;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Net Collections</div>
+          <div style="font-size: 14pt; font-weight: 800; font-family: monospace; color: #16794B; margin-top: 2px;">
             ${collections.toLocaleString(undefined, { minimumFractionDigits: 2 })} <span style="font-size: 8.5pt; font-weight: 600;">ETB</span>
           </div>
-          <div style="font-size: 7.5pt; color: #64748b; margin-top: 2px;">Realization Rate: <strong>${realizationRate}%</strong></div>
+          <div style="font-size: 7.5pt; color: #526058; margin-top: 2px;">Realization Rate: <strong>${realizationRate}%</strong></div>
         </div>
 
-        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #6366f1; border-radius: 6px; padding: 10px 12px;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Patient Encounters</div>
-          <div style="font-size: 14pt; font-weight: 800; font-family: monospace; color: #0f172a; margin-top: 2px;">
+        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #133622; border-radius: 6px; padding: 10px 12px;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Patient Encounters</div>
+          <div style="font-size: 14pt; font-weight: 800; font-family: monospace; color: #0F291A; margin-top: 2px;">
             ${totalPatients} <span style="font-size: 8.5pt; font-weight: 600;">Patients</span>
           </div>
-          <div style="font-size: 7.5pt; color: #4f46e5; margin-top: 2px; font-weight: 600;">${newPatients} New (28.9% acquisition)</div>
+          <div style="font-size: 7.5pt; color: #133622; margin-top: 2px; font-weight: 600;">${newPatients} New (28.9% acquisition)</div>
         </div>
 
         <div style="border: 1px solid #cbd5e1; border-left: 3px solid #d97706; border-radius: 6px; padding: 10px 12px;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Chair Occupancy</div>
-          <div style="font-size: 14pt; font-weight: 800; font-family: monospace; color: #0f172a; margin-top: 2px;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Chair Occupancy</div>
+          <div style="font-size: 14pt; font-weight: 800; font-family: monospace; color: #0F291A; margin-top: 2px;">
             ${chairUtilization}%
           </div>
-          <div style="font-size: 7.5pt; color: #059669; margin-top: 2px; font-weight: 600;">97.6% Completed (0.0% no-show)</div>
+          <div style="font-size: 7.5pt; color: #16794B; margin-top: 2px; font-weight: 600;">97.6% Completed (0.0% no-show)</div>
         </div>
       </div>
 
       <!-- Day-by-Day Volume & Revenue Table -->
       <div style="margin-bottom: 18px;">
-        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
           1. Day-by-Day Operatory Volume & Revenue (የቀን ተከታታይ የስራ እና የገቢ ዝርዝር)
         </h3>
         <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt; border: 1px solid #cbd5e1;">
@@ -1478,33 +1478,33 @@ export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): s
               const rate = ((d.collectionsETB / d.productionETB) * 100).toFixed(1);
               return `
                 <tr style="border-bottom: 1px solid #e2e8f0; background: ${idx % 2 === 1 ? '#fafafa' : '#ffffff'};">
-                  <td style="padding: 6px 10px; font-weight: 700; color: #0f172a;">${d.day}</td>
-                  <td style="padding: 6px 10px; color: #64748b; font-family: monospace;">${d.date}</td>
+                  <td style="padding: 6px 10px; font-weight: 700; color: #0F291A;">${d.day}</td>
+                  <td style="padding: 6px 10px; color: #526058; font-family: monospace;">${d.date}</td>
                   <td style="padding: 6px 10px; text-align: center; font-family: monospace;">${d.scheduledCount}</td>
-                  <td style="padding: 6px 10px; text-align: center; font-family: monospace; font-weight: 700; color: #059669;">${d.completedCount}</td>
-                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0f172a;">
+                  <td style="padding: 6px 10px; text-align: center; font-family: monospace; font-weight: 700; color: #16794B;">${d.completedCount}</td>
+                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0F291A;">
                     ${d.productionETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
                   </td>
-                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0284c7;">
+                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #133622;">
                     ${d.collectionsETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
                   </td>
-                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: ${Number(rate) >= 95 ? '#059669' : '#d97706'};">
+                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: ${Number(rate) >= 95 ? '#16794B' : '#d97706'};">
                     ${rate}%
                   </td>
                 </tr>
               `;
             }).join('')}
-            <tr style="background: #f8fafc; font-weight: 800; border-top: 2px solid #0f172a;">
+            <tr style="background: #F7F8F7; font-weight: 800; border-top: 2px solid #133622;">
               <td colspan="2" style="padding: 8px 10px; text-transform: uppercase;">Weekly Cumulative Totals</td>
               <td style="padding: 8px 10px; text-align: center; font-family: monospace;">41</td>
-              <td style="padding: 8px 10px; text-align: center; font-family: monospace; color: #059669;">${totalPatients}</td>
-              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #0f172a;">
+              <td style="padding: 8px 10px; text-align: center; font-family: monospace; color: #16794B;">${totalPatients}</td>
+              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #0F291A;">
                 ${grossProduction.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #0284c7;">
+              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #133622;">
                 ${collections.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #059669;">
+              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #16794B;">
                 ${realizationRate}%
               </td>
             </tr>
@@ -1514,7 +1514,7 @@ export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): s
 
       <!-- Clinical Procedure Breakdown -->
       <div style="margin-bottom: 18px;" class="avoid-break">
-        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
           2. Clinical Discipline & Procedure Performance (የህክምና ዘርፎች ትንተና)
         </h3>
         <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt; border: 1px solid #cbd5e1;">
@@ -1532,15 +1532,15 @@ export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): s
               const avg = Math.round(c.amountETB / c.units);
               return `
                 <tr style="border-bottom: 1px solid #e2e8f0;">
-                  <td style="padding: 6px 10px; font-weight: 600; color: #0f172a;">${c.category}</td>
+                  <td style="padding: 6px 10px; font-weight: 600; color: #0F291A;">${c.category}</td>
                   <td style="padding: 6px 10px; text-align: center; font-family: monospace;">${c.units}</td>
                   <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">
                     ${c.amountETB.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                   </td>
-                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0284c7;">
+                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #133622;">
                     ${c.sharePercent}%
                   </td>
-                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #64748b;">
+                  <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #526058;">
                     ${avg.toLocaleString()} ETB
                   </td>
                 </tr>
@@ -1553,7 +1553,7 @@ export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): s
       <!-- Doctor Production & Financial Aging -->
       <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; margin-bottom: 22px;" class="avoid-break">
         <div>
-          <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+          <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
             3. Clinician Weekly Contribution
           </h3>
           <table style="width: 100%; border-collapse: collapse; font-size: 8pt; border: 1px solid #cbd5e1;">
@@ -1568,10 +1568,10 @@ export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): s
             <tbody>
               ${doctors.map((doc) => `
                 <tr style="border-bottom: 1px solid #e2e8f0;">
-                  <td style="padding: 5px 8px; font-weight: 700; color: #0f172a;">${doc.doctorName}</td>
+                  <td style="padding: 5px 8px; font-weight: 700; color: #0F291A;">${doc.doctorName}</td>
                   <td style="padding: 5px 8px; text-align: center; font-family: monospace;">${doc.units}</td>
                   <td style="padding: 5px 8px; text-align: right; font-family: monospace; font-weight: 700;">${doc.productionETB.toLocaleString()}</td>
-                  <td style="padding: 5px 8px; text-align: right; font-family: monospace; color: #0284c7; font-weight: 700;">
+                  <td style="padding: 5px 8px; text-align: right; font-family: monospace; color: #133622; font-weight: 700;">
                     ${((doc.productionETB / grossProduction) * 100).toFixed(1)}%
                   </td>
                 </tr>
@@ -1581,25 +1581,25 @@ export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): s
         </div>
 
         <div>
-          <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+          <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
             4. Aging Receivables Health
           </h3>
           <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 8pt; background: #fafafa; space-y: 4px;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="color: #64748b;">0–30 Days (Current):</span>
-              <strong style="color: #059669; font-family: monospace;">6,875.00 ETB</strong>
+              <span style="color: #526058;">0–30 Days (Current):</span>
+              <strong style="color: #16794B; font-family: monospace;">6,875.00 ETB</strong>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="color: #64748b;">31–60 Days:</span>
-              <strong style="color: #0f172a; font-family: monospace;">0.00 ETB</strong>
+              <span style="color: #526058;">31–60 Days:</span>
+              <strong style="color: #0F291A; font-family: monospace;">0.00 ETB</strong>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="color: #64748b;">61–90+ Days:</span>
-              <strong style="color: #059669; font-family: monospace;">0.00 ETB (Clean)</strong>
+              <span style="color: #526058;">61–90+ Days:</span>
+              <strong style="color: #16794B; font-family: monospace;">0.00 ETB (Clean)</strong>
             </div>
             <div style="border-top: 1px solid #e2e8f0; padding-top: 4px; display: flex; justify-content: space-between; font-weight: 800;">
               <span>Total Aging Exposure:</span>
-              <span style="color: #0f172a; font-family: monospace;">6,875.00 ETB</span>
+              <span style="color: #0F291A; font-family: monospace;">6,875.00 ETB</span>
             </div>
           </div>
         </div>
@@ -1608,27 +1608,27 @@ export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): s
       <!-- Executive Sign-off & Audit Certification -->
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 24px; padding-top: 14px; border-top: 1px solid #cbd5e1;" class="avoid-break">
         <div>
-          <div style="font-size: 7.5pt; font-weight: 700; color: #64748b; text-transform: uppercase;">
+          <div style="font-size: 7.5pt; font-weight: 700; color: #526058; text-transform: uppercase;">
             Clinical Director & Chief Surgeon:
           </div>
-          <div style="border-bottom: 1px solid #475569; height: 38px; margin-top: 4px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #0f172a; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 38px; margin-top: 4px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Dr. Senait Tadesse
           </div>
-          <div style="font-size: 7.5pt; color: #64748b;">
+          <div style="font-size: 7.5pt; color: #526058;">
             ${clinicName} Clinical Directorate · Certified
           </div>
         </div>
 
         <div>
-          <div style="font-size: 7.5pt; font-weight: 700; color: #64748b; text-transform: uppercase;">
+          <div style="font-size: 7.5pt; font-weight: 700; color: #526058; text-transform: uppercase;">
             Practice Operations & Audit Administrator:
           </div>
-          <div style="border-bottom: 1px solid #475569; height: 38px; margin-top: 4px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #0f172a; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 38px; margin-top: 4px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Helen Tadesse
           </div>
-          <div style="font-size: 7.5pt; color: #64748b;">
+          <div style="font-size: 7.5pt; color: #526058;">
             Administrative Directorate · Date: ___________________
           </div>
         </div>
@@ -1925,31 +1925,31 @@ export function getComprehensiveReportHTML(
   );
 
   return `
-    <div style="max-width: 100%; margin: 0 auto; color: #0f172a; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 9pt; line-height: 1.45;">
+    <div style="max-width: 100%; margin: 0 auto; color: #0F291A; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 9pt; line-height: 1.45;">
       
       <!-- Top Ministry of Revenues Official Header -->
-      <div style="border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px;">
+      <div style="border-bottom: 2px solid #133622; padding-bottom: 12px; margin-bottom: 16px;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
           <div>
-            <div style="font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #475569;">
+            <div style="font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #526058;">
               FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA · MINISTRY OF REVENUES (MoR)
             </div>
-            <div style="font-size: 7.5pt; color: #64748b; font-family: 'Noto Sans Ethiopic', sans-serif;">
+            <div style="font-size: 7.5pt; color: #526058; font-family: 'Noto Sans Ethiopic', sans-serif;">
               የኢትዮጵያ ፌዴራላዊ ዴሞክራሲያዊ ሪፐብሊክ የገቢዎች ሚኒስቴር · ኦፊሴላዊ የክሊኒክ ኦዲት
             </div>
-            <h1 style="margin: 4px 0 0 0; font-size: 16pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; color: #0f172a;">
+            <h1 style="margin: 4px 0 0 0; font-size: 16pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; color: #0F291A;">
               ${clinicName}
             </h1>
-            <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #475569;">
+            <p style="margin: 2px 0 0 0; font-size: 8.5pt; color: #526058;">
               ${clinicLocation} · Tel: ${clinicPhone}
             </p>
           </div>
 
-          <div style="text-align: right; font-family: monospace; font-size: 8.5pt; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px;">
-            <div style="font-weight: 800; font-size: 10pt; color: #0f172a;">OFFICIAL CLINICAL AUDIT</div>
-            <div style="color: #64748b; font-size: 8pt; margin-top: 2px;">Ref: <strong>BDS-AUD-${period.toUpperCase()}-${new Date().toISOString().slice(0, 10)}</strong></div>
-            <div style="color: #0f172a; font-weight: 700; margin-top: 2px;">TIN: ${tin}</div>
-            <div style="color: #64748b; font-size: 7.5pt;">Fiscal Register: ${registerId}</div>
+          <div style="text-align: right; font-family: monospace; font-size: 8.5pt; background: #F7F8F7; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px;">
+            <div style="font-weight: 800; font-size: 10pt; color: #0F291A;">OFFICIAL CLINICAL AUDIT</div>
+            <div style="color: #526058; font-size: 8pt; margin-top: 2px;">Ref: <strong>BDS-AUD-${period.toUpperCase()}-${new Date().toISOString().slice(0, 10)}</strong></div>
+            <div style="color: #0F291A; font-weight: 700; margin-top: 2px;">TIN: ${tin}</div>
+            <div style="color: #526058; font-size: 7.5pt;">Fiscal Register: ${registerId}</div>
           </div>
         </div>
       </div>
@@ -1957,18 +1957,18 @@ export function getComprehensiveReportHTML(
       <!-- Report Title & Date Range Banner -->
       <div style="background: #f1f5f9; border-radius: 8px; padding: 10px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0;">
         <div>
-          <h2 style="margin: 0; font-size: 12pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; color: #0f172a;">
+          <h2 style="margin: 0; font-size: 12pt; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; color: #0F291A;">
             ${title}
           </h2>
-          <div style="font-size: 8pt; color: #64748b; font-family: 'Noto Sans Ethiopic', sans-serif; margin-top: 2px;">
+          <div style="font-size: 8pt; color: #526058; font-family: 'Noto Sans Ethiopic', sans-serif; margin-top: 2px;">
             ${titleAm}
           </div>
         </div>
         <div style="text-align: right;">
-          <div style="font-size: 8.5pt; font-weight: 700; color: #0f172a;">
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A;">
             ${dateLabel}
           </div>
-          <div style="font-size: 7.5pt; color: #64748b; margin-top: 2px; font-family: monospace;">
+          <div style="font-size: 7.5pt; color: #526058; margin-top: 2px; font-family: monospace;">
             Operatory Chairs: Chair 1 & Chair 2 Active
           </div>
         </div>
@@ -1977,45 +1977,45 @@ export function getComprehensiveReportHTML(
       <!-- 4 Crystal Clear Main Cards -->
       <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;">
         <!-- Card 1: Money Collected -->
-        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #059669; border-radius: 6px; padding: 10px 12px; background: #ffffff;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Total Money Collected</div>
-          <div style="font-size: 13.5pt; font-weight: 800; font-family: monospace; color: #059669; margin-top: 3px;">
+        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #16794B; border-radius: 6px; padding: 10px 12px; background: #ffffff;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Total Money Collected</div>
+          <div style="font-size: 13.5pt; font-weight: 800; font-family: monospace; color: #16794B; margin-top: 3px;">
             ${collected.toLocaleString(undefined, { minimumFractionDigits: 2 })} <span style="font-size: 8pt; font-weight: 600;">ETB</span>
           </div>
-          <div style="font-size: 7.5pt; color: #64748b; margin-top: 3px;">
+          <div style="font-size: 7.5pt; color: #526058; margin-top: 3px;">
             Realization: <strong>${rate}%</strong> of billed
           </div>
         </div>
 
         <!-- Card 2: Treatments Done -->
-        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #0284c7; border-radius: 6px; padding: 10px 12px; background: #ffffff;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Treatments Completed</div>
-          <div style="font-size: 13.5pt; font-weight: 800; font-family: monospace; color: #0f172a; margin-top: 3px;">
+        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #133622; border-radius: 6px; padding: 10px 12px; background: #ffffff;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Treatments Completed</div>
+          <div style="font-size: 13.5pt; font-weight: 800; font-family: monospace; color: #0F291A; margin-top: 3px;">
             ${treatments.toLocaleString()} <span style="font-size: 8pt; font-weight: 600;">Procedures</span>
           </div>
-          <div style="font-size: 7.5pt; color: #0284c7; margin-top: 3px; font-weight: 600;">
+          <div style="font-size: 7.5pt; color: #133622; margin-top: 3px; font-weight: 600;">
             100% Charted & Verified
           </div>
         </div>
 
         <!-- Card 3: Patients Seen -->
-        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #6366f1; border-radius: 6px; padding: 10px 12px; background: #ffffff;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Patients Seen</div>
-          <div style="font-size: 13.5pt; font-weight: 800; font-family: monospace; color: #0f172a; margin-top: 3px;">
+        <div style="border: 1px solid #cbd5e1; border-left: 3px solid #133622; border-radius: 6px; padding: 10px 12px; background: #ffffff;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Patients Seen</div>
+          <div style="font-size: 13.5pt; font-weight: 800; font-family: monospace; color: #0F291A; margin-top: 3px;">
             ${patients.toLocaleString()} <span style="font-size: 8pt; font-weight: 600;">Patients</span>
           </div>
-          <div style="font-size: 7.5pt; color: #6366f1; margin-top: 3px; font-weight: 600;">
+          <div style="font-size: 7.5pt; color: #133622; margin-top: 3px; font-weight: 600;">
             ${newPatients} New (${((newPatients / patients) * 100).toFixed(1)}% new intake)
           </div>
         </div>
 
         <!-- Card 4: Gross Production -->
         <div style="border: 1px solid #cbd5e1; border-left: 3px solid #f59e0b; border-radius: 6px; padding: 10px 12px; background: #ffffff;">
-          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748b;">Gross Production</div>
-          <div style="font-size: 13.5pt; font-weight: 800; font-family: monospace; color: #0f172a; margin-top: 3px;">
+          <div style="font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #526058;">Gross Production</div>
+          <div style="font-size: 13.5pt; font-weight: 800; font-family: monospace; color: #0F291A; margin-top: 3px;">
             ${production.toLocaleString(undefined, { minimumFractionDigits: 2 })} <span style="font-size: 8pt; font-weight: 600;">ETB</span>
           </div>
-          <div style="font-size: 7.5pt; color: #64748b; margin-top: 3px;">
+          <div style="font-size: 7.5pt; color: #526058; margin-top: 3px;">
             Doctor Work Value
           </div>
         </div>
@@ -2023,7 +2023,7 @@ export function getComprehensiveReportHTML(
 
       <!-- Section 1: Money Collected by Payment Rail -->
       <div style="margin-bottom: 18px;">
-        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
           1. Money Collected by Payment Channel (የገንዘብ ክፍያ መንገዶች ማጠቃለያ)
         </h3>
         <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt; border: 1px solid #cbd5e1;">
@@ -2038,50 +2038,50 @@ export function getComprehensiveReportHTML(
           <tbody>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <td style="padding: 6px 10px; font-weight: 600;">CBE Birr POS / Card</td>
-              <td style="padding: 6px 10px; color: #64748b; font-family: monospace;">Commercial Bank of Ethiopia POS</td>
+              <td style="padding: 6px 10px; color: #526058; font-family: monospace;">Commercial Bank of Ethiopia POS</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">
                 ${cbe.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #0284c7; font-weight: 700;">
+              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #133622; font-weight: 700;">
                 ${cbePct}%
               </td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
               <td style="padding: 6px 10px; font-weight: 600;">Telebirr SuperApp</td>
-              <td style="padding: 6px 10px; color: #64748b; font-family: monospace;">Ethio Telecom Merchant (94821)</td>
+              <td style="padding: 6px 10px; color: #526058; font-family: monospace;">Ethio Telecom Merchant (94821)</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">
                 ${telebirr.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #0284c7; font-weight: 700;">
+              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #133622; font-weight: 700;">
                 ${telebirrPct}%
               </td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0;">
               <td style="padding: 6px 10px; font-weight: 600;">Direct Debit / Bank Transfer</td>
-              <td style="padding: 6px 10px; color: #64748b; font-family: monospace;">CBE & Awash RTGS Direct</td>
+              <td style="padding: 6px 10px; color: #526058; font-family: monospace;">CBE & Awash RTGS Direct</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">
                 ${transfer.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #0284c7; font-weight: 700;">
+              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #133622; font-weight: 700;">
                 ${transferPct}%
               </td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
               <td style="padding: 6px 10px; font-weight: 600;">Physical Cash (Counted)</td>
-              <td style="padding: 6px 10px; color: #64748b; font-family: monospace;">Cash Drawer (200 / 100 / 50 Birr Notes)</td>
+              <td style="padding: 6px 10px; color: #526058; font-family: monospace;">Cash Drawer (200 / 100 / 50 Birr Notes)</td>
               <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">
                 ${cash.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #0284c7; font-weight: 700;">
+              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #133622; font-weight: 700;">
                 ${cashPct}%
               </td>
             </tr>
-            <tr style="background: #f8fafc; font-weight: 800; border-top: 2px solid #0f172a;">
+            <tr style="background: #F7F8F7; font-weight: 800; border-top: 2px solid #133622;">
               <td colspan="2" style="padding: 8px 10px; text-transform: uppercase;">Total Reconciled Collections</td>
-              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #059669;">
+              <td style="padding: 8px 10px; text-align: right; font-family: monospace; font-size: 10pt; color: #16794B;">
                 ${collected.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 8px 10px; text-align: right; font-family: monospace; color: #059669;">100.0%</td>
+              <td style="padding: 8px 10px; text-align: right; font-family: monospace; color: #16794B;">100.0%</td>
             </tr>
           </tbody>
         </table>
@@ -2089,7 +2089,7 @@ export function getComprehensiveReportHTML(
 
       <!-- Section 2: Treatments Done by Dental Category -->
       <div style="margin-bottom: 18px;" class="avoid-break">
-        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
           2. Treatments Completed by Category (የተሰጡ የጥርስ ህክምና አገልግሎቶች)
         </h3>
         <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt; border: 1px solid #cbd5e1;">
@@ -2104,12 +2104,12 @@ export function getComprehensiveReportHTML(
           <tbody>
             ${categories.map((cat, idx) => `
               <tr style="border-bottom: 1px solid #e2e8f0; background: ${idx % 2 === 1 ? '#fafafa' : '#ffffff'};">
-                <td style="padding: 6px 10px; font-weight: 600; color: #0f172a;">${cat.name}</td>
+                <td style="padding: 6px 10px; font-weight: 600; color: #0F291A;">${cat.name}</td>
                 <td style="padding: 6px 10px; text-align: center; font-family: monospace;">${cat.count}</td>
                 <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700;">
                   ${cat.amountETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
                 </td>
-                <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0284c7;">
+                <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #133622;">
                   ${cat.percentage}%
                 </td>
               </tr>
@@ -2120,7 +2120,7 @@ export function getComprehensiveReportHTML(
 
       <!-- Section 3: Doctor Work & Production Breakdown -->
       <div style="margin-bottom: 18px;" class="avoid-break">
-        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
           3. Doctor Production & Work Value (የዶክተሮች ስራ ክንውን)
         </h3>
         <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt; border: 1px solid #cbd5e1;">
@@ -2135,24 +2135,24 @@ export function getComprehensiveReportHTML(
           </thead>
           <tbody>
             <tr style="border-bottom: 1px solid #e2e8f0;">
-              <td style="padding: 6px 10px; font-weight: 700; color: #0f172a;">Dr. Senait Tadesse</td>
-              <td style="padding: 6px 10px; color: #64748b;">Clinical Director & Lead Specialist</td>
+              <td style="padding: 6px 10px; font-weight: 700; color: #0F291A;">Dr. Senait Tadesse</td>
+              <td style="padding: 6px 10px; color: #526058;">Clinical Director & Lead Specialist</td>
               <td style="padding: 6px 10px; text-align: center; font-family: monospace;">${doc1Count}</td>
-              <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0f172a;">
+              <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0F291A;">
                 ${doc1ETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #059669; font-weight: 700;">
+              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #16794B; font-weight: 700;">
                 ${doc1Pct}%
               </td>
             </tr>
             <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
-              <td style="padding: 6px 10px; font-weight: 700; color: #0f172a;">Dr. Brook Zewde</td>
-              <td style="padding: 6px 10px; color: #64748b;">Associate Clinician</td>
+              <td style="padding: 6px 10px; font-weight: 700; color: #0F291A;">Dr. Brook Zewde</td>
+              <td style="padding: 6px 10px; color: #526058;">Associate Clinician</td>
               <td style="padding: 6px 10px; text-align: center; font-family: monospace;">${doc2Count}</td>
-              <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0f172a;">
+              <td style="padding: 6px 10px; text-align: right; font-family: monospace; font-weight: 700; color: #0F291A;">
                 ${doc2ETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
               </td>
-              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #0284c7; font-weight: 700;">
+              <td style="padding: 6px 10px; text-align: right; font-family: monospace; color: #133622; font-weight: 700;">
                 ${doc2Pct}%
               </td>
             </tr>
@@ -2162,7 +2162,7 @@ export function getComprehensiveReportHTML(
 
       <!-- Section 4: Sample Patient Encounters Log -->
       <div style="margin-bottom: 22px;" class="avoid-break">
-        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1e293b;">
+        <h3 style="margin: 0 0 6px 0; font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0F291A;">
           4. Representative Patient Log (የታካሚዎች እና የህክምና ምዝገባ)
         </h3>
         <table style="width: 100%; border-collapse: collapse; font-size: 8pt; border: 1px solid #cbd5e1;">
@@ -2180,13 +2180,13 @@ export function getComprehensiveReportHTML(
           <tbody>
             ${encounters.map((e, idx) => `
               <tr style="border-bottom: 1px solid #e2e8f0; background: ${idx % 2 === 1 ? '#fafafa' : '#ffffff'};">
-                <td style="padding: 5px 8px; font-family: monospace; color: #64748b;">${e.time}</td>
-                <td style="padding: 5px 8px; font-weight: 700; color: #0f172a;">${e.patientName}</td>
-                <td style="padding: 5px 8px; font-family: monospace; color: #64748b; font-size: 7.5pt;">${e.mrn}</td>
-                <td style="padding: 5px 8px; color: #334155;">${e.procedure}</td>
-                <td style="padding: 5px 8px; color: #475569;">${e.doctor}</td>
-                <td style="padding: 5px 8px; color: #64748b; font-size: 7.5pt;">${e.method}</td>
-                <td style="padding: 5px 8px; text-align: right; font-family: monospace; font-weight: 700; color: #0f172a;">
+                <td style="padding: 5px 8px; font-family: monospace; color: #526058;">${e.time}</td>
+                <td style="padding: 5px 8px; font-weight: 700; color: #0F291A;">${e.patientName}</td>
+                <td style="padding: 5px 8px; font-family: monospace; color: #526058; font-size: 7.5pt;">${e.mrn}</td>
+                <td style="padding: 5px 8px; color: #0F291A;">${e.procedure}</td>
+                <td style="padding: 5px 8px; color: #526058;">${e.doctor}</td>
+                <td style="padding: 5px 8px; color: #526058; font-size: 7.5pt;">${e.method}</td>
+                <td style="padding: 5px 8px; text-align: right; font-family: monospace; font-weight: 700; color: #0F291A;">
                   ${e.amountETB.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </td>
               </tr>
@@ -2198,40 +2198,40 @@ export function getComprehensiveReportHTML(
       <!-- Formal Audit Certification & Official Stamp -->
       <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 24px; padding-top: 14px; border-top: 1px solid #cbd5e1;" class="avoid-break">
         <div>
-          <div style="font-size: 7.5pt; font-weight: 700; color: #64748b; text-transform: uppercase;">
+          <div style="font-size: 7.5pt; font-weight: 700; color: #526058; text-transform: uppercase;">
             Prepared & Audited by:
           </div>
-          <div style="border-bottom: 1px solid #475569; height: 35px; margin-top: 4px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #0f172a; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 35px; margin-top: 4px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Helen Tadesse
           </div>
-          <div style="font-size: 7.5pt; color: #64748b;">
+          <div style="font-size: 7.5pt; color: #526058;">
             Chief Cashier & Front Desk Officer
           </div>
         </div>
 
         <div>
-          <div style="font-size: 7.5pt; font-weight: 700; color: #64748b; text-transform: uppercase;">
+          <div style="font-size: 7.5pt; font-weight: 700; color: #526058; text-transform: uppercase;">
             Approved by Clinical Director:
           </div>
-          <div style="border-bottom: 1px solid #475569; height: 35px; margin-top: 4px;"></div>
-          <div style="font-size: 8.5pt; font-weight: 700; color: #0f172a; margin-top: 4px;">
+          <div style="border-bottom: 1px solid #526058; height: 35px; margin-top: 4px;"></div>
+          <div style="font-size: 8.5pt; font-weight: 700; color: #0F291A; margin-top: 4px;">
             Dr. Senait Tadesse
           </div>
-          <div style="font-size: 7.5pt; color: #64748b;">
+          <div style="font-size: 7.5pt; color: #526058;">
             Clinical Director & Lead Specialist
           </div>
         </div>
 
         <div style="text-align: center;">
-          <div style="font-size: 7.5pt; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px;">
+          <div style="font-size: 7.5pt; font-weight: 700; color: #526058; text-transform: uppercase; margin-bottom: 4px;">
             Official Fiscal Stamp
           </div>
           <div style="display: inline-block; width: 85px; height: 85px; border: 2px dashed #94a3b8; border-radius: 50%; padding: 6px; box-sizing: border-box;">
-            <div style="font-size: 6.5pt; font-weight: 800; color: #475569; text-transform: uppercase; margin-top: 14px;">
+            <div style="font-size: 6.5pt; font-weight: 800; color: #526058; text-transform: uppercase; margin-top: 14px;">
               ${clinicName.toUpperCase().slice(0, 16)}
             </div>
-            <div style="font-size: 6.5pt; color: #059669; font-weight: 700;">
+            <div style="font-size: 6.5pt; color: #16794B; font-weight: 700;">
               MoR AUDITED
             </div>
             <div style="font-size: 6pt; color: #94a3b8; font-family: monospace;">

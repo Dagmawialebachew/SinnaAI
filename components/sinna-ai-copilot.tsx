@@ -65,17 +65,17 @@ function SinnaLogoIcon({ className = 'w-6 h-6' }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      <rect width="32" height="32" rx="8" fill="#0284C7" />
+      <rect width="32" height="32" rx="8" fill="#133622" />
       <path
         d="M16 6C13.5 6 11 7.5 10 10C9 12.5 9.5 15 10 18C10.5 21 11.5 24 13 25C14.5 26 15 23 16 23C17 23 17.5 26 19 25C20.5 24 21.5 21 22 18C22.5 15 23 12.5 22 10C21 7.5 18.5 6 16 6Z"
-        fill="white"
-        stroke="#E0F2FE"
+        fill="#B2F12E"
+        stroke="#B2F12E"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
       <path
         d="M16 11V15M14 13H18"
-        stroke="#0284C7"
+        stroke="#133622"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -323,13 +323,13 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
 
   if (confirmedAptId) {
     return (
-      <div className="mt-2.5 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-slate-900/5 border border-emerald-500/30 text-slate-900 shadow-xs space-y-2.5 animate-in fade-in zoom-in-95">
+      <div className="mt-2.5 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-clinic-forest/5 to-slate-900/5 border border-emerald-500/30 text-slate-900 shadow-xs space-y-2.5 animate-in fade-in zoom-in-95">
         <div className="flex items-center justify-between gap-2 border-b border-emerald-500/20 pb-2">
-          <div className="flex items-center gap-1.5 text-emerald-700 font-bold text-xs">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+          <div className="flex items-center gap-1.5 text-clinic-emerald font-bold text-xs">
+            <CheckCircle2 className="w-4 h-4 text-clinic-emerald" />
             <span>{lang === 'am' ? 'ቀጠሮ ተረጋግጧል' : lang === 'om' ? 'Beellamni Mirkanaa\'eera' : 'Appointment Confirmed'}</span>
           </div>
-          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white shadow-2xs">
+          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-clinic-emerald text-white shadow-2xs">
             {confirmedAptId}
           </span>
         </div>
@@ -369,16 +369,16 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
       {/* Header with Step indicator */}
       <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
         <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
-          <CalendarCheck2 className="w-3.5 h-3.5 text-sky-600" />
+          <CalendarCheck2 className="w-3.5 h-3.5 text-clinic-emerald" />
           <span>
             {lang === 'am' ? 'የቀጠሮ ረዳት' : lang === 'om' ? 'Gargaaraa Beellamaa' : 'Sinna Booking Assistant'}
           </span>
         </div>
         <div className="flex items-center gap-1 text-[10px] font-mono font-bold">
-          <span className={`px-1.5 py-0.5 rounded ${bookingStep === 1 ? 'bg-sky-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-500'}`}>1</span>
-          <span className={`px-1.5 py-0.5 rounded ${bookingStep === 2 ? 'bg-sky-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-500'}`}>2</span>
-          <span className={`px-1.5 py-0.5 rounded ${bookingStep === 3 ? 'bg-sky-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-500'}`}>3</span>
-          <span className={`px-1.5 py-0.5 rounded ${bookingStep === 4 ? 'bg-sky-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-500'}`}>4</span>
+          <span className={`px-1.5 py-0.5 rounded ${bookingStep === 1 ? 'bg-clinic-forest text-white shadow-2xs' : 'bg-slate-100 text-slate-500'}`}>1</span>
+          <span className={`px-1.5 py-0.5 rounded ${bookingStep === 2 ? 'bg-clinic-forest text-white shadow-2xs' : 'bg-slate-100 text-slate-500'}`}>2</span>
+          <span className={`px-1.5 py-0.5 rounded ${bookingStep === 3 ? 'bg-clinic-forest text-white shadow-2xs' : 'bg-slate-100 text-slate-500'}`}>3</span>
+          <span className={`px-1.5 py-0.5 rounded ${bookingStep === 4 ? 'bg-clinic-forest text-white shadow-2xs' : 'bg-slate-100 text-slate-500'}`}>4</span>
         </div>
       </div>
 
@@ -408,14 +408,14 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
                   setBookingStep(2);
                 }
               }}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-sky-600 shadow-2xs font-sans"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-clinic-forest shadow-2xs font-sans"
             />
           </div>
           <button
             type="button"
             disabled={!patientName.trim()}
             onClick={() => setBookingStep(2)}
-            className="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs"
+            className="w-full py-2 px-3 rounded-xl bg-clinic-forest hover:bg-clinic-forestHover disabled:opacity-40 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs"
           >
             <span>{lang === 'am' ? 'ቀጣይ' : lang === 'om' ? 'Itti fufi' : 'Next'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -449,7 +449,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
                   setBookingStep(3);
                 }
               }}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-sky-600 shadow-2xs"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-clinic-forest shadow-2xs"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -465,7 +465,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
               type="button"
               disabled={patientPhone.trim().length < 9}
               onClick={() => setBookingStep(3)}
-              className="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs"
+              className="flex-1 py-2 px-3 rounded-xl bg-clinic-forest hover:bg-clinic-forestHover disabled:opacity-40 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs"
             >
               <span>{lang === 'am' ? 'ቀጣይ' : lang === 'om' ? 'Itti fufi' : 'Next'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -503,7 +503,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
                   }}
                   className={`px-2 py-1 rounded-lg text-[11px] font-semibold border transition-all ${
                     selectedDateKey === d.key
-                      ? 'bg-sky-600 text-white border-sky-600 shadow-2xs'
+                      ? 'bg-clinic-forest text-white border-clinic-forest shadow-2xs'
                       : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                   }`}
                 >
@@ -518,7 +518,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
           <div className="pt-0.5">
             <label className="block text-[10px] font-bold text-slate-500 uppercase mb-0.5 flex items-center justify-between">
               <span>{lang === 'am' ? 'ወይም የተለየ ቀን ይምረጡ' : lang === 'om' ? 'Yookaan guyyaa biraa filadhaa' : 'Or pick any random date'}</span>
-              <Calendar className="w-3 h-3 text-sky-600" />
+              <Calendar className="w-3 h-3 text-clinic-emerald" />
             </label>
             <input
               type="date"
@@ -528,8 +528,8 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
                 setCustomDate(e.target.value);
                 setSelectedDateKey('custom');
               }}
-              className={`w-full px-2.5 py-1.5 rounded-xl border text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-sky-600 ${
-                selectedDateKey === 'custom' ? 'border-sky-600 ring-1 ring-sky-600' : 'border-slate-200'
+              className={`w-full px-2.5 py-1.5 rounded-xl border text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-clinic-forest ${
+                selectedDateKey === 'custom' ? 'border-clinic-forest ring-1 ring-clinic-forest' : 'border-slate-200'
               }`}
             />
           </div>
@@ -543,7 +543,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
               <select
                 value={slot}
                 onChange={(e) => setSlot(e.target.value)}
-                className="w-full px-2 py-1.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-sky-600"
+                className="w-full px-2 py-1.5 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-clinic-forest"
               >
                 <option value="09:30 AM">09:30 AM</option>
                 <option value="10:30 AM">10:30 AM</option>
@@ -559,7 +559,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
               <select
                 value={doctorId}
                 onChange={(e) => setDoctorId(e.target.value)}
-                className="w-full px-2 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-sky-600"
+                className="w-full px-2 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-1.5 focus:ring-clinic-forest"
               >
                 {clinic.doctors.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -582,7 +582,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
             <button
               type="button"
               onClick={() => setBookingStep(4)}
-              className="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs"
+              className="flex-1 py-2 px-3 rounded-xl bg-clinic-forest hover:bg-clinic-forestHover text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs"
             >
               <span>{lang === 'am' ? 'ቀጣይ' : lang === 'om' ? 'Itti fufi' : 'Next'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -605,7 +605,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
           </div>
 
           {/* Quick Recap */}
-          <div className="p-2.5 rounded-xl bg-sky-50/70 border border-sky-100 text-[11px] text-slate-800 space-y-1">
+          <div className="p-2.5 rounded-xl bg-clinic-wash/70 border border-clinic-forest/10 text-[11px] text-slate-800 space-y-1">
             <div className="flex justify-between">
               <span className="text-slate-500">{lang === 'am' ? 'ታካሚ' : 'Patient'}:</span>
               <span className="font-semibold text-slate-900">{patientName}</span>
@@ -618,7 +618,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
               <span className="text-slate-500">{lang === 'am' ? 'ሀኪም' : 'Doctor'}:</span>
               <span className="font-semibold text-slate-900">{selectedDoctor.name}</span>
             </div>
-            <div className="flex justify-between pt-1 border-t border-sky-200/60 font-bold text-sky-950">
+            <div className="flex justify-between pt-1 border-t border-clinic-forest/20 font-bold text-clinic-ink">
               <span>{lang === 'am' ? 'የ 10 ደቂቃ ቦታ ማስያዣ' : '10-Min Hold Deposit'}:</span>
               <span>300 ETB</span>
             </div>
@@ -630,13 +630,13 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
               type="button"
               disabled={isSubmitting}
               onClick={() => handleCompleteBooking('telebirr')}
-              className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#005CB9] to-[#0074E4] hover:opacity-95 text-white font-bold text-xs flex items-center justify-between shadow-xs transition-all active:scale-[0.99] disabled:opacity-50"
+              className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-clinic-forest to-clinic-forestHover hover:opacity-95 text-white font-bold text-xs flex items-center justify-between shadow-xs transition-all active:scale-[0.99] disabled:opacity-50"
             >
               <div className="flex items-center gap-2">
                 <Smartphone className="w-4 h-4 text-white" />
                 <div className="text-left leading-tight">
                   <span className="block font-bold">Telebirr SuperApp</span>
-                  <span className="text-[10px] text-blue-100 font-normal">Instant 300 ETB Slot Lock</span>
+                  <span className="text-[10px] text-clinic-lime font-normal">Instant 300 ETB Slot Lock</span>
                 </div>
               </div>
               <span className="font-mono bg-white/20 px-2 py-0.5 rounded text-[11px]">300 ETB</span>
@@ -646,13 +646,13 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
               type="button"
               disabled={isSubmitting}
               onClick={() => handleCompleteBooking('cbe')}
-              className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#6A1A78] to-[#882199] hover:opacity-95 text-white font-bold text-xs flex items-center justify-between shadow-xs transition-all active:scale-[0.99] disabled:opacity-50"
+              className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-clinic-forestCard to-clinic-emerald hover:opacity-95 text-white font-bold text-xs flex items-center justify-between shadow-xs transition-all active:scale-[0.99] disabled:opacity-50"
             >
               <div className="flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-white" />
                 <div className="text-left leading-tight">
                   <span className="block font-bold">CBE Birr POS</span>
-                  <span className="text-[10px] text-purple-100 font-normal">Commercial Bank of Ethiopia</span>
+                  <span className="text-[10px] text-clinic-lime font-normal">Commercial Bank of Ethiopia</span>
                 </div>
               </div>
               <span className="font-mono bg-white/20 px-2 py-0.5 rounded text-[11px]">300 ETB</span>
@@ -661,7 +661,7 @@ function InChatBookingWidget({ initialData, lang, onAppointmentBooked }: InChatB
 
           {isSubmitting && (
             <div className="p-2 rounded-xl bg-slate-100 text-center text-xs text-slate-700 flex items-center justify-center gap-2">
-              <span className="w-3.5 h-3.5 border-2 border-slate-400 border-t-sky-600 rounded-full animate-spin" />
+              <span className="w-3.5 h-3.5 border-2 border-slate-400 border-t-clinic-forest rounded-full animate-spin" />
               <span>{lang === 'am' ? 'ክፍያውን በማረጋገጥ ቦታውን እያስያዝን ነው...' : 'Verifying deposit & holding slot...'}</span>
             </div>
           )}
@@ -1175,7 +1175,7 @@ export function SinnaAICopilot({
             <button
               type="button"
               onClick={() => setIsOpen(true)}
-              className="group flex items-center gap-2.5 px-3.5 py-2.5 bg-white hover:bg-slate-50 text-slate-900 rounded-full border border-sky-300 shadow-[0_4px_20px_rgba(2,132,199,0.25)] ring-2 ring-sky-400/40 animate-subtle-bounce animate-subtle-glow transition-all duration-200 active:scale-95 cursor-pointer"
+              className="group flex items-center gap-2.5 px-3.5 py-2.5 bg-white hover:bg-slate-50 text-slate-900 rounded-full border border-clinic-emerald/30 shadow-[0_4px_20px_rgba(19,54,34,0.25)] ring-2 ring-clinic-emerald/50 animate-subtle-bounce animate-subtle-glow transition-all duration-200 active:scale-95 cursor-pointer"
               title="Sinna Dental Assistant"
               aria-label="Open Dental Assistant"
             >
@@ -1187,7 +1187,7 @@ export function SinnaAICopilot({
                 <span className="text-xs font-bold text-slate-900 tracking-wide font-amharic">
                   {lang === 'am' ? 'ጥያቄ አሎዎት?' : lang === 'om' ? 'Gaaffii Qabduu?' : 'Have Questions?'}
                 </span>
-                <span className="text-[10px] text-sky-600 font-medium leading-none">
+                <span className="text-[10px] text-clinic-emerald font-medium leading-none">
                   {clinic.name ? clinic.name.split(' ')[0] : 'Sinna'} AI
                 </span>
               </div>
@@ -1197,7 +1197,7 @@ export function SinnaAICopilot({
             <button
               type="button"
               onClick={() => setIsOpen(true)}
-              className="group flex items-center gap-2 px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl shadow-card border border-slate-700/80 transition-all duration-150 hover:shadow-float active:scale-95"
+              className="group flex items-center gap-2 px-3 py-2 bg-clinic-forest hover:bg-clinic-forestHover text-white rounded-xl shadow-card border border-slate-700/80 transition-all duration-150 hover:shadow-float active:scale-95"
               title={`Sinna AI Clinical Copilot (${snapshot.pageTitle})`}
               aria-label="Open Sinna AI Clinical Copilot"
             >
@@ -1230,7 +1230,7 @@ export function SinnaAICopilot({
           }
         >
           {/* A. HEADER */}
-          <div className="bg-slate-900 text-white border-b border-slate-800 flex-shrink-0">
+          <div className="bg-clinic-forest text-white border-b border-slate-800 flex-shrink-0">
             <div className={`px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between ${mode === 'patient' ? 'max-w-4xl mx-auto w-full lg:px-4 lg:py-3' : ''}`}>
               <div className="flex items-center gap-3 min-w-0">
                 <SinnaLogoIcon className="w-6 h-6 flex-shrink-0" />
@@ -1241,11 +1241,11 @@ export function SinnaAICopilot({
                     </h3>
                     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                       mode === 'patient'
-                        ? 'bg-sky-950 text-sky-300 border border-sky-800'
+                        ? 'bg-clinic-forestCard text-clinic-lime border border-clinic-forest'
                         : isDoctor
-                        ? 'bg-blue-900 text-blue-200 border border-blue-700'
+                        ? 'bg-clinic-forestCard text-clinic-lime border border-clinic-forest'
                         : isOwner
-                        ? 'bg-slate-800 text-amber-300 border border-amber-800/60'
+                        ? 'bg-clinic-forestHover text-amber-300 border border-amber-800/60'
                         : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                     }`}>
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -1269,7 +1269,7 @@ export function SinnaAICopilot({
                 <button
                   type="button"
                   onClick={handleResetChat}
-                  className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors"
+                  className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-clinic-forestHover transition-colors"
                   title="Reset conversation"
                 >
                   <RefreshCw className="w-4 h-4" />
@@ -1277,7 +1277,7 @@ export function SinnaAICopilot({
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors flex items-center gap-1"
+                  className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-clinic-forestHover transition-colors flex items-center gap-1"
                   title="Close assistant"
                 >
                   <X className="w-4 h-4" />
@@ -1304,7 +1304,7 @@ export function SinnaAICopilot({
                     onClick={() => switchLanguage('en')}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                       lang === 'en'
-                        ? 'bg-slate-900 text-white shadow-xs font-bold'
+                        ? 'bg-clinic-forest text-white shadow-xs font-bold'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1315,7 +1315,7 @@ export function SinnaAICopilot({
                     onClick={() => switchLanguage('am')}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold font-amharic transition-colors ${
                       lang === 'am'
-                        ? 'bg-slate-900 text-white shadow-xs font-bold'
+                        ? 'bg-clinic-forest text-white shadow-xs font-bold'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1326,7 +1326,7 @@ export function SinnaAICopilot({
                     onClick={() => switchLanguage('om')}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                       lang === 'om'
-                        ? 'bg-slate-900 text-white shadow-xs font-bold'
+                        ? 'bg-clinic-forest text-white shadow-xs font-bold'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1339,14 +1339,14 @@ export function SinnaAICopilot({
 
           {/* C. PAGE CONTEXT BADGE (Linear Style) */}
           {mode === 'admin' && (
-            <div className="bg-sky-50/70 border-b border-sky-100 px-3 py-1 flex items-center justify-between text-[10px] text-sky-800">
+            <div className="bg-clinic-wash/70 border-b border-clinic-forest/10 px-3 py-1 flex items-center justify-between text-[10px] text-clinic-forest">
               <div className="flex items-center gap-1.5">
-                <Database className="w-3 h-3 text-sky-600" />
+                <Database className="w-3 h-3 text-clinic-emerald" />
                 <span>
                   Active Context: <strong className="font-semibold">{snapshot.pageTitle}</strong>
                 </span>
               </div>
-              <span className="font-mono text-[9px] text-sky-700 bg-sky-100 px-1.5 py-0.2 rounded">
+              <span className="font-mono text-[9px] text-clinic-forest bg-clinic-lime/25 px-1.5 py-0.2 rounded">
                 Live DB
               </span>
             </div>
@@ -1397,7 +1397,7 @@ export function SinnaAICopilot({
                         <button
                           type="button"
                           onClick={() => handleTriggerExpressBooking()}
-                          className="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98]"
+                          className="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-clinic-forest via-clinic-forest to-clinic-forest hover:from-clinic-forestHover hover:to-clinic-forestHover text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98]"
                         >
                           <CalendarCheck2 className="w-4 h-4 text-white" />
                           <span>
@@ -1409,7 +1409,7 @@ export function SinnaAICopilot({
                           </span>
                         </button>
                         <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono px-0.5">
-                          <span className="flex items-center gap-1 text-emerald-600 font-medium">
+                          <span className="flex items-center gap-1 text-clinic-emerald font-medium">
                             <CheckCircle2 className="w-3 h-3" />
                             {lang === 'am' ? 'ፈጣን የ 10 ደቂቃ ቦታ ማስያዣ' : lang === 'om' ? 'Qabannoo Daqiiqaa 10' : '10-Min Spot Hold'}
                           </span>
@@ -1454,12 +1454,12 @@ export function SinnaAICopilot({
                             key={actIdx}
                             type="button"
                             onClick={() => handleActionClick(act)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-sky-50 hover:bg-sky-100 text-sky-800 hover:text-sky-900 rounded-lg text-[11px] font-semibold border border-sky-200 transition-all duration-150 active:scale-95 shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-clinic-wash hover:bg-clinic-lime/25 text-clinic-forest hover:text-clinic-ink rounded-lg text-[11px] font-semibold border border-clinic-forest/20 transition-all duration-150 active:scale-95 shadow-2xs"
                           >
-                            {act.type === 'NAVIGATE' && <ArrowRight className="w-3 h-3 text-sky-600" />}
-                            {act.type === 'CALL_CLINIC' && <Phone className="w-3 h-3 text-sky-600" />}
-                            {act.type === 'BOOK_DOCTOR' && <Calendar className="w-3 h-3 text-sky-600" />}
-                            {act.type === 'BOOK_SERVICE' && <Sparkles className="w-3 h-3 text-sky-600" />}
+                            {act.type === 'NAVIGATE' && <ArrowRight className="w-3 h-3 text-clinic-emerald" />}
+                            {act.type === 'CALL_CLINIC' && <Phone className="w-3 h-3 text-clinic-emerald" />}
+                            {act.type === 'BOOK_DOCTOR' && <Calendar className="w-3 h-3 text-clinic-emerald" />}
+                            {act.type === 'BOOK_SERVICE' && <Sparkles className="w-3 h-3 text-clinic-emerald" />}
                             <span>{act.label}</span>
                           </button>
                         ))}
@@ -1470,7 +1470,7 @@ export function SinnaAICopilot({
                     {isAssistant && (
                       <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
                         <div className="flex items-center gap-1">
-                          <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                          <ShieldCheck className="w-3 h-3 text-clinic-emerald" />
                           <span className="truncate max-w-[180px]">
                             {msg.sources?.[0] || `${clinic.name} Grounded`}
                           </span>
@@ -1482,7 +1482,7 @@ export function SinnaAICopilot({
                           title="Copy message"
                         >
                           {copiedId === msg.id ? (
-                            <Check className="w-3 h-3 text-emerald-600" />
+                            <Check className="w-3 h-3 text-clinic-emerald" />
                           ) : (
                             <Copy className="w-3 h-3" />
                           )}
@@ -1501,9 +1501,9 @@ export function SinnaAICopilot({
             {isLoading && (
               <div className="flex items-start">
                 <div className="bg-white text-slate-500 border border-slate-200 rounded-2xl rounded-tl-sm px-3 py-2 text-xs flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-sky-500 rounded-full animate-bounce" />
-                  <div className="w-1.5 h-1.5 bg-sky-500 rounded-full animate-bounce [animation-delay:0.15s]" />
-                  <div className="w-1.5 h-1.5 bg-sky-500 rounded-full animate-bounce [animation-delay:0.3s]" />
+                  <div className="w-1.5 h-1.5 bg-clinic-forest rounded-full animate-bounce" />
+                  <div className="w-1.5 h-1.5 bg-clinic-forest rounded-full animate-bounce [animation-delay:0.15s]" />
+                  <div className="w-1.5 h-1.5 bg-clinic-forest rounded-full animate-bounce [animation-delay:0.3s]" />
                   <span className="text-[10px] text-slate-400 ml-1">
                     Retrieving clinical records...
                   </span>
@@ -1531,7 +1531,7 @@ export function SinnaAICopilot({
                     type="button"
                     onClick={() => handleSendMessage(prompt)}
                     disabled={isLoading}
-                    className="flex-shrink-0 text-[11px] px-2.5 py-1 bg-slate-100 hover:bg-sky-50 hover:text-sky-800 text-slate-700 border border-slate-200 hover:border-sky-200 rounded-lg whitespace-nowrap transition-colors disabled:opacity-50 text-left font-sans shadow-2xs"
+                    className="flex-shrink-0 text-[11px] px-2.5 py-1 bg-slate-100 hover:bg-clinic-wash hover:text-clinic-forest text-slate-700 border border-slate-200 hover:border-clinic-forest/20 rounded-lg whitespace-nowrap transition-colors disabled:opacity-50 text-left font-sans shadow-2xs"
                   >
                     {prompt}
                   </button>
@@ -1562,7 +1562,7 @@ export function SinnaAICopilot({
                     : 'Ask about appointments, prices, or patient records...'
                 }
                 disabled={isLoading}
-                className="flex-1 text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-1.5 focus:ring-sky-500 focus:border-sky-500 transition-colors disabled:opacity-50"
+                className="flex-1 text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-1.5 focus:ring-clinic-forest focus:border-clinic-forest transition-colors disabled:opacity-50"
               />
               <button
                 type="submit"

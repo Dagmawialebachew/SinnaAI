@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Sinna Dental OS — Clinic Management Software',
   description: 'Easy patient appointments, receptionist queue, chairside treatment notes, and daily cash & Telebirr balancing for dental clinics in Addis Ababa.',
   icons: {
-    icon: '/favicon.ico',
+    icon: '/logo-icon.svg',
   },
 };
 
@@ -15,7 +15,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#1A4F9E',
+  themeColor: '#133622',
 };
 
 export default function RootLayout({
@@ -24,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full bg-slate-50 antialiased">
+    <html lang="en" className="h-full bg-clinic-canvas text-clinic-ink antialiased">
       <head>
         <meta charSet="utf-8" />
         {/* Modern Typography: SF / Inter + Noto Sans Ethiopic for authentic Amharic */}
@@ -35,7 +35,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans text-slate-900 bg-slate-50 selection:bg-blue-600 selection:text-white">
+      <body className="min-h-full flex flex-col font-sans text-clinic-ink bg-clinic-canvas selection:bg-clinic-lime selection:text-clinic-forest">
         <AppShell>
           {children}
         </AppShell>

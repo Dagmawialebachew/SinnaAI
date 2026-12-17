@@ -10,14 +10,24 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Palettes directly derived from sinna_color_palettes.jpg
         brand: {
-          // Clinical Sapphire (Primary default)
-          primary: "#1A4F9E",    // Royal Medical Deep Blue
-          accent: "#00BFFF",     // Bright Cyan Highlight
-          surface: "#F0F7FF",    // Tinted subtle blue fill
-          hover: "#143E7D",      // Deep sapphire press
-          subtle: "#F8FAFC",     // Alabaster clinical canvas
+          primary: "#133622",
+          accent: "#B2F12E",
+          surface: "#F2FCE2",
+          hover: "#1B4A2F",
+          subtle: "#F7F8F7",
+        },
+        clinic: {
+          forest: "#133622",
+          forestHover: "#1B4A2F",
+          forestCard: "#1D4A31",
+          lime: "#B2F12E",
+          limeHover: "#C5F952",
+          wash: "#EFFCD4",
+          ink: "#0F291A",
+          muted: "#526058",
+          canvas: "#F7F8F7",
+          emerald: "#16794B",
         },
         forest: {
           // Imperial Forest
@@ -40,23 +50,23 @@ module.exports = {
           platinum: "#EAECEF",
         },
         slate: {
-          950: "#0A0F1D",
-          900: "#0F172A",
-          800: "#1E293B",
-          700: "#334155",
-          600: "#475569",
-          500: "#64748B",
+          950: "#0F291A",
+          900: "#0F291A",
+          800: "#193927",
+          700: "#344A3D",
+          600: "#47584F",
+          500: "#526058",
           400: "#94A3B8",
           300: "#CBD5E1",
           200: "#E2E8F0",
-          100: "#F1F5F9",
-          50: "#F8FAFC",
+          100: "#EFF3F0",
+          50: "#F7F8F7",
         },
         status: {
           confirmed: "#059669",
           confirmedBg: "#ECFDF5",
-          inProgress: "#1A4F9E",
-          inProgressBg: "#EFF6FF",
+          inProgress: "#133622",
+          inProgressBg: "#F0F9F4",
           pending: "#D97706",
           pendingBg: "#FFFBEB",
           cancelled: "#DC2626",
@@ -92,7 +102,7 @@ module.exports = {
         subtle: "0 1px 2px 0 rgba(0, 0, 0, 0.04)",
         card: "0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 6px 16px -4px rgba(0, 0, 0, 0.04)",
         dropdown: "0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)",
-        float: "0 20px 35px -10px rgba(26, 79, 158, 0.12)",
+        float: "0 20px 35px -10px rgba(19, 54, 34, 0.16)",
       },
       borderRadius: {
         'xl': '0.75rem',

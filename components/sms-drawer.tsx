@@ -58,7 +58,7 @@ export function SmsDrawer({ isOpen, onClose }: SmsDrawerProps) {
         {/* Header */}
         <div className="p-5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-clinic-forest text-white flex items-center justify-center shadow-xs">
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
@@ -66,7 +66,7 @@ export function SmsDrawer({ isOpen, onClose }: SmsDrawerProps) {
                 <h3 className="font-bold text-sm text-slate-900">
                   AfroMessage SMS Log
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-clinic-emerald border border-emerald-200">
                   {clinic.mrrPrefix || 'BDS'} Active
                 </span>
               </div>
@@ -92,7 +92,7 @@ export function SmsDrawer({ isOpen, onClose }: SmsDrawerProps) {
                 onClick={() => setSelectedFilter(tab)}
                 className={`px-2.5 py-1 rounded-lg font-medium capitalize transition-all ${
                   selectedFilter === tab
-                    ? 'bg-slate-900 text-white'
+                    ? 'bg-clinic-forest text-white'
                     : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
@@ -103,7 +103,7 @@ export function SmsDrawer({ isOpen, onClose }: SmsDrawerProps) {
 
           <button
             onClick={handleSendQuickTestSms}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors shrink-0 shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-clinic-wash text-clinic-forest hover:bg-clinic-lime/25 border border-clinic-forest/20 transition-colors shrink-0 shadow-2xs"
             title="Dispatch simulated reminder SMS"
           >
             <Send className="w-3.5 h-3.5" />
@@ -151,8 +151,8 @@ export function SmsDrawer({ isOpen, onClose }: SmsDrawerProps) {
 
                 {/* Footer Status */}
                 <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                  <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                  <span className="inline-flex items-center gap-1 text-clinic-emerald font-medium">
+                    <CheckCircle2 className="w-3 h-3 text-clinic-emerald" />
                     <span>Delivered via AfroMessage</span>
                   </span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-600">

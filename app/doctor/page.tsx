@@ -831,13 +831,13 @@ export default function DoctorChairsidePage() {
     <div className="max-w-7xl mx-auto space-y-6 animate-fadeIn pb-16">
       {/* Owner Oversight Mode Notice */}
       {isOwner && (
-        <div className="bg-slate-900 text-white px-4 py-2.5 rounded-xl flex items-center justify-between text-xs shadow-xs border border-slate-800">
+        <div className="bg-clinic-forest text-white px-4 py-2.5 rounded-xl flex items-center justify-between text-xs shadow-xs border border-slate-800">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
             <span className="font-bold">Owner Oversight Mode:</span>
             <span className="text-slate-300">Live clinical operatory is in read-only audit view. Clinical chart mutations, treatment completion, and SMS dispatch are restricted to Dr. Senait.</span>
           </div>
-          <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold bg-slate-800 px-2 py-0.5 rounded border border-slate-700">Audit Active</span>
+          <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold bg-clinic-forestHover px-2 py-0.5 rounded border border-slate-700">Audit Active</span>
         </div>
       )}
 
@@ -847,7 +847,7 @@ export default function DoctorChairsidePage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200/80">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-clinic-forest bg-clinic-wash px-2.5 py-0.5 rounded-full border border-clinic-forest/20">
               Operatory Station
             </span>
             <span className="text-xs text-slate-400">·</span>
@@ -856,7 +856,7 @@ export default function DoctorChairsidePage() {
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1 flex items-center gap-2.5">
-            <Stethoscope className="w-7 h-7 text-blue-600" />
+            <Stethoscope className="w-7 h-7 text-clinic-emerald" />
             <span>Chairside Doctor & FDI Clinical Chart</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -907,18 +907,18 @@ export default function DoctorChairsidePage() {
           2. DYNAMIC NOTIFICATION & AFROMESSAGE SMS TOAST BANNER
          ========================================================================= */}
       {smsToast && (
-        <div className="p-3.5 bg-blue-50 border border-blue-200/90 text-blue-900 rounded-2xl flex items-center justify-between gap-3 shadow-card animate-spring-pop text-xs font-medium">
+        <div className="p-3.5 bg-clinic-wash border border-clinic-forest/20 text-clinic-ink rounded-2xl flex items-center justify-between gap-3 shadow-card animate-spring-pop text-xs font-medium">
           <div className="flex items-center gap-2.5">
-            <MessageSquare className="w-4 h-4 text-blue-600 shrink-0" />
+            <MessageSquare className="w-4 h-4 text-clinic-emerald shrink-0" />
             <div>
               <span className="font-bold">{smsToast.message}</span>
-              <span className="text-blue-700 ml-2">· {smsToast.subtext}</span>
+              <span className="text-clinic-forest ml-2">· {smsToast.subtext}</span>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setSmsToast(null)}
-            className="text-blue-400 hover:text-blue-700 p-1"
+            className="text-clinic-emerald hover:text-clinic-forest p-1"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -928,10 +928,10 @@ export default function DoctorChairsidePage() {
       {finishSuccess && (
         <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl flex items-center justify-between shadow-card animate-spring-pop">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-clinic-emerald shrink-0" />
             <div>
               <p className="text-sm font-bold">Encounter Finished & Dispatched!</p>
-              <p className="text-xs text-emerald-700">
+              <p className="text-xs text-clinic-emerald">
                 Total bill of {grandTotalETB.toLocaleString()} ETB sent to Cashier Ledger for official receipt generation.
               </p>
             </div>
@@ -969,7 +969,7 @@ export default function DoctorChairsidePage() {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3 border-b border-slate-100">
               {/* Patient Identity & MRN */}
               <div className="flex items-start sm:items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center shadow-2xs shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-clinic-forest text-white font-extrabold text-lg flex items-center justify-center shadow-2xs shrink-0">
                   {currentApt.patientName.charAt(0)}
                 </div>
 
@@ -983,7 +983,7 @@ export default function DoctorChairsidePage() {
                         ({currentApt.patientChart.fullNameAmharic})
                       </span>
                     )}
-                    <span className="font-mono text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg">
+                    <span className="font-mono text-xs font-bold text-clinic-forest bg-clinic-wash border border-clinic-forest/20 px-2 py-0.5 rounded-lg">
                       {currentApt.patientChart?.cardNo || currentApt.patientChart?.medicalRecordNumber || 'BDS-00042'}
                     </span>
                     <span className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
@@ -1013,17 +1013,17 @@ export default function DoctorChairsidePage() {
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200/90 text-slate-700 hover:bg-slate-50 shadow-2xs transition-all active:scale-98"
                   title="Open Complete Ethiopian Paper Clinical Chart"
                 >
-                  <FileText className="w-3.5 h-3.5 text-blue-600" />
+                  <FileText className="w-3.5 h-3.5 text-clinic-emerald" />
                   <span>Clinical Paper Chart</span>
                 </button>
 
                 {matchingPlan && (
                   <Link
                     href={`/treatment-plans`}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 transition-all shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-clinic-wash border border-clinic-forest/20 text-clinic-forest hover:bg-clinic-lime/25 transition-all shadow-2xs"
                     title="Open Treatment Plan Workspace"
                   >
-                    <Layers className="w-3.5 h-3.5 text-blue-600" />
+                    <Layers className="w-3.5 h-3.5 text-clinic-emerald" />
                     <span>Plan: {matchingPlan.id}</span>
                   </Link>
                 )}
@@ -1086,7 +1086,7 @@ export default function DoctorChairsidePage() {
 
                 {!hasPenicillinAllergy && !hasHypertensionAlert && (
                   <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2 text-emerald-800 text-xs">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-clinic-emerald shrink-0" />
                     <span>No active medical contraindications recorded. Routine clinical precautions apply.</span>
                   </div>
                 )}
@@ -1104,15 +1104,15 @@ export default function DoctorChairsidePage() {
             <div className="lg:col-span-8 space-y-6">
               {/* ORTHODONTIC COURSE-OF-CARE & BRACES ADJUSTMENT SUITE */}
               {matchingContract && (
-                <div className="bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-slate-50 border border-blue-200/90 rounded-2xl p-5 shadow-card space-y-4 animate-spring-pop">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-blue-100">
+                <div className="bg-gradient-to-r from-clinic-wash/90 via-clinic-wash/50 to-slate-50 border border-clinic-forest/20 rounded-2xl p-5 shadow-card space-y-4 animate-spring-pop">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-clinic-forest/10">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-2xs shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-clinic-forest text-white flex items-center justify-center font-bold text-sm shadow-2xs shrink-0">
                         <Armchair className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono text-xs font-bold text-blue-700 bg-white px-2 py-0.5 rounded-lg border border-blue-200">
+                          <span className="font-mono text-xs font-bold text-clinic-forest bg-white px-2 py-0.5 rounded-lg border border-clinic-forest/20">
                             {matchingContract.id}
                           </span>
                           <h3 className="font-bold text-slate-900 text-sm">
@@ -1126,7 +1126,7 @@ export default function DoctorChairsidePage() {
                     </div>
 
                     <div className="flex items-center gap-2 self-start sm:self-auto">
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-100/80 text-blue-800 border border-blue-200">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-clinic-lime/25 text-clinic-forest border border-clinic-forest/20">
                         Visit {matchingContract.completedVisitsCount + 1} of {matchingContract.estimatedVisits}
                       </span>
                       <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -1144,7 +1144,7 @@ export default function DoctorChairsidePage() {
 
                     <div className="p-2.5 bg-white rounded-xl border border-slate-200/80">
                       <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Total Collected</p>
-                      <p className="text-sm font-extrabold text-emerald-700 font-mono mt-0.5">{matchingContract.totalCollectedETB.toLocaleString()} ETB</p>
+                      <p className="text-sm font-extrabold text-clinic-emerald font-mono mt-0.5">{matchingContract.totalCollectedETB.toLocaleString()} ETB</p>
                     </div>
 
                     <div className="p-2.5 bg-white rounded-xl border border-slate-200/80">
@@ -1154,7 +1154,7 @@ export default function DoctorChairsidePage() {
 
                     <div className="p-2.5 bg-white rounded-xl border border-slate-200/80">
                       <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Prepaid Credit</p>
-                      <p className={`text-sm font-extrabold font-mono mt-0.5 ${matchingContract.prepaidCreditETB > 0 ? 'text-emerald-700 font-bold' : 'text-slate-400'}`}>
+                      <p className={`text-sm font-extrabold font-mono mt-0.5 ${matchingContract.prepaidCreditETB > 0 ? 'text-clinic-emerald font-bold' : 'text-slate-400'}`}>
                         {matchingContract.prepaidCreditETB > 0 ? `${matchingContract.prepaidCreditETB.toLocaleString()} ETB (Credit)` : '0 ETB'}
                       </p>
                     </div>
@@ -1163,18 +1163,18 @@ export default function DoctorChairsidePage() {
                   {/* Advance Credit Highlight (Q2 Response: Overpayment & Advance Credit Held) */}
                   {matchingContract.prepaidCreditETB >= matchingContract.installmentPerVisitETB ? (
                     <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2.5 text-xs text-emerald-900 shadow-2xs">
-                      <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <Sparkles className="w-4 h-4 text-clinic-emerald shrink-0" />
                       <div>
-                        <span className="font-bold">✨ ADVANCE CREDIT ACTIVE:</span>{' '}
+                        <span className="font-bold">ADVANCE CREDIT ACTIVE:</span>{' '}
                         <span>
                           Patient has {matchingContract.prepaidCreditETB.toLocaleString()} ETB advance credit on file. Today&apos;s regular installment of {matchingContract.installmentPerVisitETB.toLocaleString()} ETB is <strong>100% COVERED</strong> without charging extra. Next {Math.floor(matchingContract.prepaidCreditETB / matchingContract.installmentPerVisitETB)} visits prepaid.
                         </span>
                       </div>
                     </div>
                   ) : (
-                    <div className="p-2.5 bg-blue-100/50 border border-blue-200 rounded-xl flex items-center justify-between text-xs text-blue-900">
+                    <div className="p-2.5 bg-clinic-lime/25 border border-clinic-forest/20 rounded-xl flex items-center justify-between text-xs text-clinic-ink">
                       <span>Standard 1-Month Installment Due Today:</span>
-                      <span className="font-mono font-bold text-blue-800">+{matchingContract.installmentPerVisitETB.toLocaleString()} ETB (Visit {matchingContract.completedVisitsCount + 1})</span>
+                      <span className="font-mono font-bold text-clinic-forest">+{matchingContract.installmentPerVisitETB.toLocaleString()} ETB (Visit {matchingContract.completedVisitsCount + 1})</span>
                     </div>
                   )}
 
@@ -1196,7 +1196,7 @@ export default function DoctorChairsidePage() {
                         <select
                           value={selectedArchwire}
                           onChange={(e) => setSelectedArchwire(e.target.value)}
-                          className="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg font-medium text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
+                          className="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg font-medium text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                         >
                           <option value="0.014 NiTi (Initial Alignment)">0.014 NiTi (Initial Alignment)</option>
                           <option value="0.016 NiTi (Leveling & Rotation)">0.016 NiTi (Leveling & Rotation)</option>
@@ -1225,7 +1225,7 @@ export default function DoctorChairsidePage() {
                               onClick={() => setSelectedLigatureColor(col.name)}
                               className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-all ${
                                 selectedLigatureColor === col.name
-                                  ? col.bg + ' ring-2 ring-blue-500 ring-offset-1 font-bold shadow-2xs'
+                                  ? col.bg + ' ring-2 ring-clinic-forest ring-offset-1 font-bold shadow-2xs'
                                   : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'
                               }`}
                             >
@@ -1243,7 +1243,7 @@ export default function DoctorChairsidePage() {
                           type="checkbox"
                           checked={bracketRepaired}
                           onChange={(e) => setBracketRepaired(e.target.checked)}
-                          className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
+                          className="w-4 h-4 text-clinic-emerald rounded border-slate-300 focus:ring-clinic-forest"
                         />
                         <span className="font-semibold text-slate-800">
                           Emergency Bracket Rebond / Repair Today {selectedTooth ? `(Tooth #${selectedTooth})` : ''}
@@ -1258,7 +1258,7 @@ export default function DoctorChairsidePage() {
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <label className={`p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition-all ${
                               bracketChargePolicy === 'complimentary'
-                                ? 'bg-white border-blue-600 font-bold text-blue-900 shadow-2xs'
+                                ? 'bg-white border-clinic-forest font-bold text-clinic-ink shadow-2xs'
                                 : 'bg-white/60 border-slate-200 text-slate-700'
                             }`}>
                               <div className="flex items-center gap-2">
@@ -1267,16 +1267,16 @@ export default function DoctorChairsidePage() {
                                   name="bracketPolicy"
                                   checked={bracketChargePolicy === 'complimentary'}
                                   onChange={() => setBracketChargePolicy('complimentary')}
-                                  className="text-blue-600"
+                                  className="text-clinic-emerald"
                                 />
                                 <span>Option A: Complimentary</span>
                               </div>
-                              <span className="font-mono text-emerald-700 font-bold">0 ETB (Included)</span>
+                              <span className="font-mono text-clinic-emerald font-bold">0 ETB (Included)</span>
                             </label>
 
                             <label className={`p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition-all ${
                               bracketChargePolicy === 'chargeable'
-                                ? 'bg-white border-blue-600 font-bold text-blue-900 shadow-2xs'
+                                ? 'bg-white border-clinic-forest font-bold text-clinic-ink shadow-2xs'
                                 : 'bg-white/60 border-slate-200 text-slate-700'
                             }`}>
                               <div className="flex items-center gap-2">
@@ -1285,11 +1285,11 @@ export default function DoctorChairsidePage() {
                                   name="bracketPolicy"
                                   checked={bracketChargePolicy === 'chargeable'}
                                   onChange={() => setBracketChargePolicy('chargeable')}
-                                  className="text-blue-600"
+                                  className="text-clinic-emerald"
                                 />
                                 <span>Option B: Extra Fee</span>
                               </div>
-                              <span className="font-mono text-blue-700 font-bold">+{bracketCustomFeeETB} ETB</span>
+                              <span className="font-mono text-clinic-forest font-bold">+{bracketCustomFeeETB} ETB</span>
                             </label>
                           </div>
                         </div>
@@ -1319,7 +1319,7 @@ export default function DoctorChairsidePage() {
                     <h3 className="font-bold text-slate-900 text-sm">Today&apos;s Running Ledger</h3>
                     <p className="text-[11px] text-slate-500">Live chairside settlement</p>
                   </div>
-                  <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                  <span className="text-xs font-bold text-clinic-forest bg-clinic-wash px-2.5 py-0.5 rounded-full border border-clinic-forest/20">
                     Live ETB
                   </span>
                 </div>
@@ -1327,18 +1327,18 @@ export default function DoctorChairsidePage() {
                 <div className="space-y-2 text-xs">
                   {/* Scheduled service or contract installment */}
                   {matchingContract ? (
-                    <div className="p-2.5 bg-blue-50/80 rounded-xl border border-blue-200/90 space-y-1">
-                      <div className="flex items-center justify-between text-blue-900 font-bold">
+                    <div className="p-2.5 bg-clinic-wash/80 rounded-xl border border-clinic-forest/20 space-y-1">
+                      <div className="flex items-center justify-between text-clinic-ink font-bold">
                         <span>Month {matchingContract.completedVisitsCount + 1} Braces Installment:</span>
                         <span className="font-mono">
                           {isCoveredByPrepaidCredit ? (
-                            <span className="text-emerald-700 font-extrabold">0 ETB (Prepaid)</span>
+                            <span className="text-clinic-emerald font-extrabold">0 ETB (Prepaid)</span>
                           ) : (
                             `${matchingContract.installmentPerVisitETB.toLocaleString()} ETB`
                           )}
                         </span>
                       </div>
-                      <p className="text-[10px] text-blue-700">
+                      <p className="text-[10px] text-clinic-forest">
                         Contract {matchingContract.id} · Remaining: {matchingContract.remainingBalanceETB.toLocaleString()} ETB
                       </p>
                     </div>
@@ -1353,7 +1353,7 @@ export default function DoctorChairsidePage() {
 
                   {/* Broken bracket emergency fee if chargeable */}
                   {bracketFee > 0 && (
-                    <div className="flex items-center justify-between text-blue-700">
+                    <div className="flex items-center justify-between text-clinic-forest">
                       <span className="truncate pr-2">+ Emergency Bracket Repair:</span>
                       <span className="font-bold shrink-0 font-mono">
                         +{bracketFee.toLocaleString()} ETB
@@ -1363,7 +1363,7 @@ export default function DoctorChairsidePage() {
 
                   {/* Procedures added in chair */}
                   {selectedProcedures.map((proc) => (
-                    <div key={proc.id} className="flex items-center justify-between text-blue-700">
+                    <div key={proc.id} className="flex items-center justify-between text-clinic-forest">
                       <span className="truncate pr-2">+ {proc.name}</span>
                       <span className="font-bold shrink-0 font-mono">
                         +{proc.feeETB.toLocaleString()} ETB
@@ -1373,7 +1373,7 @@ export default function DoctorChairsidePage() {
 
                   {/* Add-ons added */}
                   {selectedAddons.map((addon) => (
-                    <div key={addon.id} className="flex items-center justify-between text-blue-700">
+                    <div key={addon.id} className="flex items-center justify-between text-clinic-forest">
                       <span className="truncate pr-2">+ {addon.nameEn}</span>
                       <span className="font-bold shrink-0 font-mono">
                         +{addon.priceETB.toLocaleString()} ETB
@@ -1383,7 +1383,7 @@ export default function DoctorChairsidePage() {
 
                   {/* Deposit Paid deduction */}
                   {depositPaidETB > 0 && (
-                    <div className="flex items-center justify-between text-emerald-700 pt-1 border-t border-dashed border-slate-200">
+                    <div className="flex items-center justify-between text-clinic-emerald pt-1 border-t border-dashed border-slate-200">
                       <span>Less Deposit Paid (Chapa / Telebirr):</span>
                       <span className="font-semibold font-mono">
                         -{depositPaidETB.toLocaleString()} ETB
@@ -1397,7 +1397,7 @@ export default function DoctorChairsidePage() {
                       <p className="text-xs font-bold text-slate-900">Balance Due at Checkout:</p>
                       <p className="text-[10px] text-slate-500">Ministry of Revenues Compliant</p>
                     </div>
-                    <span className="text-xl font-extrabold text-blue-700 font-mono">
+                    <span className="text-xl font-extrabold text-clinic-forest font-mono">
                       {netDueETB.toLocaleString()} ETB
                     </span>
                   </div>
@@ -1416,7 +1416,7 @@ export default function DoctorChairsidePage() {
                         onClick={() => setRecallMonths(m)}
                         className={`py-1.5 rounded-xl border transition-all ${
                           recallMonths === m
-                            ? 'bg-blue-600 border-blue-600 text-white font-bold shadow-2xs'
+                            ? 'bg-clinic-forest border-clinic-forest text-white font-bold shadow-2xs'
                             : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                         }`}
                       >
@@ -1452,7 +1452,7 @@ export default function DoctorChairsidePage() {
                       className={`py-2 px-2.5 rounded-xl font-bold text-xs shadow-2xs transition-all flex items-center justify-center gap-1.5 border ${
                         isOwner
                           ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
-                          : 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-200 active:scale-98'
+                          : 'bg-clinic-wash hover:bg-clinic-lime/25 text-clinic-forest border-clinic-forest/20 active:scale-98'
                       }`}
                       title="Forward selected treatment(s) and patient record to another specialist doctor"
                     >
@@ -1466,7 +1466,7 @@ export default function DoctorChairsidePage() {
                       type="button"
                       disabled={isOwner}
                       onClick={() => sinnaStore.resumeTreatmentSession(currentApt.id)}
-                      className="w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition-all flex items-center justify-center gap-2 active:scale-98"
+                      className="w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-clinic-emerald hover:bg-clinic-forestHover text-white shadow-2xs transition-all flex items-center justify-center gap-2 active:scale-98"
                     >
                       <RotateCcw className="w-4 h-4" />
                       <span>Payment Confirmed · Resume Treatment</span>
@@ -1480,7 +1480,7 @@ export default function DoctorChairsidePage() {
                     className={`w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-2xs transition-all flex items-center justify-center gap-2 ${
                       isOwner || currentApt.status === 'waiting_for_payment'
                         ? 'bg-slate-300 text-slate-500 cursor-not-allowed opacity-60'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white active:scale-98'
+                        : 'bg-clinic-emerald hover:bg-clinic-forestHover text-white active:scale-98'
                     }`}
                     title={isOwner ? 'Owner audit mode: Clinical encounters can only be finalized by Dr. Senait' : 'Finish Visit & Dispatch to Checkout'}
                   >
@@ -1499,7 +1499,7 @@ export default function DoctorChairsidePage() {
                     }`}
                     title={isOwner ? 'Owner audit mode: SMS dispatch restricted' : 'Send AfroMessage Post-Op Care SMS'}
                   >
-                    <MessageSquare className={`w-3.5 h-3.5 ${isOwner ? 'text-slate-400' : 'text-blue-600'}`} />
+                    <MessageSquare className={`w-3.5 h-3.5 ${isOwner ? 'text-slate-400' : 'text-clinic-emerald'}`} />
                     <span>{isOwner ? 'Send Post-Op SMS (Locked)' : 'Send AfroMessage Post-Op Care SMS'}</span>
                   </button>
                 </div>
@@ -1566,7 +1566,7 @@ export default function DoctorChairsidePage() {
                           onClick={() => setAddonsCategoryFilter(cat.id)}
                           className={`px-2.5 py-1 rounded-lg shrink-0 transition-colors ${
                             addonsCategoryFilter === cat.id
-                              ? 'bg-blue-600 text-white font-bold'
+                              ? 'bg-clinic-forest text-white font-bold'
                               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                           }`}
                         >
@@ -1592,7 +1592,7 @@ export default function DoctorChairsidePage() {
                             onClick={() => toggleAddon(addon)}
                             className={`w-full p-2.5 rounded-xl border text-left flex items-start justify-between transition-all text-xs ${
                               isSelected
-                                ? 'bg-blue-50 border-blue-300 text-blue-900 font-semibold'
+                                ? 'bg-clinic-wash border-clinic-emerald/30 text-clinic-ink font-semibold'
                                 : 'bg-white border-slate-200/90 text-slate-700 hover:bg-slate-50'
                             }`}
                           >
@@ -1618,13 +1618,13 @@ export default function DoctorChairsidePage() {
                             </div>
 
                             <div className="flex items-center gap-2 shrink-0 pt-0.5">
-                              <span className="font-mono font-bold text-blue-700">
+                              <span className="font-mono font-bold text-clinic-forest">
                                 +{addon.priceETB} ETB
                               </span>
                               <div
                                 className={`w-4 h-4 rounded border flex items-center justify-center ${
                                   isSelected
-                                    ? 'bg-blue-600 border-blue-600 text-white'
+                                    ? 'bg-clinic-forest border-clinic-forest text-white'
                                     : 'border-slate-300'
                                 }`}
                               >
@@ -1661,7 +1661,7 @@ export default function DoctorChairsidePage() {
                               isAllergyConflict
                                 ? 'bg-rose-50/70 border-rose-200 text-rose-950'
                                 : isPrescribed
-                                ? 'bg-blue-50 border-blue-300 text-blue-900'
+                                ? 'bg-clinic-wash border-clinic-emerald/30 text-clinic-ink'
                                 : 'bg-white border-slate-200/90 text-slate-700'
                             }`}
                           >
@@ -1693,7 +1693,7 @@ export default function DoctorChairsidePage() {
                                   isAllergyConflict
                                     ? 'opacity-40 cursor-not-allowed bg-slate-200 text-slate-500'
                                     : isPrescribed
-                                    ? 'bg-blue-600 text-white'
+                                    ? 'bg-clinic-forest text-white'
                                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                                 }`}
                               >
@@ -1716,7 +1716,7 @@ export default function DoctorChairsidePage() {
                             `Prescription sent to ${currentApt.patientName}'s phone`
                           );
                         }}
-                        className="font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
+                        className="font-bold text-clinic-emerald hover:text-clinic-forest inline-flex items-center gap-1"
                       >
                         <Send className="w-3 h-3" />
                         <span>Send Rx via SMS</span>
@@ -1735,7 +1735,7 @@ export default function DoctorChairsidePage() {
                       </div>
                       <Link
                         href={`/patients?patientId=${matchingPlan.patientId}&tab=clinical&clinicalTab=diagnosis`}
-                        className="text-[11px] font-bold text-blue-600 hover:text-blue-800"
+                        className="text-[11px] font-bold text-clinic-emerald hover:text-clinic-forest"
                       >
                         Open Workspace →
                       </Link>
@@ -1768,7 +1768,7 @@ export default function DoctorChairsidePage() {
       ) : (
         /* NO ACTIVE PATIENT IN CHAIR: SHOW WAITING & UPCOMING QUEUE */
         <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-card text-center max-w-xl mx-auto space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto border border-blue-100">
+          <div className="w-14 h-14 rounded-2xl bg-clinic-wash text-clinic-emerald flex items-center justify-center mx-auto border border-clinic-forest/10">
             <Armchair className="w-7 h-7" />
           </div>
 
@@ -1811,7 +1811,7 @@ export default function DoctorChairsidePage() {
                         ? 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
                         : isChair1Busy
                         ? 'bg-slate-400 text-white cursor-not-allowed opacity-75'
-                        : 'bg-blue-600 hover:bg-blue-700 text-white active:scale-98'
+                        : 'bg-clinic-forest hover:bg-clinic-forestHover text-white active:scale-98'
                     }`}
                     title={
                       isOwner
@@ -1857,7 +1857,7 @@ export default function DoctorChairsidePage() {
           <div className="pt-2">
             <Link
               href="/"
-              className="text-xs font-semibold text-blue-600 hover:text-blue-800"
+              className="text-xs font-semibold text-clinic-emerald hover:text-clinic-forest"
             >
               ← Return to Clinic Home
             </Link>

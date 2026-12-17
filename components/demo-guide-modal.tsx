@@ -37,7 +37,7 @@ export function DemoGuideModal({ isOpen, onClose }: DemoGuideModalProps) {
       role: 'Helen (Reception) or Dr. Senait',
       icon: Users,
       pitch: 'Demonstrate station separation tailored for Addis operatory workflows. Use 1-tap Fast Pass or 4-digit PIN.',
-      accent: 'text-blue-600 bg-blue-50 border-blue-200',
+      accent: 'text-clinic-emerald bg-clinic-wash border-clinic-forest/20',
     },
     {
       num: '02',
@@ -55,7 +55,7 @@ export function DemoGuideModal({ isOpen, onClose }: DemoGuideModalProps) {
       role: 'Dr. Senait Tadesse',
       icon: Stethoscope,
       pitch: 'Interactive 32-tooth FDI odontogram, live running bill in ETB, and automated AfroMessage post-op SMS dispatch.',
-      accent: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+      accent: 'text-clinic-emerald bg-emerald-50 border-emerald-200',
     },
     {
       num: '04',
@@ -64,7 +64,7 @@ export function DemoGuideModal({ isOpen, onClose }: DemoGuideModalProps) {
       role: 'Practice Director & Audit',
       icon: FileSpreadsheet,
       pitch: 'Reconcile 4 tender buckets (Cash, Telebirr, CBE, Chapa), resolve cash drawer variance, and print official MoR Z-Report.',
-      accent: 'text-indigo-600 bg-indigo-50 border-indigo-200',
+      accent: 'text-clinic-emerald bg-clinic-wash border-clinic-forest/20',
     },
     {
       num: '05',
@@ -94,7 +94,7 @@ export function DemoGuideModal({ isOpen, onClose }: DemoGuideModalProps) {
 
         {/* Modal Header */}
         <div className="flex items-start gap-4 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-clinic-forest text-white flex items-center justify-center shrink-0 shadow-xs">
             <Sparkles className="w-6 h-6" />
           </div>
           <div>
@@ -102,7 +102,7 @@ export function DemoGuideModal({ isOpen, onClose }: DemoGuideModalProps) {
               <h2 className="text-xl font-bold text-slate-900">
                 Sinna OS · 3-Minute Demo Script
               </h2>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-clinic-emerald border border-emerald-200">
                 Presenter Cheatsheet
               </span>
             </div>
@@ -120,7 +120,7 @@ export function DemoGuideModal({ isOpen, onClose }: DemoGuideModalProps) {
               <div
                 key={st.num}
                 onClick={() => handleNavigate(st.route)}
-                className="group p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-white hover:border-blue-400 hover:shadow-xs transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="group p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-white hover:border-clinic-emerald/50 hover:shadow-xs transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="flex items-start gap-3.5 min-w-0">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center border font-mono font-bold text-xs shrink-0 ${st.accent}`}>
@@ -131,7 +131,7 @@ export function DemoGuideModal({ isOpen, onClose }: DemoGuideModalProps) {
                       <span className="text-[11px] font-bold font-mono text-slate-400">
                         STEP {st.num}
                       </span>
-                      <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                      <h3 className="text-sm font-bold text-slate-900 group-hover:text-clinic-forest transition-colors">
                         {st.title}
                       </h3>
                       <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 font-medium">
@@ -145,10 +145,10 @@ export function DemoGuideModal({ isOpen, onClose }: DemoGuideModalProps) {
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0 self-end sm:self-center">
-                  <span className="text-xs font-semibold text-blue-600 group-hover:underline">
+                  <span className="text-xs font-semibold text-clinic-emerald group-hover:underline">
                     Launch
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-blue-600 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 text-clinic-emerald group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </div>
             );
@@ -173,7 +173,7 @@ export function DemoGuideModal({ isOpen, onClose }: DemoGuideModalProps) {
             </button>
             <button
               onClick={onClose}
-              className="px-4 py-1.5 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors shadow-2xs"
+              className="px-4 py-1.5 rounded-xl bg-clinic-forest text-white font-semibold hover:bg-clinic-forestHover transition-colors shadow-2xs"
             >
               Close Guide
             </button>

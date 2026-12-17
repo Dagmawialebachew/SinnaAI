@@ -485,7 +485,7 @@ const DualViewToothCell = memo(function DualViewToothCell({
       onClick={onClick}
       className={`group relative flex flex-col items-center justify-between p-1 rounded-xl transition-all select-none min-w-[28px] sm:min-w-[32px] ${
         isSelected
-          ? 'bg-blue-50 ring-2 ring-blue-600 shadow-sm'
+          ? 'bg-clinic-wash ring-2 ring-clinic-forest shadow-sm'
           : 'hover:bg-slate-100/70'
       }`}
       title={getToothDescription(num, status)}
@@ -504,9 +504,9 @@ const DualViewToothCell = memo(function DualViewToothCell({
           <span
             className={`tooth-number text-[10px] font-mono font-bold leading-none mt-0.5 px-1 py-0.5 rounded transition-colors ${
               isSelected
-                ? 'bg-blue-600 text-white shadow-2xs'
+                ? 'bg-clinic-forest text-white shadow-2xs'
                 : status && status !== 'healthy'
-                ? 'bg-slate-800 text-white font-extrabold'
+                ? 'bg-clinic-forestHover text-white font-extrabold'
                 : 'text-slate-500 group-hover:text-slate-900 group-hover:bg-slate-200/60'
             }`}
           >
@@ -519,9 +519,9 @@ const DualViewToothCell = memo(function DualViewToothCell({
           <span
             className={`tooth-number text-[10px] font-mono font-bold leading-none mb-0.5 px-1 py-0.5 rounded transition-colors ${
               isSelected
-                ? 'bg-blue-600 text-white shadow-2xs'
+                ? 'bg-clinic-forest text-white shadow-2xs'
                 : status && status !== 'healthy'
-                ? 'bg-slate-800 text-white font-extrabold'
+                ? 'bg-clinic-forestHover text-white font-extrabold'
                 : 'text-slate-500 group-hover:text-slate-900 group-hover:bg-slate-200/60'
             }`}
           >
@@ -589,7 +589,7 @@ export function TreatmentOdontogramChart({
         {/* Top Header of Odontogram Card */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded-xl bg-clinic-wash text-clinic-forest border border-clinic-forest/20 flex items-center justify-center font-bold text-xs">
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M4 4h4v4H4z M16 4h4v4h-4z M4 16h4v4H4z M16 16h4v4h-4z" />
               </svg>
@@ -727,7 +727,7 @@ export function TreatmentOdontogramChart({
             onClick={onWholeMouthSelect}
             className={`global-chip px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               selectedTooth === null
-                ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
+                ? 'bg-clinic-forest text-white border-clinic-forest shadow-2xs'
                 : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
             }`}
           >
@@ -741,7 +741,7 @@ export function TreatmentOdontogramChart({
             onClick={onAddQuickCleaning}
             className="global-chip global-chip-planned inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-colors shadow-2xs active:scale-98"
           >
-            <svg className="w-3.5 h-3.5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-3.5 h-3.5 text-clinic-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M12 2v20 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
             </svg>
             <span>Dental Cleaning</span>
@@ -754,7 +754,7 @@ export function TreatmentOdontogramChart({
             onClick={onAddQuickFirstVisit}
             className="global-chip global-chip-planned inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-colors shadow-2xs active:scale-98"
           >
-            <svg className="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-3.5 h-3.5 text-clinic-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
               <circle cx="9" cy="7" r="4" />
               <line x1="19" y1="8" x2="19" y2="14" />

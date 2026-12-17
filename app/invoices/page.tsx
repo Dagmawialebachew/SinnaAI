@@ -313,7 +313,7 @@ export default function InvoicesPage() {
             <button
               type="button"
               onClick={() => setNewInvoiceModalOpen(true)}
-              className="rounded-md font-medium inline-flex items-center transition-colors px-2.5 py-1.5 text-xs gap-1.5 text-white bg-sky-600 hover:bg-sky-700 active:bg-sky-800 shadow-2xs"
+              className="rounded-md font-medium inline-flex items-center transition-colors px-2.5 py-1.5 text-xs gap-1.5 text-white bg-clinic-forest hover:bg-clinic-forestHover active:bg-clinic-forestCard shadow-2xs"
             >
               <Plus className="shrink-0 size-4 stroke-[2.5]" />
               <span>New invoice</span>
@@ -328,11 +328,11 @@ export default function InvoicesPage() {
             <strong className="font-mono">{invoiceTaxSummary.grossETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</strong>
           </div>
           <div className="inline-flex items-center gap-1.5 text-xs bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-200">
-            <span className="text-emerald-700">Net:</span>
+            <span className="text-clinic-emerald">Net:</span>
             <strong className="font-mono">{invoiceTaxSummary.netETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</strong>
           </div>
-          <div className="inline-flex items-center gap-1.5 text-xs bg-sky-50 text-sky-800 px-2.5 py-1 rounded-lg border border-sky-200">
-            <span className="text-sky-700">VAT (15%):</span>
+          <div className="inline-flex items-center gap-1.5 text-xs bg-clinic-wash text-clinic-forest px-2.5 py-1 rounded-lg border border-clinic-forest/20">
+            <span className="text-clinic-forest">VAT (15%):</span>
             <strong className="font-mono">+{invoiceTaxSummary.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</strong>
           </div>
         </div>
@@ -349,7 +349,7 @@ export default function InvoicesPage() {
                 placeholder="Search by number or patient..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-md border border-slate-200/90 appearance-none placeholder:text-slate-400 focus:outline-none transition-colors px-2.5 py-1.5 text-xs text-slate-900 bg-white ring-1 ring-inset ring-slate-200 focus-visible:ring-2 focus-visible:ring-sky-500 ps-9"
+                className="w-full rounded-md border border-slate-200/90 appearance-none placeholder:text-slate-400 focus:outline-none transition-colors px-2.5 py-1.5 text-xs text-slate-900 bg-white ring-1 ring-inset ring-slate-200 focus-visible:ring-2 focus-visible:ring-clinic-forest ps-9"
               />
               <span className="absolute inset-y-0 start-0 flex items-center ps-2.5 pointer-events-none text-slate-400">
                 <Search className="shrink-0 size-4" />
@@ -364,7 +364,7 @@ export default function InvoicesPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-clinic-forest"
               >
                 <option value="All">Status: All</option>
                 <option value="Paid">Paid</option>
@@ -390,7 +390,7 @@ export default function InvoicesPage() {
 
             {/* Fiscal TIN Badge */}
             <div className="rounded-md inline-flex items-center px-2.5 py-1.5 text-xs gap-1.5 border border-slate-200/90 text-slate-600 bg-white">
-              <ShieldCheck className="size-3.5 text-emerald-600" />
+              <ShieldCheck className="size-3.5 text-clinic-emerald" />
               <span className="font-mono">MoR TIN: 0049283711</span>
             </div>
           </div>
@@ -421,11 +421,11 @@ export default function InvoicesPage() {
               filteredInvoices.map((invoice) => {
                 const statusBadgeClass =
                   invoice.status === 'Paid'
-                    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                    ? 'bg-emerald-50 text-clinic-emerald ring-emerald-200'
                     : invoice.status === 'Partially paid'
                     ? 'bg-amber-50 text-amber-700 ring-amber-200'
                     : invoice.status === 'Issued'
-                    ? 'bg-sky-50 text-sky-700 ring-sky-200'
+                    ? 'bg-clinic-wash text-clinic-forest ring-clinic-forest/20'
                     : 'bg-slate-100 text-slate-700 ring-slate-200';
 
                 return (
@@ -438,7 +438,7 @@ export default function InvoicesPage() {
                       <div className="flex-1 min-w-0 flex items-center gap-3">
                         <div className="min-w-0 flex-1">
                           <div className="text-xs text-slate-900 flex items-center gap-2 flex-wrap">
-                            <span className="font-mono font-bold text-sky-700">{invoice.invoiceNumber}</span>
+                            <span className="font-mono font-bold text-clinic-forest">{invoice.invoiceNumber}</span>
                             <span className={`font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-sm ring-1 ring-inset ${statusBadgeClass}`}>
                               {invoice.status}
                             </span>
@@ -458,7 +458,7 @@ export default function InvoicesPage() {
                                 e.stopPropagation();
                                 handleOpenPatient(invoice.patientMrn || invoice.patientName);
                               }}
-                              className="font-medium text-slate-900 hover:text-sky-600 hover:underline text-left cursor-pointer transition-colors"
+                              className="font-medium text-slate-900 hover:text-clinic-forest hover:underline text-left cursor-pointer transition-colors"
                             >
                               {invoice.patientName}
                             </button>
@@ -470,7 +470,7 @@ export default function InvoicesPage() {
                                 e.stopPropagation();
                                 handleOpenPatient(invoice.patientMrn);
                               }}
-                              className="text-[11px] text-slate-400 hover:text-sky-600 font-mono hover:underline cursor-pointer transition-colors"
+                              className="text-[11px] text-slate-400 hover:text-clinic-forest font-mono hover:underline cursor-pointer transition-colors"
                             >
                               {invoice.patientMrn}
                             </button>
@@ -495,7 +495,7 @@ export default function InvoicesPage() {
                               Due {invoice.balanceETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
                             </span>
                           ) : (
-                            <span className="text-[10px] font-mono text-emerald-600 block whitespace-nowrap">
+                            <span className="text-[10px] font-mono text-clinic-emerald block whitespace-nowrap">
                               Paid
                             </span>
                           )}
@@ -532,7 +532,7 @@ export default function InvoicesPage() {
                       <div className="flex items-center justify-between gap-2">
                         <div className="min-w-0 flex-1">
                           <div className="font-semibold text-slate-900 text-xs truncate flex items-center gap-2 flex-wrap">
-                            <span className="font-mono text-sky-700">{invoice.invoiceNumber}</span>
+                            <span className="font-mono text-clinic-forest">{invoice.invoiceNumber}</span>
                             <span className={`font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-sm ring-1 ring-inset ${statusBadgeClass}`}>
                               {invoice.status}
                             </span>
@@ -543,7 +543,7 @@ export default function InvoicesPage() {
                               e.stopPropagation();
                               handleOpenPatient(invoice.patientMrn || invoice.patientName);
                             }}
-                            className="text-xs text-slate-700 truncate mt-0.5 font-medium hover:text-sky-600 text-left cursor-pointer"
+                            className="text-xs text-slate-700 truncate mt-0.5 font-medium hover:text-clinic-forest text-left cursor-pointer"
                           >
                             {invoice.patientName}
                           </button>
@@ -564,7 +564,7 @@ export default function InvoicesPage() {
                         <button
                           type="button"
                           onClick={() => printFiscalInvoice(invoice, clinic)}
-                          className="text-emerald-700 font-semibold inline-flex items-center gap-1"
+                          className="text-clinic-emerald font-semibold inline-flex items-center gap-1"
                         >
                           <Download className="size-3" />
                           <span>Download Receipt</span>
@@ -590,7 +590,7 @@ export default function InvoicesPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg p-5 space-y-4 animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <Receipt className="size-4 text-sky-600" />
+                <Receipt className="size-4 text-clinic-emerald" />
                 <h3 className="font-bold text-slate-900 text-sm">
                   Issue MoR Electronic Fiscal Invoice
                 </h3>
@@ -613,7 +613,7 @@ export default function InvoicesPage() {
                   placeholder="e.g. Tigist Alemu Desta"
                   value={newPatientName}
                   onChange={(e) => setNewPatientName(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:ring-2 focus:ring-sky-500/20"
+                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:ring-2 focus:ring-clinic-forest/20"
                 />
               </div>
 
@@ -624,7 +624,7 @@ export default function InvoicesPage() {
                     type="text"
                     value={newPatientMrn}
                     onChange={(e) => setNewPatientMrn(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-mono focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-mono focus:ring-2 focus:ring-clinic-forest/20"
                   />
                 </div>
                 <div>
@@ -632,7 +632,7 @@ export default function InvoicesPage() {
                   <select
                     value={newPaymentMethod}
                     onChange={(e) => setNewPaymentMethod(e.target.value as any)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-medium focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-medium focus:ring-2 focus:ring-clinic-forest/20"
                   >
                     <option value="Telebirr">Telebirr SuperApp</option>
                     <option value="CBE Birr">CBE Birr POS</option>
@@ -650,7 +650,7 @@ export default function InvoicesPage() {
                   placeholder="e.g. Full Zirconia Crown Placement"
                   value={newService}
                   onChange={(e) => setNewService(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:ring-2 focus:ring-sky-500/20"
+                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:ring-2 focus:ring-clinic-forest/20"
                 />
               </div>
 
@@ -663,7 +663,7 @@ export default function InvoicesPage() {
                     placeholder="e.g. 2500"
                     value={newTotal}
                     onChange={(e) => setNewTotal(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-mono font-bold focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-mono font-bold focus:ring-2 focus:ring-clinic-forest/20"
                   />
                 </div>
                 <div>
@@ -671,7 +671,7 @@ export default function InvoicesPage() {
                   <select
                     value={newDoctor}
                     onChange={(e) => setNewDoctor(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-medium focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 font-medium focus:ring-2 focus:ring-clinic-forest/20"
                   >
                     <option value="Dr. Senait Tadesse">Dr. Senait Tadesse (Director)</option>
                     <option value="Dr. Brook Zewde">Dr. Brook Zewde (Ortho)</option>
@@ -701,7 +701,7 @@ export default function InvoicesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold shadow-2xs"
+                  className="px-3.5 py-1.5 rounded-lg bg-clinic-forest hover:bg-clinic-forestHover text-white font-semibold shadow-2xs"
                 >
                   Generate MoR Invoice
                 </button>
@@ -717,7 +717,7 @@ export default function InvoicesPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xl p-6 space-y-5 animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2">
-                <Receipt className="size-5 text-emerald-600" />
+                <Receipt className="size-5 text-clinic-emerald" />
                 <div>
                   <h3 className="font-bold text-slate-900 text-base">
                     {clinic.name} · Tax Invoice & Receipt
@@ -744,9 +744,9 @@ export default function InvoicesPage() {
               </div>
               <div className="text-right">
                 <p className="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Invoice No.</p>
-                <p className="font-mono font-bold text-sky-700 text-sm mt-0.5">{selectedInvoiceForPrint.invoiceNumber}</p>
+                <p className="font-mono font-bold text-clinic-forest text-sm mt-0.5">{selectedInvoiceForPrint.invoiceNumber}</p>
                 <p className="text-slate-500 text-xs">Date: {selectedInvoiceForPrint.issueDate}</p>
-                <p className="text-emerald-700 text-xs font-semibold">{selectedInvoiceForPrint.paymentMethod}</p>
+                <p className="text-clinic-emerald text-xs font-semibold">{selectedInvoiceForPrint.paymentMethod}</p>
               </div>
             </div>
 
@@ -770,11 +770,11 @@ export default function InvoicesPage() {
                     </div>
                     <div className="flex items-center justify-between text-xs text-slate-600">
                       <span>VAT (15%):</span>
-                      <span className="font-mono text-sky-700 font-semibold">+{tax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
+                      <span className="font-mono text-clinic-forest font-semibold">+{tax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
                     </div>
                     <div className="flex items-center justify-between pt-2 border-t border-slate-200 text-sm font-bold text-slate-900">
                       <span>Total:</span>
-                      <span className="font-mono text-emerald-700 text-base">{tax.grossETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
+                      <span className="font-mono text-clinic-emerald text-base">{tax.grossETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB</span>
                     </div>
                   </>
                 );
@@ -803,7 +803,7 @@ export default function InvoicesPage() {
                     printFiscalInvoice(selectedInvoiceForPrint, clinic);
                     sinnaStore.toastSuccess('Receipt Printed', `${selectedInvoiceForPrint.invoiceNumber} sent to printer.`);
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold flex items-center gap-1.5 shadow-2xs"
+                  className="px-3.5 py-1.5 rounded-lg bg-clinic-forest hover:bg-clinic-forestHover text-white font-semibold flex items-center gap-1.5 shadow-2xs"
                 >
                   <Printer className="size-3.5" />
                   <span>Print Receipt</span>

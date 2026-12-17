@@ -500,7 +500,7 @@ export default function PaymentsPage() {
             <button
               type="button"
               onClick={() => setIsNewPaymentModalOpen(true)}
-              className="rounded-lg font-medium inline-flex items-center disabled:cursor-not-allowed transition-colors px-3 py-1.5 text-xs gap-1.5 text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200/80 shadow-xs"
+              className="rounded-lg font-medium inline-flex items-center disabled:cursor-not-allowed transition-colors px-3 py-1.5 text-xs gap-1.5 text-clinic-forest bg-clinic-wash hover:bg-clinic-lime/25 border border-clinic-forest/20 shadow-xs"
             >
               <Plus className="w-4 h-4" />
               <span>New payment</span>
@@ -520,7 +520,7 @@ export default function PaymentsPage() {
                 placeholder="Patient or reference"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 appearance-none placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 px-2.5 py-1.5 text-xs text-slate-900 bg-white ps-9"
+                className="w-full rounded-lg border border-slate-200 appearance-none placeholder:text-slate-400 focus:outline-none focus:border-clinic-forest focus:ring-1 focus:ring-clinic-forest px-2.5 py-1.5 text-xs text-slate-900 bg-white ps-9"
                 autoComplete="off"
               />
               <span className="absolute inset-y-0 start-0 flex items-center ps-2.5 pointer-events-none">
@@ -538,7 +538,7 @@ export default function PaymentsPage() {
                 onClick={() => setActiveDropdown(activeDropdown === 'method' ? null : 'method')}
                 className={`rounded-lg font-medium inline-flex items-center px-2.5 py-1.5 text-xs gap-1.5 border transition-colors ${
                   selectedMethod !== 'all'
-                    ? 'border-sky-500 text-sky-700 bg-sky-50'
+                    ? 'border-clinic-forest text-clinic-forest bg-clinic-wash'
                     : 'border-slate-200 text-slate-700 bg-white hover:bg-slate-50'
                 }`}
               >
@@ -552,7 +552,7 @@ export default function PaymentsPage() {
                   <button
                     type="button"
                     onClick={() => { setSelectedMethod('all'); setActiveDropdown(null); }}
-                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'all' ? 'font-bold text-sky-700' : 'text-slate-700'}`}
+                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'all' ? 'font-bold text-clinic-forest' : 'text-slate-700'}`}
                   >
                     <span>All Methods</span>
                     {selectedMethod === 'all' && <Check className="w-3.5 h-3.5" />}
@@ -560,7 +560,7 @@ export default function PaymentsPage() {
                   <button
                     type="button"
                     onClick={() => { setSelectedMethod('Card'); setActiveDropdown(null); }}
-                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Card' ? 'font-bold text-sky-700' : 'text-slate-700'}`}
+                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Card' ? 'font-bold text-clinic-forest' : 'text-slate-700'}`}
                   >
                     <span className="flex items-center gap-1.5"><CreditCard className="w-3.5 h-3.5" /> CBE Birr POS / Card</span>
                     {selectedMethod === 'Card' && <Check className="w-3.5 h-3.5" />}
@@ -568,7 +568,7 @@ export default function PaymentsPage() {
                   <button
                     type="button"
                     onClick={() => { setSelectedMethod('Telebirr'); setActiveDropdown(null); }}
-                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Telebirr' ? 'font-bold text-sky-700' : 'text-slate-700'}`}
+                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Telebirr' ? 'font-bold text-clinic-forest' : 'text-slate-700'}`}
                   >
                     <span className="flex items-center gap-1.5"><Smartphone className="w-3.5 h-3.5" /> Telebirr SuperApp</span>
                     {selectedMethod === 'Telebirr' && <Check className="w-3.5 h-3.5" />}
@@ -576,7 +576,7 @@ export default function PaymentsPage() {
                   <button
                     type="button"
                     onClick={() => { setSelectedMethod('Cash'); setActiveDropdown(null); }}
-                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Cash' ? 'font-bold text-sky-700' : 'text-slate-700'}`}
+                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Cash' ? 'font-bold text-clinic-forest' : 'text-slate-700'}`}
                   >
                     <span className="flex items-center gap-1.5"><Banknote className="w-3.5 h-3.5" /> Physical Cash</span>
                     {selectedMethod === 'Cash' && <Check className="w-3.5 h-3.5" />}
@@ -584,7 +584,7 @@ export default function PaymentsPage() {
                   <button
                     type="button"
                     onClick={() => { setSelectedMethod('Direct debit'); setActiveDropdown(null); }}
-                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Direct debit' ? 'font-bold text-sky-700' : 'text-slate-700'}`}
+                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Direct debit' ? 'font-bold text-clinic-forest' : 'text-slate-700'}`}
                   >
                     <span className="flex items-center gap-1.5"><Repeat className="w-3.5 h-3.5" /> Direct debit</span>
                     {selectedMethod === 'Direct debit' && <Check className="w-3.5 h-3.5" />}
@@ -592,7 +592,7 @@ export default function PaymentsPage() {
                   <button
                     type="button"
                     onClick={() => { setSelectedMethod('Transfer'); setActiveDropdown(null); }}
-                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Transfer' ? 'font-bold text-sky-700' : 'text-slate-700'}`}
+                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center justify-between hover:bg-slate-50 ${selectedMethod === 'Transfer' ? 'font-bold text-clinic-forest' : 'text-slate-700'}`}
                   >
                     <span className="flex items-center gap-1.5"><Landmark className="w-3.5 h-3.5" /> Bank Transfer</span>
                     {selectedMethod === 'Transfer' && <Check className="w-3.5 h-3.5" />}
@@ -608,7 +608,7 @@ export default function PaymentsPage() {
                 onClick={() => setActiveDropdown(activeDropdown === 'date' ? null : 'date')}
                 className={`rounded-lg font-medium inline-flex items-center px-2.5 py-1.5 text-xs gap-1.5 border transition-colors ${
                   selectedDateRange !== 'all'
-                    ? 'border-sky-500 text-sky-700 bg-sky-50'
+                    ? 'border-clinic-forest text-clinic-forest bg-clinic-wash'
                     : 'border-slate-200 text-slate-700 bg-white hover:bg-slate-50'
                 }`}
               >
@@ -665,7 +665,7 @@ export default function PaymentsPage() {
                 onClick={() => setActiveDropdown(activeDropdown === 'patient' ? null : 'patient')}
                 className={`rounded-lg font-medium inline-flex items-center px-2.5 py-1.5 text-xs gap-1.5 border transition-colors ${
                   selectedPatient !== 'all'
-                    ? 'border-sky-500 text-sky-700 bg-sky-50'
+                    ? 'border-clinic-forest text-clinic-forest bg-clinic-wash'
                     : 'border-slate-200 text-slate-700 bg-white hover:bg-slate-50'
                 }`}
               >
@@ -691,7 +691,7 @@ export default function PaymentsPage() {
                       type="button"
                       onClick={() => { setSelectedPatient(name); setActiveDropdown(null); }}
                       className={`w-full px-3 py-1.5 text-left text-xs hover:bg-slate-50 flex items-center justify-between ${
-                        selectedPatient === name ? 'font-bold text-sky-700 bg-sky-50/50' : 'text-slate-700'
+                        selectedPatient === name ? 'font-bold text-clinic-forest bg-clinic-wash/50' : 'text-slate-700'
                       }`}
                     >
                       <span className="truncate">{name}</span>
@@ -722,7 +722,7 @@ export default function PaymentsPage() {
               onClick={() => setFilterUnallocated(!filterUnallocated)}
               className={`rounded-lg font-medium inline-flex items-center px-2.5 py-1.5 text-xs gap-1.5 border transition-colors ${
                 filterUnallocated
-                  ? 'border-emerald-500 text-emerald-700 bg-emerald-50 shadow-xs'
+                  ? 'border-emerald-500 text-clinic-emerald bg-emerald-50 shadow-xs'
                   : 'border-slate-200 text-slate-700 bg-white hover:bg-slate-50'
               }`}
             >
@@ -819,7 +819,7 @@ export default function PaymentsPage() {
 
         <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-xs">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">On-Account Credit</span>
-          <div className="text-lg font-bold font-mono text-emerald-700 mt-0.5">
+          <div className="text-lg font-bold font-mono text-clinic-emerald mt-0.5">
             {totalOnAccountETB.toLocaleString(undefined, { minimumFractionDigits: 2 })} ETB
           </div>
         </div>
@@ -827,7 +827,7 @@ export default function PaymentsPage() {
         <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-xs">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">MoR TIN Register</span>
           <div className="text-xs font-mono font-bold text-slate-700 mt-1 flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
+            <ShieldCheck className="w-3.5 h-3.5 text-clinic-emerald" />
             <span>0049283711</span>
           </div>
         </div>
@@ -867,7 +867,7 @@ export default function PaymentsPage() {
                     setFilterRefunds(false);
                     setFilterUnallocated(false);
                   }}
-                  className="mt-2 text-xs text-sky-600 hover:underline"
+                  className="mt-2 text-xs text-clinic-emerald hover:underline"
                 >
                   Clear all filters
                 </button>
@@ -876,7 +876,7 @@ export default function PaymentsPage() {
               filteredPayments.map((item) => (
                 <div
                   key={item.id}
-                  className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-xl"
+                  className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinic-forest rounded-xl"
                 >
                   {/* Desktop Row (Matches DentalPin HTML hidden md:flex) */}
                   <div className="hidden md:flex items-center gap-3 px-2 py-2.5 -mx-2 rounded-xl transition-colors min-h-[48px] hover:bg-slate-50/80">
@@ -893,7 +893,7 @@ export default function PaymentsPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenPatient(item.patientMrn)}
-                          className="hover:text-sky-600 transition-colors text-left cursor-pointer"
+                          className="hover:text-clinic-forest transition-colors text-left cursor-pointer"
                           title="View clinical chart & profile"
                         >
                           {item.patientName}
@@ -973,7 +973,7 @@ export default function PaymentsPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenPatient(item.patientMrn)}
-                            className="hover:text-sky-600 transition-colors text-left truncate cursor-pointer"
+                            className="hover:text-clinic-forest transition-colors text-left truncate cursor-pointer"
                             title="View clinical chart & profile"
                           >
                             {item.patientName}
@@ -1051,7 +1051,7 @@ export default function PaymentsPage() {
             {/* Modal Header */}
             <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <Receipt className="w-5 h-5 text-sky-700" />
+                <Receipt className="w-5 h-5 text-clinic-forest" />
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">Record Patient Payment</h3>
                   <p className="text-[11px] text-slate-500">Ministry of Revenues (MoR) Fiscal POS Settlement</p>
@@ -1082,7 +1082,7 @@ export default function PaymentsPage() {
                     else if (e.target.value === 'Solomon Tekle Mariam') setNewPatientMrn('BDS-00094');
                     else if (e.target.value === 'Meron Bekele Haile') setNewPatientMrn('BDS-00312');
                   }}
-                  className="w-full p-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-sky-500"
+                  className="w-full p-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-clinic-forest"
                 >
                   <option value="Tigist Alemu Desta">Tigist Alemu Desta (BDS-00041)</option>
                   <option value="Dawit Haile Gebre">Dawit Haile Gebre (BDS-00089)</option>
@@ -1104,7 +1104,7 @@ export default function PaymentsPage() {
                     value={newAmountETB}
                     onChange={(e) => setNewAmountETB(Number(e.target.value))}
                     required
-                    className="w-full p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-sky-500"
+                    className="w-full p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-clinic-forest"
                   />
                   <span className="absolute end-3 top-2.5 text-xs text-slate-400 font-bold">ETB</span>
                 </div>
@@ -1144,7 +1144,7 @@ export default function PaymentsPage() {
                         onClick={() => setNewMethod(m.id as PaymentMethodType)}
                         className={`p-2.5 rounded-xl border text-left flex items-center gap-2 transition-all ${
                           isSelected
-                            ? 'border-sky-500 bg-sky-50 text-sky-800 ring-1 ring-sky-500'
+                            ? 'border-clinic-forest bg-clinic-wash text-clinic-forest ring-1 ring-clinic-forest'
                             : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                         }`}
                       >
@@ -1202,7 +1202,7 @@ export default function PaymentsPage() {
                   type="checkbox"
                   checked={printThermalOnCreate}
                   onChange={(e) => setPrintThermalOnCreate(e.target.checked)}
-                  className="rounded text-sky-600 focus:ring-sky-500 w-4 h-4"
+                  className="rounded text-clinic-emerald focus:ring-clinic-forest w-4 h-4"
                 />
                 <span className="font-medium text-slate-700 flex items-center gap-1.5">
                   <Printer className="w-3.5 h-3.5 text-slate-500" />
@@ -1221,7 +1221,7 @@ export default function PaymentsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold flex items-center gap-1.5 shadow-xs transition-colors"
+                  className="px-4 py-2 rounded-xl bg-clinic-forest hover:bg-clinic-forestHover text-white font-semibold flex items-center gap-1.5 shadow-xs transition-colors"
                 >
                   <Check className="w-4 h-4" />
                   <span>Record Payment</span>

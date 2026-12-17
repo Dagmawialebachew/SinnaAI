@@ -41,7 +41,7 @@ function ToastItem({ toast, onDismiss }: ToastItemProps) {
     toast.type === 'error'
       ? 'bg-red-500'
       : toast.type === 'info'
-      ? 'bg-blue-600'
+      ? 'bg-clinic-forest'
       : toast.type === 'warning'
       ? 'bg-amber-500'
       : 'bg-emerald-500';

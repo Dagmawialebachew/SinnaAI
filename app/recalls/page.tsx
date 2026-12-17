@@ -373,7 +373,7 @@ export default function RecallsPage() {
 
         <div className="overflow-hidden shadow-2xs rounded-lg bg-white border border-slate-200/90 divide-y divide-slate-100">
           <div className="sm:p-5 p-3">
-            <div className="text-2xl sm:text-3xl font-bold text-emerald-600 font-mono tracking-tight">
+            <div className="text-2xl sm:text-3xl font-bold text-clinic-emerald font-mono tracking-tight">
               {conversionRate}%
             </div>
             <div className="text-xs text-slate-500 font-medium mt-0.5">
@@ -394,7 +394,7 @@ export default function RecallsPage() {
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-800 bg-white hover:bg-slate-50 w-full justify-between focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-800 bg-white hover:bg-slate-50 w-full justify-between focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
             >
               <option value="October 2026">October 2026</option>
               <option value="November 2026">November 2026</option>
@@ -412,7 +412,7 @@ export default function RecallsPage() {
             <select
               value={selectedReason}
               onChange={(e) => setSelectedReason(e.target.value)}
-              className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-800 bg-white hover:bg-slate-50 w-full justify-between focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-800 bg-white hover:bg-slate-50 w-full justify-between focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
             >
               <option value="Any">Any</option>
               <option value="Hygiene">Hygiene</option>
@@ -433,7 +433,7 @@ export default function RecallsPage() {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-800 bg-white hover:bg-slate-50 w-full justify-between focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-800 bg-white hover:bg-slate-50 w-full justify-between focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
             >
               <option value="Any">Any</option>
               <option value="Pending">Pending</option>
@@ -454,7 +454,7 @@ export default function RecallsPage() {
             <select
               value={selectedPriority}
               onChange={(e) => setSelectedPriority(e.target.value)}
-              className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-800 bg-white hover:bg-slate-50 w-full justify-between focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="rounded-md font-medium inline-flex items-center text-xs px-2.5 py-1.5 border border-slate-200/90 text-slate-800 bg-white hover:bg-slate-50 w-full justify-between focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
             >
               <option value="Any">Any</option>
               <option value="Normal">Normal</option>
@@ -476,7 +476,7 @@ export default function RecallsPage() {
               aria-checked={showOverdueOnly}
               onClick={() => setShowOverdueOnly(!showOverdueOnly)}
               className={`inline-flex items-center shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 w-9 h-5 ${
-                showOverdueOnly ? 'bg-sky-600' : 'bg-slate-200'
+                showOverdueOnly ? 'bg-clinic-forest' : 'bg-slate-200'
               }`}
             >
               <span
@@ -503,13 +503,13 @@ export default function RecallsPage() {
                   ? 'bg-rose-50 text-rose-700 ring-rose-200'
                   : patient.tags.priority === 'High'
                   ? 'bg-amber-50 text-amber-700 ring-amber-200'
-                  : 'bg-sky-50 text-sky-700 ring-sky-200';
+                  : 'bg-clinic-wash text-clinic-forest ring-clinic-forest/20';
 
               const statusClass =
                 patient.tags.status === 'Contacted'
-                  ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                  ? 'bg-emerald-50 text-clinic-emerald ring-emerald-200'
                   : patient.tags.status === 'Booked'
-                  ? 'bg-indigo-50 text-indigo-700 ring-indigo-200'
+                  ? 'bg-clinic-wash text-clinic-forest ring-clinic-forest/20'
                   : patient.tags.status === 'Overdue'
                   ? 'bg-rose-50 text-rose-700 ring-rose-200'
                   : patient.tags.status === 'No Answer'
@@ -525,7 +525,7 @@ export default function RecallsPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenPatient(patient.id)}
-                          className="font-semibold text-slate-900 hover:text-sky-600 transition-colors text-sm text-left"
+                          className="font-semibold text-slate-900 hover:text-clinic-forest transition-colors text-sm text-left"
                           title="Open patient profile & clinical chart"
                         >
                           {patient.name}
@@ -540,7 +540,7 @@ export default function RecallsPage() {
                         </span>
 
                         {/* Category Badge */}
-                        <span className="font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200">
+                        <span className="font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-md bg-clinic-wash text-clinic-forest ring-1 ring-inset ring-clinic-forest/20">
                           {patient.tags.category}
                         </span>
 
@@ -568,7 +568,7 @@ export default function RecallsPage() {
                         {patient.lastAttempt && (
                           <>
                             <span className="text-slate-300">•</span>
-                            <span className="text-emerald-700 font-medium text-[11px] flex items-center gap-1">
+                            <span className="text-clinic-emerald font-medium text-[11px] flex items-center gap-1">
                               <Clock className="w-3 h-3" />
                               {patient.lastAttempt}
                             </span>
@@ -579,7 +579,7 @@ export default function RecallsPage() {
                       {/* Description & Clinical Fee */}
                       <p className="text-xs text-slate-600 mt-1 line-clamp-2">
                         {patient.description}
-                        <span className="font-mono font-semibold text-emerald-700 ml-2">
+                        <span className="font-mono font-semibold text-clinic-emerald ml-2">
                           [{patient.feeETB.toLocaleString()} ETB]
                         </span>
                       </p>
@@ -591,7 +591,7 @@ export default function RecallsPage() {
                       <a
                         href={`tel:${patient.phone}`}
                         onClick={() => handleCallPatient(patient)}
-                        className="rounded-md font-medium inline-flex items-center transition-colors px-2.5 py-1.5 text-xs gap-1.5 text-sky-700 bg-sky-50 hover:bg-sky-100 active:bg-sky-200 border border-sky-200 shadow-2xs"
+                        className="rounded-md font-medium inline-flex items-center transition-colors px-2.5 py-1.5 text-xs gap-1.5 text-clinic-forest bg-clinic-wash hover:bg-clinic-lime/25 active:bg-clinic-lime/25 border border-clinic-forest/20 shadow-2xs"
                         title={`Call ${patient.phone}`}
                       >
                         <Phone className="shrink-0 w-3.5 h-3.5" />
@@ -602,7 +602,7 @@ export default function RecallsPage() {
                       <button
                         type="button"
                         onClick={() => setSmsModalPatient(patient)}
-                        className="rounded-md font-medium inline-flex items-center transition-colors px-2 py-1.5 text-xs gap-1 text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 shadow-2xs"
+                        className="rounded-md font-medium inline-flex items-center transition-colors px-2 py-1.5 text-xs gap-1 text-clinic-emerald bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 shadow-2xs"
                         title="Send AfroMessage SMS Reminder (Amharic & English)"
                       >
                         <Send className="shrink-0 w-3.5 h-3.5" />
@@ -643,7 +643,7 @@ export default function RecallsPage() {
                         }}
                         aria-label="Book appointment"
                         title="Book operatory appointment"
-                        className="rounded-md font-medium inline-flex items-center transition-colors text-xs text-indigo-700 bg-indigo-50 hover:bg-indigo-100 p-1.5 border border-indigo-200"
+                        className="rounded-md font-medium inline-flex items-center transition-colors text-xs text-clinic-forest bg-clinic-wash hover:bg-clinic-lime/25 p-1.5 border border-clinic-forest/20"
                       >
                         <CalendarPlus className="shrink-0 w-3.5 h-3.5" />
                       </button>
@@ -670,7 +670,7 @@ export default function RecallsPage() {
                               }}
                               className="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center gap-2 text-slate-700 cursor-pointer"
                             >
-                              <User className="w-3.5 h-3.5 text-sky-600" />
+                              <User className="w-3.5 h-3.5 text-clinic-emerald" />
                               <span>View Clinical Chart</span>
                             </button>
 
@@ -685,7 +685,7 @@ export default function RecallsPage() {
                               }}
                               className="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center gap-2 text-slate-700"
                             >
-                              <Check className="w-3.5 h-3.5 text-emerald-600" />
+                              <Check className="w-3.5 h-3.5 text-clinic-emerald" />
                               <span>Mark as Scheduled</span>
                             </button>
 
@@ -694,7 +694,7 @@ export default function RecallsPage() {
                               onClick={() => setActiveActionsMenuId(null)}
                               className="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center gap-2 text-slate-700"
                             >
-                              <Building2 className="w-3.5 h-3.5 text-indigo-600" />
+                              <Building2 className="w-3.5 h-3.5 text-clinic-emerald" />
                               <span>Dispatch to Chair 1/2</span>
                             </Link>
 
@@ -730,7 +730,7 @@ export default function RecallsPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-5 space-y-4 animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <ListPlus className="w-4 h-4 text-sky-600" />
+                <ListPlus className="w-4 h-4 text-clinic-emerald" />
                 <h3 className="font-bold text-slate-900 text-sm">
                   Log Call Attempt · {logAttemptModalPatient.name}
                 </h3>
@@ -750,7 +750,7 @@ export default function RecallsPage() {
                 <select
                   value={logAttemptOutcome}
                   onChange={(e) => setLogAttemptOutcome(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 font-medium focus:ring-2 focus:ring-sky-500/20"
+                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 font-medium focus:ring-2 focus:ring-clinic-forest/20"
                 >
                   <option value="Spoke with Patient - Will Book This Week">Spoke with Patient - Will Book This Week</option>
                   <option value="Left Voicemail / SMS Dispatched">Left Voicemail / SMS Dispatched</option>
@@ -768,7 +768,7 @@ export default function RecallsPage() {
                   value={logAttemptNote}
                   onChange={(e) => setLogAttemptNote(e.target.value)}
                   placeholder="Enter details (e.g. Patient is travelling until next Tuesday, will call to schedule Chair 1 morning slot)..."
-                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-sky-500/20"
+                  className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-clinic-forest/20"
                 />
               </div>
             </div>
@@ -784,7 +784,7 @@ export default function RecallsPage() {
               <button
                 type="button"
                 onClick={handleSaveAttempt}
-                className="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold shadow-2xs"
+                className="px-3.5 py-1.5 rounded-lg bg-clinic-forest hover:bg-clinic-forestHover text-white font-semibold shadow-2xs"
               >
                 Save Attempt
               </button>
@@ -799,7 +799,7 @@ export default function RecallsPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg p-5 space-y-4 animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <Send className="w-4 h-4 text-emerald-600" />
+                <Send className="w-4 h-4 text-clinic-emerald" />
                 <h3 className="font-bold text-slate-900 text-sm">
                   AfroMessage SMS Recall Gateway · {smsModalPatient.name}
                 </h3>
@@ -825,7 +825,7 @@ export default function RecallsPage() {
                 </div>
                 <div className="flex items-center justify-between text-slate-500">
                   <span>Service Recall:</span>
-                  <span className="font-semibold text-emerald-700">{smsModalPatient.tags.category} · {smsModalPatient.feeETB.toLocaleString()} ETB</span>
+                  <span className="font-semibold text-clinic-emerald">{smsModalPatient.tags.category} · {smsModalPatient.feeETB.toLocaleString()} ETB</span>
                 </div>
               </div>
 
@@ -846,7 +846,7 @@ export default function RecallsPage() {
 
             <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
               <span className="text-[11px] text-slate-400 flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <ShieldCheck className="w-3.5 h-3.5 text-clinic-emerald" />
                 AfroMessage API Connected ({clinic.name})
               </span>
 
@@ -861,7 +861,7 @@ export default function RecallsPage() {
                 <button
                   type="button"
                   onClick={handleSendAfroMessageSms}
-                  className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-2xs flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-lg bg-clinic-emerald hover:bg-clinic-forestHover text-white font-semibold shadow-2xs flex items-center gap-1.5"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Send SMS Now</span>

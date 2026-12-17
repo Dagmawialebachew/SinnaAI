@@ -943,7 +943,7 @@ export function TreatmentProcedureGrid({
         </div>
 
         {selectedTooth ? (
-          <span className="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
+          <span className="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-clinic-lime/25 text-clinic-forest border border-clinic-forest/20">
             Tooth #{selectedTooth} Active
           </span>
         ) : (
@@ -966,7 +966,7 @@ export function TreatmentProcedureGrid({
               }}
               className={`category-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 activeCategory === cat.key && !searchQuery
-                  ? 'bg-slate-900 text-white shadow-2xs font-bold'
+                  ? 'bg-clinic-forest text-white shadow-2xs font-bold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
               }`}
             >
@@ -983,7 +983,7 @@ export function TreatmentProcedureGrid({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search treatments (e.g. filling, crown, rct)..."
-            className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all placeholder:text-slate-400 font-medium"
+            className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 transition-all placeholder:text-slate-400 font-medium"
           />
           {searchQuery && (
             <button
@@ -1000,14 +1000,14 @@ export function TreatmentProcedureGrid({
 
       {/* Search Filter Status Indicator */}
       {searchQuery && (
-        <div className="flex items-center justify-between px-3 py-1.5 bg-blue-50/80 border border-blue-200/60 rounded-xl text-xs text-blue-900">
+        <div className="flex items-center justify-between px-3 py-1.5 bg-clinic-wash/80 border border-clinic-forest/20 rounded-xl text-xs text-clinic-ink">
           <span className="font-medium">
             Found <strong className="font-bold font-mono">{displayedProcedures.length}</strong> matching procedures for &ldquo;{searchQuery}&rdquo;
           </span>
           <button
             type="button"
             onClick={() => setSearchQuery('')}
-            className="text-xs font-bold text-blue-700 hover:underline"
+            className="text-xs font-bold text-clinic-forest hover:underline"
           >
             Show All
           </button>
@@ -1035,7 +1035,7 @@ export function TreatmentProcedureGrid({
                 <button
                   type="button"
                   onClick={() => onApplyProcedure(proc)}
-                  className="treatment-btn group relative w-full p-2.5 rounded-2xl border border-slate-200/80 bg-white hover:border-blue-500 hover:bg-blue-50/20 shadow-2xs flex flex-col items-center justify-between text-center min-h-[96px] transition-all hover:-translate-y-0.5 active:scale-98"
+                  className="treatment-btn group relative w-full p-2.5 rounded-2xl border border-slate-200/80 bg-white hover:border-clinic-forest hover:bg-clinic-wash/20 shadow-2xs flex flex-col items-center justify-between text-center min-h-[96px] transition-all hover:-translate-y-0.5 active:scale-98"
                   title={`${proc.name} • ${proc.feeETB.toLocaleString()} ETB`}
                 >
                   {/* Category Pill when searching across all catalog */}
@@ -1063,12 +1063,12 @@ export function TreatmentProcedureGrid({
                   </div>
 
                   {/* Treatment Label */}
-                  <span className="treatment-label text-[11px] font-semibold text-slate-800 leading-snug line-clamp-2 px-0.5 group-hover:text-blue-700">
+                  <span className="treatment-label text-[11px] font-semibold text-slate-800 leading-snug line-clamp-2 px-0.5 group-hover:text-clinic-forest">
                     {proc.name}
                   </span>
 
                   {/* Price */}
-                  <span className="text-[10px] font-mono font-bold text-slate-400 group-hover:text-blue-600">
+                  <span className="text-[10px] font-mono font-bold text-slate-400 group-hover:text-clinic-forest">
                     {proc.feeETB.toLocaleString()} ETB
                   </span>
                 </button>

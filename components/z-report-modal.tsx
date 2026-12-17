@@ -74,7 +74,7 @@ export function ZReportModal({ report: reportProp, clinic: clinicProp, isOpen, o
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between border-b border-slate-800">
+        <div className="bg-clinic-forest text-white px-5 py-4 flex items-center justify-between border-b border-slate-800">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-brand-primary flex items-center justify-center">
               <ShieldCheck className="w-4 h-4 text-white" />
@@ -86,7 +86,7 @@ export function ZReportModal({ report: reportProp, clinic: clinicProp, isOpen, o
           </div>
           <button 
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-clinic-forestHover transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -175,26 +175,26 @@ export function ZReportModal({ report: reportProp, clinic: clinicProp, isOpen, o
             </div>
 
             {/* VAT Breakdown */}
-            <div className="space-y-2 border-b border-dashed border-slate-300 pb-4 bg-sky-50/60 -mx-5 px-5 py-3 border-t">
+            <div className="space-y-2 border-b border-dashed border-slate-300 pb-4 bg-clinic-wash/60 -mx-5 px-5 py-3 border-t">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-sky-950 uppercase tracking-wider">VAT Breakdown</span>
-                <span className="text-[9px] bg-sky-100 text-sky-800 font-bold px-1.5 py-0.5 rounded border border-sky-200">15% VAT</span>
+                <span className="text-[10px] font-bold text-clinic-ink uppercase tracking-wider">VAT Breakdown</span>
+                <span className="text-[9px] bg-clinic-lime/25 text-clinic-forest font-bold px-1.5 py-0.5 rounded border border-clinic-forest/20">15% VAT</span>
               </div>
 
               <div className="flex justify-between text-xs">
                 <span className="text-slate-600">Net:</span>
                 <span className="font-bold text-slate-800">{totalTax.netETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
               </div>
-              <div className="flex justify-between text-xs text-sky-800">
+              <div className="flex justify-between text-xs text-clinic-forest">
                 <span className="font-semibold">VAT (15%):</span>
-                <span className="font-black text-sky-950">+{totalTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
+                <span className="font-black text-clinic-ink">+{totalTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
               </div>
-              <div className="flex justify-between text-xs font-bold pt-1 border-t border-sky-200 text-slate-900">
+              <div className="flex justify-between text-xs font-bold pt-1 border-t border-clinic-forest/20 text-slate-900">
                 <span>Gross:</span>
                 <span className="font-mono">{report.totalCollectedETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</span>
               </div>
 
-              <div className="text-[9.5px] text-slate-500 pt-2 grid grid-cols-3 gap-1 border-t border-dashed border-sky-200">
+              <div className="text-[9.5px] text-slate-500 pt-2 grid grid-cols-3 gap-1 border-t border-dashed border-clinic-forest/20">
                 <div>
                   <span className="block text-slate-500 text-[8.5px]">Cash VAT</span>
                   <span className="font-bold text-slate-800 font-mono">{cashTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })} ETB</span>
@@ -252,7 +252,7 @@ export function ZReportModal({ report: reportProp, clinic: clinicProp, isOpen, o
                 </div>
               </div>
               
-              <div className="flex items-center justify-center gap-1.5 text-emerald-700 font-bold text-[11px]">
+              <div className="flex items-center justify-center gap-1.5 text-clinic-emerald font-bold text-[11px]">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>LEDGER LOCKED & CERTIFIED</span>
               </div>
@@ -286,7 +286,7 @@ export function ZReportModal({ report: reportProp, clinic: clinicProp, isOpen, o
           </button>
           <button
             onClick={handlePrint}
-            className="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-black text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors"
+            className="flex-1 py-2.5 px-4 rounded-xl bg-clinic-forest hover:bg-black text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors"
           >
             <Printer className="w-4 h-4" />
             <span>Print Z-Report</span>

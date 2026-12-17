@@ -605,13 +605,13 @@ export default function ReceptionPatientDrawer({
         
         {/* Owner View / Audit Notification Banner */}
         {isOwner && (
-          <div className="bg-slate-900 text-white px-4 py-2 border-b border-slate-800 flex items-center justify-between text-xs shrink-0">
+          <div className="bg-clinic-forest text-white px-4 py-2 border-b border-slate-800 flex items-center justify-between text-xs shrink-0">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span className="font-bold">Owner Audit View:</span>
               <span className="text-slate-300 text-[11px]">Read-only mode. Operational check-in, seating, and cashier billing are staff-managed.</span>
             </div>
-            <span className="text-[9px] uppercase font-mono tracking-wider text-slate-400 font-bold bg-slate-800 px-2 py-0.5 rounded border border-slate-700">Audit</span>
+            <span className="text-[9px] uppercase font-mono tracking-wider text-slate-400 font-bold bg-clinic-forestHover px-2 py-0.5 rounded border border-slate-700">Audit</span>
           </div>
         )}
 
@@ -624,7 +624,7 @@ export default function ReceptionPatientDrawer({
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3.5 min-w-0">
               <div className={`w-12 h-12 rounded-2xl text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0 ${
-                isDoctorCancelled ? 'bg-rose-600' : 'bg-blue-600'
+                isDoctorCancelled ? 'bg-rose-600' : 'bg-clinic-forest'
               }`}>
                 {patientName ? patientName.split(' ').map((n) => n[0]).slice(0, 2).join('') : 'PT'}
               </div>
@@ -649,15 +649,15 @@ export default function ReceptionPatientDrawer({
                   ) : (
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                       apt.status === 'in_progress'
-                        ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                        ? 'bg-clinic-wash text-clinic-forest border border-clinic-forest/20'
                         : apt.status === 'waiting_for_payment'
                         ? apt.treatmentSession?.status === 'payment_confirmed'
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          ? 'bg-emerald-50 text-clinic-emerald border border-emerald-200'
                           : 'bg-amber-50 text-amber-800 border border-amber-300'
                         : apt.status === 'checked_in'
                         ? 'bg-amber-50 text-amber-700 border border-amber-200'
                         : apt.status === 'completed'
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        ? 'bg-emerald-50 text-clinic-emerald border border-emerald-200'
                         : 'bg-slate-100 text-slate-700 border border-slate-200'
                     }`}>
                       {apt.status === 'in_progress'
@@ -672,8 +672,8 @@ export default function ReceptionPatientDrawer({
                     </span>
                   )}
                   {Boolean(apt.isOnlineBooking || apt.source === 'online' || apt.source === 'copilot' || (apt.notes && apt.notes.includes('Online')) || (apt.notes && apt.notes.includes('Booked via'))) && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900 border border-sky-300 flex items-center gap-1 shadow-2xs font-amharic">
-                      <Globe className="w-3 h-3 text-sky-700" />
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-clinic-lime/25 text-clinic-ink border border-clinic-emerald/30 flex items-center gap-1 shadow-2xs font-amharic">
+                      <Globe className="w-3 h-3 text-clinic-forest" />
                       <span>በኦንላይን የተያዘ (Online)</span>
                     </span>
                   )}
@@ -685,7 +685,7 @@ export default function ReceptionPatientDrawer({
                   <span>·</span>
                   <a
                     href={`tel:${patientPhone || apt.patientPhone}`}
-                    className="text-blue-600 hover:text-blue-800 flex items-center gap-1 font-semibold"
+                    className="text-clinic-emerald hover:text-clinic-forest flex items-center gap-1 font-semibold"
                     title="Call patient"
                   >
                     <Phone className="w-3 h-3" />
@@ -716,7 +716,7 @@ export default function ReceptionPatientDrawer({
                   className={`px-2.5 py-1.5 text-xs font-bold rounded-xl transition-all shadow-2xs flex items-center gap-1 mr-1 ${
                     isOwner
                       ? 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
-                      : 'text-white bg-slate-900 hover:bg-slate-800 active:scale-98'
+                      : 'text-white bg-clinic-forest hover:bg-clinic-forestHover active:scale-98'
                   }`}
                   title={isOwner ? 'Owner audit mode: Patient check-in restricted' : 'Check in patient to lounge'}
                 >
@@ -744,7 +744,7 @@ export default function ReceptionPatientDrawer({
                         ? 'bg-slate-200 text-slate-400 cursor-not-allowed opacity-60'
                         : isTargetChairBusy
                         ? 'bg-slate-400 text-white cursor-not-allowed opacity-75'
-                        : 'text-white bg-emerald-600 hover:bg-emerald-700 active:scale-98'
+                        : 'text-white bg-clinic-emerald hover:bg-clinic-forestHover active:scale-98'
                     }`}
                     title={
                       isOwner
@@ -804,11 +804,11 @@ export default function ReceptionPatientDrawer({
             </div>
             <div className="bg-white/80 p-1.5 rounded-xl border border-slate-200/70">
               <span className="text-[10px] text-slate-400 block font-semibold uppercase">Total Paid</span>
-              <strong className="text-xs font-bold text-emerald-600 font-mono">{totalHistoricalPaidETB.toLocaleString()} ETB</strong>
+              <strong className="text-xs font-bold text-clinic-emerald font-mono">{totalHistoricalPaidETB.toLocaleString()} ETB</strong>
             </div>
             <div className="bg-white/80 p-1.5 rounded-xl border border-slate-200/70">
               <span className="text-[10px] text-slate-400 block font-semibold uppercase">Balance Due</span>
-              <strong className={`text-xs font-bold font-mono ${balanceETB > 0 ? 'text-blue-600' : 'text-slate-700'}`}>
+              <strong className={`text-xs font-bold font-mono ${balanceETB > 0 ? 'text-clinic-emerald' : 'text-slate-700'}`}>
                 {balanceETB.toLocaleString()} ETB
               </strong>
             </div>
@@ -831,7 +831,7 @@ export default function ReceptionPatientDrawer({
               onClick={() => setActiveTab('today')}
               className={`py-2 px-3 border-b-2 font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                 activeTab === 'today'
-                  ? 'border-blue-600 text-blue-600'
+                  ? 'border-clinic-forest text-clinic-emerald'
                   : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -844,7 +844,7 @@ export default function ReceptionPatientDrawer({
               onClick={() => setActiveTab('history')}
               className={`py-2 px-3 border-b-2 font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                 activeTab === 'history'
-                  ? 'border-blue-600 text-blue-600'
+                  ? 'border-clinic-forest text-clinic-emerald'
                   : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -860,7 +860,7 @@ export default function ReceptionPatientDrawer({
               onClick={() => setActiveTab('billing')}
               className={`py-2 px-3 border-b-2 font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                 activeTab === 'billing'
-                  ? 'border-blue-600 text-blue-600'
+                  ? 'border-clinic-forest text-clinic-emerald'
                   : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -873,7 +873,7 @@ export default function ReceptionPatientDrawer({
               onClick={() => setActiveTab('demographics')}
               className={`py-2 px-3 border-b-2 font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
                 activeTab === 'demographics'
-                  ? 'border-blue-600 text-blue-600'
+                  ? 'border-clinic-forest text-clinic-emerald'
                   : 'border-transparent text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -949,9 +949,9 @@ export default function ReceptionPatientDrawer({
 
               {/* Regular Quick Seating Action if Waiting (and not cancelled) */}
               {apt.status === 'checked_in' && !isDoctorCancelled && (
-                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/30 flex items-center justify-between gap-3 shadow-2xs">
+                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-clinic-forest/5 to-transparent border border-emerald-500/30 flex items-center justify-between gap-3 shadow-2xs">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                    <div className="w-8 h-8 rounded-xl bg-clinic-emerald text-white flex items-center justify-center shrink-0 shadow-2xs">
                       <Armchair className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -971,7 +971,7 @@ export default function ReceptionPatientDrawer({
                           ? 'bg-slate-300 text-slate-500 cursor-not-allowed opacity-60'
                           : isTargetChairBusy
                           ? 'bg-slate-400 cursor-not-allowed opacity-75'
-                          : 'bg-emerald-600 hover:bg-emerald-700'
+                          : 'bg-clinic-emerald hover:bg-clinic-forestHover'
                       }`}
                       title={
                         isOwner
@@ -1020,10 +1020,10 @@ export default function ReceptionPatientDrawer({
 
               {/* Patient Arrival & Check-In Action Card (for Confirmed / Online Reservations) */}
               {(apt.status === 'confirmed' || apt.status === 'pending_hold') && (
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-500/10 via-sky-500/5 to-transparent border border-blue-200 shadow-2xs space-y-3">
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-clinic-forest/10 via-clinic-forest/5 to-transparent border border-clinic-forest/20 shadow-2xs space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-2xs">
+                      <div className="w-8 h-8 rounded-xl bg-clinic-forest text-white flex items-center justify-center font-bold shadow-2xs">
                         <Check className="w-4 h-4" />
                       </div>
                       <div>
@@ -1033,12 +1033,12 @@ export default function ReceptionPatientDrawer({
                         </p>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300">
+                    <span className="text-[10px] font-bold text-clinic-forest bg-clinic-lime/25 px-2 py-0.5 rounded-full border border-clinic-emerald/30">
                       Arrived at Clinic
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-1 border-t border-blue-100 flex-wrap">
+                  <div className="flex items-center gap-2 pt-1 border-t border-clinic-forest/10 flex-wrap">
                     <button
                       type="button"
                       disabled={isOwner}
@@ -1050,7 +1050,7 @@ export default function ReceptionPatientDrawer({
                       className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center justify-center gap-1.5 ${
                         isOwner
                           ? 'bg-slate-300 text-slate-500 cursor-not-allowed opacity-60'
-                          : 'bg-slate-900 hover:bg-slate-800 text-white'
+                          : 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
                       }`}
                       title={isOwner ? 'Owner audit mode: Patient check-in restricted' : 'Check in patient to lounge'}
                     >
@@ -1074,8 +1074,8 @@ export default function ReceptionPatientDrawer({
                           : isTargetChairBusy
                           ? 'bg-slate-400 text-white cursor-not-allowed opacity-75'
                           : selectedChair === 1
-                          ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                          : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                          ? 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
+                          : 'bg-clinic-emerald hover:bg-clinic-forestHover text-white'
                       }`}
                       title={
                         isOwner
@@ -1127,24 +1127,24 @@ export default function ReceptionPatientDrawer({
 
               {/* Online Booking Channel & Verified Deposit Card */}
               {Boolean(apt.isOnlineBooking || apt.source === 'online' || apt.source === 'copilot' || (apt.notes && apt.notes.includes('Online')) || (apt.notes && apt.notes.includes('Booked via'))) && (
-                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-sky-500/10 via-blue-500/5 to-transparent border border-sky-300 text-slate-900 shadow-2xs space-y-2">
+                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-clinic-forest/10 via-clinic-forest/5 to-transparent border border-clinic-emerald/30 text-slate-900 shadow-2xs space-y-2">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 text-sky-900 font-bold text-xs">
-                      <Globe className="w-4 h-4 text-sky-600" />
+                    <div className="flex items-center gap-1.5 text-clinic-ink font-bold text-xs">
+                      <Globe className="w-4 h-4 text-clinic-emerald" />
                       <span>በኦንላይን የተያዘ ቀጠሮ · Online Patient Reservation</span>
                     </div>
-                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-600 text-white shadow-2xs">
+                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-clinic-forest text-white shadow-2xs">
                       {apt.id}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-sky-200/60 font-sans">
+                  <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-clinic-forest/20 font-sans">
                     <div>
                       <span className="text-slate-500 block text-[10px] font-medium">የተመዘገበበት መንገድ (Channel):</span>
                       <strong className="text-slate-800">{apt.bookedVia || 'Sinna Web Portal (ኦንላይን)'}</strong>
                     </div>
                     <div>
                       <span className="text-slate-500 block text-[10px] font-medium">የቅድመ ክፍያ ሁኔታ (Deposit):</span>
-                      <strong className="text-emerald-700 font-mono">
+                      <strong className="text-clinic-emerald font-mono">
                         {apt.depositPaidETB > 0 ? `${apt.depositPaidETB} ETB የተረጋገጠ (${(apt.depositMethod || 'telebirr').toUpperCase()})` : 'ቅድመ ክፍያ ተረጋግጧል'}
                       </strong>
                     </div>
@@ -1164,12 +1164,12 @@ export default function ReceptionPatientDrawer({
                 </div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-slate-900">{apt.serviceName}</h3>
-                  <span className="font-mono font-bold text-blue-600 text-xs">
+                  <span className="font-mono font-bold text-clinic-emerald text-xs">
                     {apt.totalDueETB.toLocaleString()} ETB
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-600 flex items-center gap-2 pt-1 border-t border-slate-200/60">
-                  <Stethoscope className="w-3.5 h-3.5 text-blue-600" />
+                  <Stethoscope className="w-3.5 h-3.5 text-clinic-emerald" />
                   <span>{apt.doctorName}</span>
                   <span>·</span>
                   <Armchair className="w-3.5 h-3.5 text-slate-500" />
@@ -1181,10 +1181,10 @@ export default function ReceptionPatientDrawer({
               <div className="bg-white border border-slate-200/90 rounded-2xl p-4 space-y-3.5 shadow-2xs">
                 <div className="flex items-center justify-between">
                   <h3 className="text-[11px] font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-blue-600" />
+                    <Calendar className="w-3.5 h-3.5 text-clinic-emerald" />
                     <span>Reschedule Date &amp; Operatory Chair</span>
                   </h3>
-                  <span className="text-[10px] font-mono font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
+                  <span className="text-[10px] font-mono font-semibold text-clinic-emerald bg-clinic-wash px-2 py-0.5 rounded-md border border-clinic-forest/20">
                     In-Place Edit
                   </span>
                 </div>
@@ -1198,7 +1198,7 @@ export default function ReceptionPatientDrawer({
                       type="date"
                       value={selectedDate}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest transition-all font-medium"
                     />
                   </div>
 
@@ -1215,7 +1215,7 @@ export default function ReceptionPatientDrawer({
                         }}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold text-center transition-all ${
                           selectedChair === 1
-                            ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
+                            ? 'bg-clinic-forest text-white border-clinic-forest shadow-2xs'
                             : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                         }`}
                       >
@@ -1229,7 +1229,7 @@ export default function ReceptionPatientDrawer({
                         }}
                         className={`py-2 px-2.5 rounded-xl border text-xs font-bold text-center transition-all ${
                           selectedChair === 2
-                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+                            ? 'bg-clinic-emerald text-white border-emerald-600 shadow-2xs'
                             : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                         }`}
                       >
@@ -1243,7 +1243,7 @@ export default function ReceptionPatientDrawer({
                 <div>
                   <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1.5 flex items-center justify-between">
                     <span>Select Time Slot</span>
-                    <span className="font-mono text-blue-600 font-bold">{selectedSlot}</span>
+                    <span className="font-mono text-clinic-emerald font-bold">{selectedSlot}</span>
                   </label>
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
                     {AVAILABLE_TIME_SLOTS.map((slot) => {
@@ -1255,7 +1255,7 @@ export default function ReceptionPatientDrawer({
                           onClick={() => setSelectedSlot(slot)}
                           className={`py-1.5 px-2 rounded-xl border text-[11px] font-mono font-semibold transition-all ${
                             isSelected
-                              ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                              ? 'bg-clinic-forest text-white border-slate-900 shadow-xs'
                               : 'bg-slate-50 hover:bg-white text-slate-700 border-slate-200'
                           }`}
                         >
@@ -1273,7 +1273,7 @@ export default function ReceptionPatientDrawer({
                       type="checkbox"
                       checked={sendSmsNotification}
                       onChange={(e) => setSendSmsNotification(e.target.checked)}
-                      className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="w-4 h-4 rounded border-slate-300 text-clinic-emerald focus:ring-clinic-forest"
                     />
                     <span className="text-xs font-semibold text-slate-800">
                       Send AfroMessage SMS confirmation to patient
@@ -1296,7 +1296,7 @@ export default function ReceptionPatientDrawer({
               {/* Front Desk Administrative Notes */}
               <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2">
                 <h3 className="text-[11px] font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
+                  <MessageSquare className="w-3.5 h-3.5 text-clinic-emerald" />
                   <span>Front Desk Administrative Notes</span>
                 </h3>
                 <textarea
@@ -1304,7 +1304,7 @@ export default function ReceptionPatientDrawer({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g. Prefers morning appointments, needs printed receipt for employer reimbursement..."
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all resize-none"
+                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest transition-all resize-none"
                 />
               </div>
             </div>
@@ -1318,7 +1318,7 @@ export default function ReceptionPatientDrawer({
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-1 border-b border-slate-100">
                 <div>
                   <h3 className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-blue-600" />
+                    <Clock className="w-4 h-4 text-clinic-emerald" />
                     <span>Appointment History &amp; Previous Treatments</span>
                   </h3>
                   <p className="text-[11px] text-slate-500">
@@ -1344,7 +1344,7 @@ export default function ReceptionPatientDrawer({
                     onClick={() => setHistoryDoctorFilter('senait')}
                     className={`px-2 py-1 rounded transition-colors ${
                       historyDoctorFilter === 'senait'
-                        ? 'bg-white text-blue-700 shadow-2xs'
+                        ? 'bg-white text-clinic-forest shadow-2xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1355,7 +1355,7 @@ export default function ReceptionPatientDrawer({
                     onClick={() => setHistoryDoctorFilter('dawit')}
                     className={`px-2 py-1 rounded transition-colors ${
                       historyDoctorFilter === 'dawit'
-                        ? 'bg-white text-emerald-700 shadow-2xs'
+                        ? 'bg-white text-clinic-emerald shadow-2xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1380,7 +1380,7 @@ export default function ReceptionPatientDrawer({
                     return (
                       <div
                         key={visit.id || idx}
-                        className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs hover:border-blue-300 transition-all space-y-2.5"
+                        className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs hover:border-clinic-emerald/30 transition-all space-y-2.5"
                       >
                         {/* Top Row: Date, Time & Status */}
                         <div className="flex items-center justify-between gap-2">
@@ -1392,8 +1392,8 @@ export default function ReceptionPatientDrawer({
                           </div>
 
                           <div className="flex items-center gap-1.5">
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-clinic-emerald border border-emerald-200 flex items-center gap-1">
+                              <CheckCircle2 className="w-3 h-3 text-clinic-emerald" />
                               <span>Completed</span>
                             </span>
                             <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
@@ -1411,7 +1411,7 @@ export default function ReceptionPatientDrawer({
                             <div className="flex items-center gap-2 text-[11px] text-slate-600 mt-1 flex-wrap">
                               <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-semibold text-[10px] border ${
                                 isSenait
-                                  ? 'bg-blue-50 text-blue-800 border-blue-200'
+                                  ? 'bg-clinic-wash text-clinic-forest border-clinic-forest/20'
                                   : 'bg-emerald-50 text-emerald-800 border-emerald-200'
                               }`}>
                                 <Stethoscope className="w-3 h-3" />
@@ -1435,7 +1435,7 @@ export default function ReceptionPatientDrawer({
                             <span className="text-xs font-bold text-slate-900 font-mono block">
                               {visit.feeETB.toLocaleString()} ETB
                             </span>
-                            <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-tight">
+                            <span className="text-[10px] font-bold text-clinic-emerald uppercase tracking-tight">
                               Fully Settled
                             </span>
                           </div>
@@ -1456,7 +1456,7 @@ export default function ReceptionPatientDrawer({
                           <div className="text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap">
                             <span className="font-bold text-slate-700 text-[10px] uppercase">Rx Prescribed:</span>
                             {visit.prescriptions.map((rx, rIdx) => (
-                              <span key={rIdx} className="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-[10px] font-mono border border-blue-200">
+                              <span key={rIdx} className="bg-clinic-wash text-clinic-forest px-2 py-0.5 rounded text-[10px] font-mono border border-clinic-forest/20">
                                 {rx}
                               </span>
                             ))}
@@ -1503,7 +1503,7 @@ export default function ReceptionPatientDrawer({
                         sinnaStore.resumeTreatmentSession(apt.id);
                         onClose();
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shrink-0 shadow-2xs"
+                      className="px-3 py-1.5 rounded-xl bg-clinic-emerald hover:bg-clinic-forestHover text-white font-bold shrink-0 shadow-2xs"
                     >
                       Return to Doctor →
                     </button>
@@ -1515,7 +1515,7 @@ export default function ReceptionPatientDrawer({
               <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-[11px] font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <Receipt className="w-3.5 h-3.5 text-blue-600" />
+                    <Receipt className="w-3.5 h-3.5 text-clinic-emerald" />
                     <span>Bills &amp; Payments</span>
                     <span className="text-slate-400 font-normal font-amharic">(የክፍያ መዝገብ)</span>
                   </h3>
@@ -1533,13 +1533,13 @@ export default function ReceptionPatientDrawer({
                   </div>
                   <div className="bg-white p-2 rounded-xl border border-slate-200">
                     <span className="text-[10px] text-slate-400 block uppercase font-semibold">Deposit Paid</span>
-                    <strong className="text-xs font-bold text-emerald-600 font-mono">
+                    <strong className="text-xs font-bold text-clinic-emerald font-mono">
                       {apt.depositPaidETB.toLocaleString()} ETB
                     </strong>
                   </div>
                   <div className="bg-white p-2 rounded-xl border border-slate-200">
                     <span className="text-[10px] text-slate-400 block uppercase font-semibold">Remaining Due</span>
-                    <strong className={`text-xs font-bold font-mono ${balanceETB > 0 ? 'text-blue-600' : 'text-slate-700'}`}>
+                    <strong className={`text-xs font-bold font-mono ${balanceETB > 0 ? 'text-clinic-emerald' : 'text-slate-700'}`}>
                       {balanceETB.toLocaleString()} ETB
                     </strong>
                   </div>
@@ -1548,26 +1548,26 @@ export default function ReceptionPatientDrawer({
 
               {/* Dynamic Staged Treatment Plan Breakdown */}
               {patientTreatmentPlan && patientTreatmentPlan.procedures.length > 0 && (
-                <div className="bg-blue-50/50 border border-blue-200 rounded-2xl p-4 space-y-2.5">
+                <div className="bg-clinic-wash/50 border border-clinic-forest/20 rounded-2xl p-4 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-clinic-forest uppercase tracking-wider">
                         Staged Treatment Plan Breakdown
                       </span>
-                      <h4 className="font-bold text-xs text-blue-950 mt-0.5">
+                      <h4 className="font-bold text-xs text-clinic-ink mt-0.5">
                         {patientTreatmentPlan.title}
                       </h4>
                     </div>
-                    <span className="font-mono font-bold text-xs text-blue-800 bg-blue-100 px-2 py-0.5 rounded border border-blue-300">
+                    <span className="font-mono font-bold text-xs text-clinic-forest bg-clinic-lime/25 px-2 py-0.5 rounded border border-clinic-emerald/30">
                       {planProceduresTotal.toLocaleString()} ETB Total
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 pt-2 border-t border-blue-200/60">
+                  <div className="space-y-1.5 pt-2 border-t border-clinic-forest/20">
                     {patientTreatmentPlan.procedures.map((proc, idx) => (
-                      <div key={idx} className="flex items-center justify-between text-xs py-1 px-2 rounded-lg bg-white/80 border border-blue-100">
+                      <div key={idx} className="flex items-center justify-between text-xs py-1 px-2 rounded-lg bg-white/80 border border-clinic-forest/10">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${proc.status === 'completed' ? 'text-emerald-500' : 'text-slate-400'}`} />
+                          <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${proc.status === 'completed' ? 'text-clinic-emerald' : 'text-slate-400'}`} />
                           <span className="text-slate-800 truncate font-medium">{proc.name}</span>
                         </div>
                         <span className="font-mono font-bold text-slate-900 shrink-0 ml-2">
@@ -1581,31 +1581,31 @@ export default function ReceptionPatientDrawer({
 
               {/* Orthodontic Contract (if client is on braces plan) */}
               {patientContract && (
-                <div className="bg-indigo-50/60 border border-indigo-200 rounded-2xl p-4 space-y-2.5">
+                <div className="bg-clinic-wash/60 border border-clinic-forest/20 rounded-2xl p-4 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-clinic-forest uppercase tracking-wider">
                         Orthodontic Treatment Contract
                       </span>
-                      <h4 className="font-bold text-xs text-indigo-950 mt-0.5">
+                      <h4 className="font-bold text-xs text-clinic-ink mt-0.5">
                         {patientContract.title}
                       </h4>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-300">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-clinic-lime/25 text-clinic-forest border border-clinic-emerald/30">
                       Visit {patientContract.completedVisitsCount} of {patientContract.estimatedVisits}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-indigo-200/60">
+                  <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-clinic-forest/20">
                     <div>
-                      <span className="text-[10px] text-indigo-500 block uppercase font-semibold">Installment per Visit</span>
-                      <span className="font-mono font-bold text-indigo-900">
+                      <span className="text-[10px] text-clinic-emerald block uppercase font-semibold">Installment per Visit</span>
+                      <span className="font-mono font-bold text-clinic-ink">
                         {patientContract.installmentPerVisitETB.toLocaleString()} ETB
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-indigo-500 block uppercase font-semibold">Contract Balance</span>
-                      <span className="font-mono font-bold text-indigo-900">
+                      <span className="text-[10px] text-clinic-emerald block uppercase font-semibold">Contract Balance</span>
+                      <span className="font-mono font-bold text-clinic-ink">
                         {patientContract.remainingBalanceETB.toLocaleString()} ETB
                       </span>
                     </div>
@@ -1620,7 +1620,7 @@ export default function ReceptionPatientDrawer({
                 <div className="bg-gradient-to-b from-slate-50 to-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs">
                   <div className="flex items-center justify-between border-b border-slate-200/70 pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-xs shadow-2xs">
+                      <div className="w-8 h-8 rounded-xl bg-clinic-forest text-white flex items-center justify-center font-bold text-xs shadow-2xs">
                         <Banknote className="w-4 h-4 text-emerald-400" />
                       </div>
                       <div>
@@ -1655,14 +1655,14 @@ export default function ReceptionPatientDrawer({
                         onClick={() => setCashierMethod('telebirr_manual')}
                         className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-1 cursor-pointer ${
                           cashierMethod === 'telebirr_manual'
-                            ? 'bg-sky-50 border-sky-400 ring-2 ring-sky-300 shadow-2xs'
+                            ? 'bg-clinic-wash border-clinic-emerald/50 ring-2 ring-clinic-emerald/30 shadow-2xs'
                             : 'bg-white border-slate-200 hover:border-slate-300'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <Smartphone className="w-4 h-4 text-sky-600" />
+                          <Smartphone className="w-4 h-4 text-clinic-emerald" />
                           {cashierMethod === 'telebirr_manual' && (
-                            <span className="w-2 h-2 rounded-full bg-sky-600 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-clinic-lime ring-1 ring-clinic-forest/30 animate-pulse" />
                           )}
                         </div>
                         <div>
@@ -1677,14 +1677,14 @@ export default function ReceptionPatientDrawer({
                         onClick={() => setCashierMethod('cbe_manual')}
                         className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-1 cursor-pointer ${
                           cashierMethod === 'cbe_manual'
-                            ? 'bg-purple-50 border-purple-400 ring-2 ring-purple-300 shadow-2xs'
+                            ? 'bg-clinic-wash border-clinic-emerald/50 ring-2 ring-clinic-emerald/30 shadow-2xs'
                             : 'bg-white border-slate-200 hover:border-slate-300'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <CreditCard className="w-4 h-4 text-purple-600" />
+                          <CreditCard className="w-4 h-4 text-clinic-emerald" />
                           {cashierMethod === 'cbe_manual' && (
-                            <span className="w-2 h-2 rounded-full bg-purple-600 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-clinic-lime ring-1 ring-clinic-forest/30 animate-pulse" />
                           )}
                         </div>
                         <div>
@@ -1704,9 +1704,9 @@ export default function ReceptionPatientDrawer({
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <Coins className="w-4 h-4 text-emerald-600" />
+                          <Coins className="w-4 h-4 text-clinic-emerald" />
                           {cashierMethod === 'cash' && (
-                            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-clinic-emerald animate-pulse" />
                           )}
                         </div>
                         <div>
@@ -1721,14 +1721,14 @@ export default function ReceptionPatientDrawer({
                         onClick={() => setCashierMethod('chapa_online')}
                         className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-1 cursor-pointer ${
                           cashierMethod === 'chapa_online'
-                            ? 'bg-blue-50 border-blue-400 ring-2 ring-blue-300 shadow-2xs'
+                            ? 'bg-clinic-wash border-clinic-emerald/50 ring-2 ring-clinic-emerald/30 shadow-2xs'
                             : 'bg-white border-slate-200 hover:border-slate-300'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <Globe className="w-4 h-4 text-blue-600" />
+                          <Globe className="w-4 h-4 text-clinic-emerald" />
                           {cashierMethod === 'chapa_online' && (
-                            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-clinic-lime ring-1 ring-clinic-forest/30 animate-pulse" />
                           )}
                         </div>
                         <div>
@@ -1759,7 +1759,7 @@ export default function ReceptionPatientDrawer({
                             setCashierAmount(e.target.value);
                             if (cashierMethod === 'cash') setCashTendered(e.target.value);
                           }}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-bold bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 pl-8 shadow-2xs"
+                          className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-bold bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-clinic-forest pl-8 shadow-2xs"
                           placeholder="Amount in ETB"
                         />
                         <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold font-mono">
@@ -1802,7 +1802,7 @@ export default function ReceptionPatientDrawer({
                           <label className="text-[10px] font-bold text-slate-600 uppercase">
                             Cash Received from Patient (ETB)
                           </label>
-                          <span className="text-[10px] text-emerald-700 font-bold font-mono">
+                          <span className="text-[10px] text-clinic-emerald font-bold font-mono">
                             Change: {Math.max(0, (parseFloat(cashTendered) || 0) - (parseFloat(cashierAmount) || 0)).toLocaleString()} ETB
                           </span>
                         </div>
@@ -1851,17 +1851,17 @@ export default function ReceptionPatientDrawer({
                         </div>
                       </div>
                     ) : cashierMethod === 'chapa_online' ? (
-                      <div className="space-y-2 bg-blue-50/80 border border-blue-200 rounded-xl p-3">
+                      <div className="space-y-2 bg-clinic-wash/80 border border-clinic-forest/20 rounded-xl p-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-900 flex items-center gap-1">
-                            <Globe className="w-3.5 h-3.5 text-blue-600" />
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-clinic-ink flex items-center gap-1">
+                            <Globe className="w-3.5 h-3.5 text-clinic-emerald" />
                             <span>Chapa Link</span>
                           </span>
-                          <span className="text-[10px] font-mono font-bold text-blue-700 bg-white px-2 py-0.5 rounded border border-blue-200">
+                          <span className="text-[10px] font-mono font-bold text-clinic-forest bg-white px-2 py-0.5 rounded border border-clinic-forest/20">
                             {apt.patientPhone || '+251 9...'}
                           </span>
                         </div>
-                        <p className="text-[11px] text-blue-800 leading-snug">
+                        <p className="text-[11px] text-clinic-forest leading-snug">
                           Chapa will be used so that the patient can complete payment directly on their phone using Telebirr, CBE Birr, Awash, or cards.
                         </p>
                         <div className="flex items-center gap-2 pt-1 flex-wrap">
@@ -1869,7 +1869,7 @@ export default function ReceptionPatientDrawer({
                             href={`https://checkout.chapa.co/pay/sinna-bds-${apt.id}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-2xs transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-colors"
                           >
                             <span>Open Chapa Link</span>
                             <ExternalLink className="w-3 h-3" />
@@ -1882,7 +1882,7 @@ export default function ReceptionPatientDrawer({
                                 `Chapa payment link sent via SMS to ${apt.patientPhone}.`
                               );
                             }}
-                            className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 transition-colors"
+                            className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-clinic-wash text-clinic-forest border border-clinic-forest/20 transition-colors"
                           >
                             Send SMS to Phone
                           </button>
@@ -1898,7 +1898,7 @@ export default function ReceptionPatientDrawer({
                           value={paymentRefCode}
                           onChange={(e) => setPaymentRefCode(e.target.value)}
                           placeholder={cashierMethod === 'telebirr_manual' ? 'e.g. TB9482103' : 'e.g. CBE-849102'}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs"
+                          className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-clinic-forest shadow-2xs"
                         />
                         <p className="text-[10px] text-slate-400">
                           Leave blank to auto-generate MoR electronic verification code.
@@ -1911,10 +1911,10 @@ export default function ReceptionPatientDrawer({
                   {cashierMethod === 'cash' && (parseFloat(cashTendered) || 0) > (parseFloat(cashierAmount) || 0) && (
                     <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between text-xs font-bold text-emerald-900 shadow-2xs animate-fade-in">
                       <div className="flex items-center gap-2">
-                        <Coins className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <Coins className="w-4 h-4 text-clinic-emerald shrink-0" />
                         <span>Return Change to Patient:</span>
                       </div>
-                      <span className="font-mono text-sm font-extrabold text-emerald-700">
+                      <span className="font-mono text-sm font-extrabold text-clinic-emerald">
                         {((parseFloat(cashTendered) || 0) - (parseFloat(cashierAmount) || 0)).toLocaleString()} ETB
                       </span>
                     </div>
@@ -1929,7 +1929,7 @@ export default function ReceptionPatientDrawer({
                       className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold shadow-card transition-all flex items-center justify-center gap-2 ${
                         isOwner
                           ? 'bg-slate-300 text-slate-500 cursor-not-allowed opacity-60'
-                          : 'bg-slate-900 hover:bg-slate-800 text-white active:scale-98 cursor-pointer'
+                          : 'bg-clinic-forest hover:bg-clinic-forestHover text-white active:scale-98 cursor-pointer'
                       }`}
                       title={isOwner ? 'Owner audit mode: Cashier settlements restricted to Reception' : 'Record payment and release receipt'}
                     >
@@ -1952,7 +1952,7 @@ export default function ReceptionPatientDrawer({
                 <div className="bg-emerald-50/70 border border-emerald-200/90 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-2xs animate-fade-in">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
+                      <div className="w-10 h-10 rounded-2xl bg-clinic-emerald text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
                         <CheckCircle2 className="w-5 h-5 text-white" />
                       </div>
                       <div className="min-w-0">
@@ -1979,7 +1979,7 @@ export default function ReceptionPatientDrawer({
                         className="py-2 px-3 bg-white hover:bg-emerald-50 text-emerald-900 font-bold rounded-xl text-xs border border-emerald-300 transition-colors shadow-2xs flex items-center gap-1.5 active:scale-98 cursor-pointer"
                         title="Print 80mm thermal receipt"
                       >
-                        <Printer className="w-3.5 h-3.5 text-emerald-600" />
+                        <Printer className="w-3.5 h-3.5 text-clinic-emerald" />
                         <span>Print MoR Receipt</span>
                       </button>
 
@@ -2016,7 +2016,7 @@ export default function ReceptionPatientDrawer({
               {/* Transactions Ledger */}
               <div className="bg-white border border-slate-200/90 rounded-2xl p-4 space-y-3">
                 <h4 className="font-bold text-xs text-slate-900 flex items-center gap-1.5">
-                  <Banknote className="w-3.5 h-3.5 text-emerald-600" />
+                  <Banknote className="w-3.5 h-3.5 text-clinic-emerald" />
                   <span>Payment Receipts &amp; MoR Fiscal Ledger</span>
                   <span className="text-slate-400 font-normal font-amharic">(የክፍያ ደረሰኞች)</span>
                 </h4>
@@ -2037,7 +2037,7 @@ export default function ReceptionPatientDrawer({
                         </div>
                         <div className="flex items-center gap-2">
                           <div className="text-right">
-                            <span className="font-mono font-bold text-xs text-emerald-600 block">
+                            <span className="font-mono font-bold text-xs text-clinic-emerald block">
                               +{tx.amountETB.toLocaleString()} ETB
                             </span>
                             <span className="text-[10px] font-medium text-slate-500 uppercase">
@@ -2059,7 +2059,7 @@ export default function ReceptionPatientDrawer({
                                 setSelectedReceiptTx(tx);
                                 setReceiptModalOpen(true);
                               }}
-                              className="p-1.5 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg transition-colors border border-blue-200/80 bg-white shadow-2xs"
+                              className="p-1.5 text-clinic-emerald hover:text-clinic-forest hover:bg-clinic-wash rounded-lg transition-colors border border-clinic-forest/20 bg-white shadow-2xs"
                               title="View official fiscal receipt preview"
                             >
                               <Receipt className="w-3.5 h-3.5" />
@@ -2082,7 +2082,7 @@ export default function ReceptionPatientDrawer({
               <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-3.5">
                 <div className="flex items-center justify-between">
                   <h3 className="text-[11px] font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-blue-600" />
+                    <User className="w-3.5 h-3.5 text-clinic-emerald" />
                     <span>Patient Profile &amp; Demographics</span>
                   </h3>
                   <span className="text-[10px] text-slate-400 font-medium">Front Desk Master Record</span>
@@ -2097,7 +2097,7 @@ export default function ReceptionPatientDrawer({
                       type="text"
                       value={patientName}
                       onChange={(e) => setPatientName(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest transition-all font-medium"
                       placeholder="e.g. Abebe Kebede"
                       required
                     />
@@ -2111,7 +2111,7 @@ export default function ReceptionPatientDrawer({
                       type="text"
                       value={nameAmharic}
                       onChange={(e) => setNameAmharic(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-amharic"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest transition-all font-amharic"
                       placeholder="e.g. አበበ ከበደ"
                     />
                   </div>
@@ -2124,7 +2124,7 @@ export default function ReceptionPatientDrawer({
                       type="text"
                       value={patientPhone}
                       onChange={(e) => setPatientPhone(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest transition-all font-medium"
                       placeholder="+251 91 122 3344"
                       required
                     />
@@ -2141,7 +2141,7 @@ export default function ReceptionPatientDrawer({
                         max="115"
                         value={age}
                         onChange={(e) => setAge(parseInt(e.target.value, 10) || 1)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest transition-all font-medium"
                       />
                     </div>
                     <div>
@@ -2151,7 +2151,7 @@ export default function ReceptionPatientDrawer({
                       <select
                         value={gender}
                         onChange={(e) => setGender(e.target.value as 'Female' | 'Male')}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest transition-all font-medium"
                       >
                         <option value="Female">Female</option>
                         <option value="Male">Male</option>
@@ -2171,21 +2171,21 @@ export default function ReceptionPatientDrawer({
                       value={emergencyName}
                       onChange={(e) => setEmergencyName(e.target.value)}
                       placeholder="Contact Name"
-                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                     />
                     <input
                       type="text"
                       value={emergencyRelation}
                       onChange={(e) => setEmergencyRelation(e.target.value)}
                       placeholder="Relationship (e.g. Spouse)"
-                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                     />
                     <input
                       type="text"
                       value={emergencyPhone}
                       onChange={(e) => setEmergencyPhone(e.target.value)}
                       placeholder="+251 9... Phone"
-                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-mono bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-mono bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                     />
                   </div>
                 </div>
@@ -2229,7 +2229,7 @@ export default function ReceptionPatientDrawer({
             className={`py-2.5 px-5 rounded-xl text-xs font-semibold transition-all shadow-xs flex items-center justify-center gap-1.5 ${
               isOwner
                 ? 'bg-slate-300 text-slate-500 cursor-not-allowed opacity-60'
-                : 'bg-slate-900 hover:bg-slate-800 text-white'
+                : 'bg-clinic-forest hover:bg-clinic-forestHover text-white'
             }`}
             title={isOwner ? 'Owner audit mode: Record modifications restricted' : 'Save & Update Record'}
           >

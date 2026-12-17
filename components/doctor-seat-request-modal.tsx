@@ -66,14 +66,14 @@ export default function DoctorSeatRequestModal() {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs animate-fade-in font-sans">
       <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-scale-up">
         {/* Top Accent Header */}
-        <div className="p-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white flex items-center justify-between">
+        <div className="p-4 bg-gradient-to-r from-clinic-forest via-clinic-forest to-clinic-forestHover text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white shrink-0">
               <Bell className="w-4 h-4 animate-bounce" />
             </div>
             <div>
               <h3 className="font-bold text-sm tracking-tight">Patient Seating Request</h3>
-              <p className="text-[10px] text-blue-100 font-mono">{clinic.name} Operatory Dispatch</p>
+              <p className="text-[10px] text-clinic-lime font-mono">{clinic.name} Operatory Dispatch</p>
             </div>
           </div>
 
@@ -92,7 +92,7 @@ export default function DoctorSeatRequestModal() {
                   {request.patientName}
                 </h4>
               </div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-clinic-wash text-clinic-forest border border-clinic-forest/20 shrink-0">
                 <Armchair className="w-3.5 h-3.5" />
                 <span>Chair {request.chairNumber}</span>
               </span>
@@ -110,8 +110,8 @@ export default function DoctorSeatRequestModal() {
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-blue-50/70 border border-blue-200/80 text-blue-950 text-xs flex items-start gap-2.5">
-            <Stethoscope className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+          <div className="p-3 rounded-2xl bg-clinic-wash/70 border border-clinic-forest/20 text-clinic-ink text-xs flex items-start gap-2.5">
+            <Stethoscope className="w-4 h-4 text-clinic-emerald shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               Reception is ready to send <span className="font-bold">{request.patientName}</span> into{' '}
               <span className="font-bold">Chair {request.chairNumber}</span> for{' '}
@@ -134,7 +134,7 @@ export default function DoctorSeatRequestModal() {
           <button
             type="button"
             onClick={handleAccept}
-            className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition-all shadow-xs flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-clinic-forest hover:bg-clinic-forestHover transition-all shadow-xs flex items-center justify-center gap-1.5"
           >
             <Check className="w-4 h-4" />
             <span>Accept & Seat</span>

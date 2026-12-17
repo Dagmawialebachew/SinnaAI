@@ -232,7 +232,7 @@ export function AppShell({ children }: AppShellProps) {
             icon: Bell,
             active: pathname === '/recalls',
             badge: '4 due',
-            badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
+            badgeColor: 'bg-clinic-lime/25 text-clinic-forest border-clinic-forest/20',
           },
         ],
       },
@@ -262,14 +262,14 @@ export function AppShell({ children }: AppShellProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-100">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-clinic-lime selection:text-clinic-forest">
       <div className="flex-1 flex min-h-0">
         {/* 2. ORGANIZED LEFT SIDEBAR */}
         <aside className="hidden lg:flex lg:flex-col w-60 bg-white border-r border-slate-200/90 shrink-0 sticky top-0 h-screen z-30">
           {/* Logo Header */}
           <div className="px-4 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-clinic-forest text-clinic-lime flex items-center justify-center shadow-xs shrink-0">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 2C7.5 2 4 4.5 4 8c0 3.5 1.5 6 3 9 1 2 2 5 5 5s4-3 5-5c1.5-3 3-5.5 3-9 0-3.5-3.5-6-8-6z" />
                 </svg>
@@ -282,10 +282,10 @@ export function AppShell({ children }: AppShellProps) {
             {/* Role Badge */}
             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider whitespace-nowrap shrink-0 ${
               isDoctor
-                ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                ? 'bg-clinic-wash text-clinic-forest border border-clinic-forest/20'
                 : isOwner
-                ? 'bg-slate-900 text-white'
-                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                ? 'bg-clinic-forest text-white'
+                : 'bg-emerald-50 text-clinic-emerald border border-emerald-200'
             }`}>
               {isDoctor ? 'Doctor' : isOwner ? 'Owner' : 'Reception'}
             </span>
@@ -308,14 +308,14 @@ export function AppShell({ children }: AppShellProps) {
                       href={item.href}
                       className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                         item.active
-                          ? 'bg-blue-50 text-blue-700 shadow-2xs'
+                          ? 'bg-clinic-forest text-white shadow-2xs'
                           : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Icon
                           className={`w-4 h-4 shrink-0 ${
-                            item.active ? 'text-blue-600' : 'text-slate-400'
+                            item.active ? 'text-clinic-lime' : 'text-slate-400'
                           }`}
                         />
                         <span className="truncate">{item.name}</span>
@@ -340,10 +340,10 @@ export function AppShell({ children }: AppShellProps) {
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className={`w-8 h-8 rounded-full border flex items-center justify-center font-bold text-xs shrink-0 ${
                   isDoctor
-                    ? 'bg-blue-50 border-blue-200 text-blue-700'
+                    ? 'bg-clinic-wash border-clinic-forest/20 text-clinic-forest'
                     : isOwner
-                    ? 'bg-slate-900 border-slate-700 text-white'
-                    : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    ? 'bg-clinic-forest border-slate-700 text-white'
+                    : 'bg-emerald-50 border-emerald-200 text-clinic-emerald'
                 }`}>
                   {isDoctor ? 'SD' : isOwner ? 'DT' : 'HT'}
                 </div>
@@ -403,7 +403,7 @@ export function AppShell({ children }: AppShellProps) {
                 onClick={() => sinnaStore.switchRole('reception')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                   !isDoctor && !isOwner
-                    ? 'bg-white text-emerald-700 shadow-2xs font-bold border border-emerald-200/80'
+                    ? 'bg-white text-clinic-emerald shadow-2xs font-bold border border-emerald-200/80'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                 }`}
               >
@@ -416,11 +416,11 @@ export function AppShell({ children }: AppShellProps) {
                 onClick={() => sinnaStore.switchRole('doctor')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                   isDoctor
-                    ? 'bg-white text-blue-700 shadow-2xs font-bold border border-blue-200/80'
+                    ? 'bg-white text-clinic-forest shadow-2xs font-bold border border-clinic-forest/20'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                 }`}
               >
-                <span className={`w-2 h-2 rounded-full shrink-0 ${isDoctor ? 'bg-blue-600' : 'bg-slate-300'}`} />
+                <span className={`w-2 h-2 rounded-full shrink-0 ${isDoctor ? 'bg-clinic-forest' : 'bg-slate-300'}`} />
                 <span>Doctor</span>
               </button>
 
@@ -429,7 +429,7 @@ export function AppShell({ children }: AppShellProps) {
                 onClick={() => sinnaStore.switchRole('admin')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                   isOwner
-                    ? 'bg-slate-900 text-white shadow-2xs font-bold'
+                    ? 'bg-clinic-forest text-white shadow-2xs font-bold'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                 }`}
               >
@@ -463,9 +463,9 @@ export function AppShell({ children }: AppShellProps) {
                 onClick={() => {
                   sinnaStore.resetToToday();
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200/80 shadow-2xs group whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:text-clinic-forest hover:bg-slate-100 rounded-lg transition-colors border border-slate-200/80 shadow-2xs group whitespace-nowrap"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-slate-500 group-hover:text-blue-600 group-hover:-rotate-90 transition-transform duration-300 shrink-0" />
+                <RotateCcw className="w-3.5 h-3.5 text-slate-500 group-hover:text-clinic-forest group-hover:-rotate-90 transition-transform duration-300 shrink-0" />
                 <span>Reset</span>
               </button>
 
@@ -498,7 +498,7 @@ export function AppShell({ children }: AppShellProps) {
           <div className="fixed inset-y-0 left-0 w-72 bg-white shadow-xl flex flex-col z-10">
             <div className="p-4 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+                <div className="w-7 h-7 rounded-lg bg-clinic-forest text-clinic-lime flex items-center justify-center">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2C7.5 2 4 4.5 4 8c0 3.5 1.5 6 3 9 1 2 2 5 5 5s4-3 5-5c1.5-3 3-5.5 3-9 0-3.5-3.5-6-8-6z" />
                   </svg>
@@ -526,7 +526,7 @@ export function AppShell({ children }: AppShellProps) {
                   }}
                   className={`py-1.5 px-2 rounded-lg text-xs font-semibold text-center border ${
                     !isDoctor && !isOwner
-                      ? 'bg-white text-emerald-700 border-emerald-300 shadow-2xs font-bold'
+                      ? 'bg-white text-clinic-emerald border-emerald-300 shadow-2xs font-bold'
                       : 'bg-white/60 text-slate-600 border-slate-200'
                   }`}
                 >
@@ -540,7 +540,7 @@ export function AppShell({ children }: AppShellProps) {
                   }}
                   className={`py-1.5 px-2 rounded-lg text-xs font-semibold text-center border ${
                     isDoctor
-                      ? 'bg-white text-blue-700 border-blue-300 shadow-2xs font-bold'
+                      ? 'bg-white text-clinic-forest border-clinic-emerald/30 shadow-2xs font-bold'
                       : 'bg-white/60 text-slate-600 border-slate-200'
                   }`}
                 >
@@ -554,7 +554,7 @@ export function AppShell({ children }: AppShellProps) {
                   }}
                   className={`py-1.5 px-2 rounded-lg text-xs font-semibold text-center border ${
                     isOwner
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-2xs font-bold'
+                      ? 'bg-clinic-forest text-white border-slate-900 shadow-2xs font-bold'
                       : 'bg-white/60 text-slate-600 border-slate-200'
                   }`}
                 >
@@ -581,12 +581,12 @@ export function AppShell({ children }: AppShellProps) {
                         onClick={() => setMobileMenuOpen(false)}
                         className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold ${
                           item.active
-                            ? 'bg-blue-50 text-blue-700'
+                            ? 'bg-clinic-forest text-white'
                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
-                          <Icon className={`w-4 h-4 ${item.active ? 'text-blue-600' : 'text-slate-400'}`} />
+                          <Icon className={`w-4 h-4 ${item.active ? 'text-clinic-lime' : 'text-slate-400'}`} />
                           <span>{item.name}</span>
                         </div>
                         {item.badge && (
@@ -646,7 +646,7 @@ export function AppShell({ children }: AppShellProps) {
 
       {/* Reception Floating Status Pill when waiting for Doctor Chair Confirmation */}
       {!isDoctor && store.pendingSeatingRequest?.status === 'pending' && (
-        <div className="fixed bottom-20 right-6 z-40 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700/80 flex items-center gap-3 animate-fade-in font-sans">
+        <div className="fixed bottom-20 right-6 z-40 bg-clinic-forest text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700/80 flex items-center gap-3 animate-fade-in font-sans">
           <div className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping shrink-0" />
           <div className="text-xs">
             <span className="font-bold">Awaiting {store.pendingSeatingRequest.doctorName}:</span>{' '}

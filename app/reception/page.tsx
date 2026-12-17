@@ -218,7 +218,7 @@ export default function ReceptionDeskPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2 border-b border-slate-200/60">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-            <Users className="w-6 h-6 text-blue-600" />
+            <Users className="w-6 h-6 text-clinic-emerald" />
             Front Desk, Queue & Cashier
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -227,7 +227,7 @@ export default function ReceptionDeskPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-clinic-wash text-clinic-forest border border-clinic-forest/20">
             Total Collected Today: {totalCollectedToday.toLocaleString()} ETB
           </span>
         </div>
@@ -257,7 +257,7 @@ export default function ReceptionDeskPage() {
             <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               In Treatment
             </span>
-            <div className="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+            <div className="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-clinic-emerald">
               <Armchair className="w-3.5 h-3.5" />
             </div>
           </div>
@@ -273,7 +273,7 @@ export default function ReceptionDeskPage() {
             <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               Ready for Checkout
             </span>
-            <div className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
+            <div className="w-7 h-7 rounded-lg bg-clinic-wash border border-clinic-forest/10 flex items-center justify-center text-clinic-emerald">
               <DollarSign className="w-3.5 h-3.5" />
             </div>
           </div>
@@ -373,7 +373,7 @@ export default function ReceptionDeskPage() {
               placeholder="Filter queue by name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest"
             />
           </div>
         </div>
@@ -435,7 +435,7 @@ export default function ReceptionDeskPage() {
                   const borderLeftClass = isCancelled
                     ? 'border-l-rose-500 bg-rose-50/30 hover:bg-rose-50/50'
                     : isInChair
-                    ? 'border-l-blue-600 bg-blue-50/15 hover:bg-blue-50/30'
+                    ? 'border-l-clinic-forest bg-clinic-wash/15 hover:bg-clinic-wash/30'
                     : isWaiting
                     ? 'border-l-amber-500 bg-amber-50/10 hover:bg-amber-50/25'
                     : isPaid
@@ -460,8 +460,8 @@ export default function ReceptionDeskPage() {
                           </span>
                           <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md border ${
                             (apt.chairNumber || 1) === 1
-                              ? 'bg-blue-50 text-blue-700 border-blue-200'
-                              : 'bg-purple-50 text-purple-700 border-purple-200'
+                              ? 'bg-clinic-wash text-clinic-forest border-clinic-forest/20'
+                              : 'bg-clinic-wash text-clinic-forest border-clinic-forest/20'
                           }`}>
                             Chair #{apt.chairNumber || 1}
                           </span>
@@ -479,7 +479,7 @@ export default function ReceptionDeskPage() {
                             {initials}
                           </div>
                           <div>
-                            <p className="font-bold text-slate-900 hover:text-blue-600 transition-colors">
+                            <p className="font-bold text-slate-900 hover:text-clinic-forest transition-colors">
                               {apt.patientName}
                             </p>
                             <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
@@ -504,7 +504,7 @@ export default function ReceptionDeskPage() {
                                 Doctor Busy ({apt.seatingCancelledAt || 'recent'})
                               </span>
                             ) : aptContract && (
-                              <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-mono font-bold border border-indigo-200">
+                              <span className="px-1.5 py-0.5 rounded bg-clinic-wash text-clinic-forest text-[10px] font-mono font-bold border border-clinic-forest/20">
                                 M{aptContract.completedVisitsCount}/{aptContract.estimatedVisits}
                               </span>
                             )}
@@ -517,7 +517,7 @@ export default function ReceptionDeskPage() {
                         <div className="flex flex-col gap-1 items-start">
                           {isPaidReturning ? (
                             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 shadow-2xs">
-                              <Check className="w-3 h-3 text-emerald-600" />
+                              <Check className="w-3 h-3 text-clinic-emerald" />
                               Paid · Return to {apt.treatmentSession?.originalDoctorName || apt.doctorName}
                             </span>
                           ) : isWaitingPaymentHold ? (
@@ -527,7 +527,7 @@ export default function ReceptionDeskPage() {
                             </span>
                           ) : isPaid ? (
                             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 shadow-2xs">
-                              <Check className="w-3 h-3 text-emerald-600" />
+                              <Check className="w-3 h-3 text-clinic-emerald" />
                               Paid &amp; Settled
                             </span>
                           ) : isDone ? (
@@ -543,8 +543,8 @@ export default function ReceptionDeskPage() {
                               )}
                             </span>
                           ) : isInChair ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200 shadow-2xs">
-                              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-clinic-wash text-clinic-forest text-xs font-semibold border border-clinic-forest/20 shadow-2xs">
+                              <span className="w-1.5 h-1.5 rounded-full bg-clinic-lime ring-1 ring-clinic-forest/30 animate-pulse" />
                               In Chair #{apt.chairNumber || 1}
                             </span>
                           ) : isWaiting ? (
@@ -577,7 +577,7 @@ export default function ReceptionDeskPage() {
                             <button
                               type="button"
                               onClick={() => handleCheckIn(apt.id)}
-                              className="px-3 py-1.5 text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 rounded-xl transition-all shadow-2xs active:scale-98"
+                              className="px-3 py-1.5 text-xs font-semibold bg-clinic-forest text-white hover:bg-clinic-forestHover rounded-xl transition-all shadow-2xs active:scale-98"
                             >
                               Check In
                             </button>
@@ -590,7 +590,7 @@ export default function ReceptionDeskPage() {
                               className={`px-3 py-1.5 text-xs font-bold rounded-xl shadow-2xs transition-all active:scale-98 ${
                                 isCancelled
                                   ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                                  : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                                  : 'bg-clinic-emerald hover:bg-clinic-forestHover text-white'
                               }`}
                             >
                               {isCancelled ? 'Re-Seat in Chair →' : 'Seat in Chair →'}
@@ -600,9 +600,9 @@ export default function ReceptionDeskPage() {
                           {isInChair && (
                             <Link
                               href="/doctor"
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 rounded-xl shadow-2xs transition-all"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-white border border-clinic-forest/20 text-clinic-forest hover:bg-clinic-wash rounded-xl shadow-2xs transition-all"
                             >
-                              <Stethoscope className="w-3.5 h-3.5 text-blue-600" />
+                              <Stethoscope className="w-3.5 h-3.5 text-clinic-emerald" />
                               <span>Clinical Chart</span>
                             </Link>
                           )}
@@ -611,7 +611,7 @@ export default function ReceptionDeskPage() {
                             <button
                               type="button"
                               onClick={() => sinnaStore.resumeTreatmentSession(apt.id)}
-                              className="px-3 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-2xs transition-all active:scale-98"
+                              className="px-3 py-1.5 text-xs font-bold bg-clinic-emerald hover:bg-clinic-forestHover text-white rounded-xl shadow-2xs transition-all active:scale-98"
                             >
                               Return to Doctor →
                             </button>
@@ -689,28 +689,28 @@ export default function ReceptionDeskPage() {
 
             {/* Bill Summary */}
             {checkoutContract ? (
-              <div className="bg-indigo-50/60 rounded-xl p-4 border border-indigo-200/90 mb-4 space-y-3 text-xs">
+              <div className="bg-clinic-wash/60 rounded-xl p-4 border border-clinic-forest/20 mb-4 space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-300">
+                  <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-clinic-lime/25 text-clinic-forest border border-clinic-emerald/30">
                     {checkoutContract.id}
                   </span>
-                  <span className="text-[11px] font-semibold text-indigo-900">
+                  <span className="text-[11px] font-semibold text-clinic-ink">
                     Visit {checkoutContract.completedVisitsCount} of {checkoutContract.estimatedVisits} ({checkoutContract.intervalWeeks}-wk interval)
                   </span>
                 </div>
 
                 <div>
                   <h4 className="font-semibold text-slate-900 text-xs">{checkoutContract.title}</h4>
-                  <div className="grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-indigo-100 text-center font-mono">
-                    <div className="bg-white/90 p-1.5 rounded-lg border border-indigo-100">
+                  <div className="grid grid-cols-3 gap-2 mt-2 pt-2 border-t border-clinic-forest/10 text-center font-mono">
+                    <div className="bg-white/90 p-1.5 rounded-lg border border-clinic-forest/10">
                       <p className="text-[10px] text-slate-500 font-sans">Total Plan</p>
                       <p className="font-bold text-slate-900">{checkoutContract.totalContractETB.toLocaleString()} ETB</p>
                     </div>
-                    <div className="bg-white/90 p-1.5 rounded-lg border border-indigo-100">
+                    <div className="bg-white/90 p-1.5 rounded-lg border border-clinic-forest/10">
                       <p className="text-[10px] text-slate-500 font-sans">Collected</p>
-                      <p className="font-bold text-emerald-700">{checkoutContract.totalCollectedETB.toLocaleString()} ETB</p>
+                      <p className="font-bold text-clinic-emerald">{checkoutContract.totalCollectedETB.toLocaleString()} ETB</p>
                     </div>
-                    <div className="bg-white/90 p-1.5 rounded-lg border border-indigo-100">
+                    <div className="bg-white/90 p-1.5 rounded-lg border border-clinic-forest/10">
                       <p className="text-[10px] text-slate-500 font-sans">Remaining</p>
                       <p className="font-bold text-amber-700">{checkoutContract.remainingBalanceETB.toLocaleString()} ETB</p>
                     </div>
@@ -722,7 +722,7 @@ export default function ReceptionDeskPage() {
                   <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-between text-emerald-800">
                     <div>
                       <p className="font-bold text-[11px]">Prepaid Reserve Available:</p>
-                      <p className="text-[10px] text-emerald-700">
+                      <p className="text-[10px] text-clinic-emerald">
                         {checkoutContract.prepaidCreditETB >= checkoutContract.installmentPerVisitETB
                           ? "Sufficient to cover today's visit in full (0 ETB out-of-pocket required)."
                           : "Partial reserve will offset upcoming balance."}
@@ -735,10 +735,10 @@ export default function ReceptionDeskPage() {
                 )}
 
                 {/* Settlement Amount Controls */}
-                <div className="space-y-2 pt-1 border-t border-indigo-200">
+                <div className="space-y-2 pt-1 border-t border-clinic-forest/20">
                   <div className="flex items-center justify-between text-slate-700 font-semibold">
                     <span>Payment Selection:</span>
-                    <span className="text-[11px] text-indigo-700 font-mono">
+                    <span className="text-[11px] text-clinic-forest font-mono">
                       Standard: {checkoutContract.installmentPerVisitETB.toLocaleString()} ETB
                     </span>
                   </div>
@@ -760,8 +760,8 @@ export default function ReceptionDeskPage() {
                         (checkoutContract.prepaidCreditETB >= checkoutContract.installmentPerVisitETB
                           ? '0'
                           : checkoutContract.installmentPerVisitETB.toString())
-                          ? 'border-indigo-600 bg-white font-bold text-indigo-900 shadow-2xs'
-                          : 'border-indigo-200 bg-white/60 text-slate-700 hover:bg-white'
+                          ? 'border-clinic-forest bg-white font-bold text-clinic-ink shadow-2xs'
+                          : 'border-clinic-forest/20 bg-white/60 text-slate-700 hover:bg-white'
                       }`}
                     >
                       <p className="text-[10px] text-slate-500 font-sans">Visit Installment</p>
@@ -772,7 +772,7 @@ export default function ReceptionDeskPage() {
                       </p>
                     </button>
 
-                    <div className="p-2 rounded-lg border border-indigo-200 bg-white/60">
+                    <div className="p-2 rounded-lg border border-clinic-forest/20 bg-white/60">
                       <p className="text-[10px] text-slate-500 font-sans">Custom / Advance ETB</p>
                       <input
                         type="number"
@@ -782,13 +782,13 @@ export default function ReceptionDeskPage() {
                           setContractCustomAmount(e.target.value);
                           setCashTendered(e.target.value);
                         }}
-                        className="w-full mt-0.5 px-2 py-0.5 text-xs font-mono border border-slate-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500 text-right"
+                        className="w-full mt-0.5 px-2 py-0.5 text-xs font-mono border border-slate-300 rounded focus:outline-none focus:ring-1 focus:ring-clinic-forest text-right"
                       />
                     </div>
                   </div>
 
                   {parseFloat(contractCustomAmount) > checkoutContract.installmentPerVisitETB && (
-                    <div className="p-2 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-[11px] flex items-center justify-between">
+                    <div className="p-2 rounded-lg bg-clinic-wash border border-clinic-forest/20 text-clinic-forest text-[11px] flex items-center justify-between">
                       <span>Advance Overpayment Credit:</span>
                       <span className="font-mono font-bold">
                         +{(parseFloat(contractCustomAmount) - checkoutContract.installmentPerVisitETB).toLocaleString()} ETB Reserve
@@ -798,7 +798,7 @@ export default function ReceptionDeskPage() {
 
                   <div className="flex items-center justify-between pt-1 font-bold text-slate-900 text-sm">
                     <span>Pay Today:</span>
-                    <span className="text-base text-indigo-700 font-extrabold font-mono">
+                    <span className="text-base text-clinic-forest font-extrabold font-mono">
                       {dueAmount.toLocaleString()} ETB
                     </span>
                   </div>
@@ -811,14 +811,14 @@ export default function ReceptionDeskPage() {
                   <span>{checkoutApt.totalDueETB.toLocaleString()} ETB</span>
                 </div>
                 {checkoutApt.depositPaidETB > 0 && (
-                  <div className="flex items-center justify-between text-emerald-600">
+                  <div className="flex items-center justify-between text-clinic-emerald">
                     <span>Deposit Paid Earlier:</span>
                     <span>- {checkoutApt.depositPaidETB.toLocaleString()} ETB</span>
                   </div>
                 )}
                 <div className="border-t border-slate-200 pt-2 mt-2 flex items-center justify-between font-bold text-slate-900 text-sm">
                   <span>Amount Due:</span>
-                  <span className="text-base text-blue-700 font-extrabold">
+                  <span className="text-base text-clinic-forest font-extrabold">
                     {dueAmount.toLocaleString()} ETB
                   </span>
                 </div>
@@ -852,11 +852,11 @@ export default function ReceptionDeskPage() {
                   onClick={() => setPaymentMethod('telebirr_manual')}
                   className={`p-3.5 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all text-center ${
                     paymentMethod === 'telebirr_manual'
-                      ? 'border-blue-600 bg-blue-50/70 text-blue-700 font-bold shadow-2xs'
+                      ? 'border-clinic-forest bg-clinic-wash/70 text-clinic-forest font-bold shadow-2xs'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+                  <div className="w-8 h-8 rounded-lg bg-clinic-wash flex items-center justify-center text-clinic-emerald">
                     <Smartphone className="w-4 h-4" />
                   </div>
                   <span className="text-xs">Telebirr QR</span>
@@ -867,11 +867,11 @@ export default function ReceptionDeskPage() {
                   onClick={() => setPaymentMethod('cbe_manual')}
                   className={`p-3.5 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all text-center ${
                     paymentMethod === 'cbe_manual'
-                      ? 'border-purple-600 bg-purple-50/70 text-purple-700 font-bold shadow-2xs'
+                      ? 'border-clinic-forest bg-clinic-wash/70 text-clinic-forest font-bold shadow-2xs'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center text-purple-600">
+                  <div className="w-8 h-8 rounded-lg bg-clinic-wash flex items-center justify-center text-clinic-emerald">
                     <Building2 className="w-4 h-4" />
                   </div>
                   <span className="text-xs">CBE Birr</span>
@@ -888,11 +888,11 @@ export default function ReceptionDeskPage() {
                       placeholder={dueAmount.toString()}
                       value={cashTendered}
                       onChange={(e) => setCashTendered(e.target.value)}
-                      className="w-28 px-2 py-1 text-right text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"
+                      className="w-28 px-2 py-1 text-right text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-clinic-forest font-mono"
                     />
                   </div>
                   {cashGivenNum > dueAmount && (
-                    <div className="flex items-center justify-between text-emerald-700 font-bold border-t border-slate-200 pt-1.5">
+                    <div className="flex items-center justify-between text-clinic-emerald font-bold border-t border-slate-200 pt-1.5">
                       <span>Change to Return:</span>
                       <span className="font-mono">{changeDue.toLocaleString()} ETB</span>
                     </div>
@@ -902,11 +902,11 @@ export default function ReceptionDeskPage() {
 
               {/* Telebirr QR Preview */}
               {paymentMethod === 'telebirr_manual' && (
-                <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-200 text-center space-y-1.5">
-                  <div className="w-24 h-24 bg-white rounded-lg border border-blue-200 mx-auto flex items-center justify-center text-xs text-slate-400 font-mono">
-                    <QrCode className="w-16 h-16 text-blue-600" />
+                <div className="p-3 bg-clinic-wash/60 rounded-xl border border-clinic-forest/20 text-center space-y-1.5">
+                  <div className="w-24 h-24 bg-white rounded-lg border border-clinic-forest/20 mx-auto flex items-center justify-center text-xs text-slate-400 font-mono">
+                    <QrCode className="w-16 h-16 text-clinic-emerald" />
                   </div>
-                  <p className="text-xs font-semibold text-blue-900">
+                  <p className="text-xs font-semibold text-clinic-ink">
                     {clinic.name} Telebirr: #{clinic.telebirrMerchant || clinic.phone}
                   </p>
                   <p className="text-[11px] text-slate-500">
@@ -917,8 +917,8 @@ export default function ReceptionDeskPage() {
 
               {/* CBE Birr Account */}
               {paymentMethod === 'cbe_manual' && (
-                <div className="p-3 bg-purple-50/60 rounded-xl border border-purple-200 text-xs space-y-1">
-                  <p className="font-semibold text-purple-900">
+                <div className="p-3 bg-clinic-wash/60 rounded-xl border border-clinic-forest/20 text-xs space-y-1">
+                  <p className="font-semibold text-clinic-ink">
                     CBE Account: 1000123456789
                   </p>
                   <p className="text-slate-600">
@@ -932,7 +932,7 @@ export default function ReceptionDeskPage() {
                 <button
                   type="button"
                   onClick={handleSettlePayment}
-                  className="w-full py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 shadow-2xs transition-all flex items-center justify-center gap-2"
+                  className="w-full py-2.5 rounded-xl bg-clinic-forest text-white font-semibold text-sm hover:bg-clinic-forestHover shadow-2xs transition-all flex items-center justify-center gap-2"
                 >
                   <Printer className="w-4 h-4" />
                   <span>

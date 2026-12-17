@@ -30,7 +30,7 @@ export function DoctorSwitcherPill({
 
   return (
     <div className="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 text-xs shadow-2xs">
-      <Stethoscope className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+      <Stethoscope className="w-3.5 h-3.5 text-clinic-emerald shrink-0" />
       <span className="text-[11px] text-slate-400 font-semibold hidden sm:inline">Clinician:</span>
       <select
         aria-label="Active Doctor Profile"
@@ -124,7 +124,7 @@ export function DoctorSessionQueues({
         <div className="bg-emerald-50/80 border border-emerald-300 rounded-2xl p-4 shadow-card space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-clinic-emerald shrink-0" />
               <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-950">
                 Payment Confirmed — Ready to Resume ({readyToResume.length})
               </h3>
@@ -148,7 +148,7 @@ export function DoctorSessionQueues({
                     onClick={() => onOpenPatient && onOpenPatient(apt.id)}
                   >
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-xs text-slate-900 hover:text-blue-600">
+                      <span className="font-bold text-xs text-slate-900 hover:text-clinic-forest">
                         {apt.patientName}
                       </span>
                       <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -170,7 +170,7 @@ export function DoctorSessionQueues({
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 transition-all shadow-2xs ${
                       isOwner
                         ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white active:scale-98'
+                        : 'bg-clinic-emerald hover:bg-clinic-forestHover text-white active:scale-98'
                     }`}
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -233,15 +233,15 @@ export function DoctorSessionQueues({
 
       {/* 3. REFERRED TO THIS DOCTOR */}
       {referredToMe.length > 0 && (
-        <div className="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 shadow-card space-y-2.5">
+        <div className="bg-clinic-wash/70 border border-clinic-forest/20 rounded-2xl p-4 shadow-card space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Send className="w-4 h-4 text-blue-600 shrink-0" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-blue-950">
+              <Send className="w-4 h-4 text-clinic-emerald shrink-0" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-clinic-ink">
                 Specialist Referrals Assigned to {activeDoctorName} ({referredToMe.length})
               </h3>
             </div>
-            <span className="text-[11px] font-medium text-blue-800">
+            <span className="text-[11px] font-medium text-clinic-forest">
               Forwarded with selected treatments &amp; patient chart
             </span>
           </div>
@@ -253,17 +253,17 @@ export function DoctorSessionQueues({
               return (
                 <div
                   key={apt.id}
-                  className="bg-white rounded-xl p-3 border border-blue-200 flex items-center justify-between gap-3 shadow-2xs"
+                  className="bg-white rounded-xl p-3 border border-clinic-forest/20 flex items-center justify-between gap-3 shadow-2xs"
                 >
                   <div
                     className="min-w-0 cursor-pointer"
                     onClick={() => onOpenPatient && onOpenPatient(apt.id)}
                   >
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-xs text-slate-900 hover:text-blue-600">
+                      <span className="font-bold text-xs text-slate-900 hover:text-clinic-forest">
                         {apt.patientName}
                       </span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-clinic-lime/25 text-clinic-forest border border-clinic-forest/20">
                         From {ref?.fromDoctorName || 'Referring Doctor'}
                       </span>
                     </div>
@@ -289,7 +289,7 @@ export function DoctorSessionQueues({
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 transition-all shadow-2xs ${
                       isOwner
                         ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        : 'bg-blue-600 hover:bg-blue-700 text-white active:scale-98'
+                        : 'bg-clinic-forest hover:bg-clinic-forestHover text-white active:scale-98'
                     }`}
                   >
                     <UserCheck className="w-3.5 h-3.5" />

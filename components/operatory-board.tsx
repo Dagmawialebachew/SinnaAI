@@ -38,7 +38,7 @@ export function OperatoryBoard({
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <h3 className="text-sm font-bold text-slate-950 tracking-tight">Operatory Chair Dispatch</h3>
-            <span className="text-[10px] bg-brand-soft text-brand-primary font-bold px-2 py-0.5 rounded-full border border-brand-light">
+            <span className="text-[10px] bg-brand-surface text-brand-primary font-bold px-2 py-0.5 rounded-full border border-clinic-forest/20">
               3 Active Units
             </span>
           </div>
@@ -48,7 +48,7 @@ export function OperatoryBoard({
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200 text-[11px]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-clinic-emerald font-semibold border border-emerald-200 text-[11px]">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             {safeChairs.filter((c) => c.status === 'occupied').length} Chairs in Use
           </span>
@@ -70,7 +70,7 @@ export function OperatoryBoard({
               key={chair.id}
               className={`rounded-2xl border p-4 flex flex-col justify-between transition-all ${
                 isOccupied 
-                  ? 'bg-blue-50/40 border-blue-200 shadow-xs' 
+                  ? 'bg-clinic-wash/40 border-clinic-forest/20 shadow-xs' 
                   : isSanitizing
                   ? 'bg-amber-50/40 border-amber-200'
                   : 'bg-slate-50/50 border-slate-200 hover:border-slate-300'
@@ -101,7 +101,7 @@ export function OperatoryBoard({
                   {/* Status Pill */}
                   {isOccupied && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-clinic-emerald animate-pulse" />
                       IN CHAIR
                     </span>
                   )}
@@ -119,7 +119,7 @@ export function OperatoryBoard({
 
                 {/* Chair Center Patient Info */}
                 {isOccupied ? (
-                  <div className="bg-white p-3 rounded-xl border border-blue-100 space-y-1.5 shadow-2xs">
+                  <div className="bg-white p-3 rounded-xl border border-clinic-forest/10 space-y-1.5 shadow-2xs">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                         Active Patient
@@ -139,7 +139,7 @@ export function OperatoryBoard({
                   </div>
                 ) : (
                   <div className="bg-white/80 p-3 rounded-xl border border-dashed border-slate-200 space-y-1 text-center py-4">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" />
+                    <CheckCircle2 className="w-5 h-5 text-clinic-emerald mx-auto" />
                     <p className="text-xs font-semibold text-slate-700">Ready for Next Patient</p>
                     <p className="text-[10px] text-slate-400">Autoclaved instruments prepped</p>
                   </div>

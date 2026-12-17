@@ -189,7 +189,7 @@ export default function TreatmentPlansPage() {
               <button
                 type="button"
                 onClick={() => setNewPlanModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-2xs transition-all active:scale-98"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-all active:scale-98"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>New plan</span>
@@ -204,7 +204,7 @@ export default function TreatmentPlansPage() {
               onClick={() => setActiveTab('to_quote')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 activeTab === 'to_quote'
-                  ? 'bg-white text-slate-900 shadow-2xs font-bold'
+                  ? 'bg-clinic-lime/25 text-clinic-forest shadow-2xs font-bold ring-1 ring-clinic-forest/20'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -219,7 +219,7 @@ export default function TreatmentPlansPage() {
               onClick={() => setActiveTab('awaiting_patient')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 activeTab === 'awaiting_patient'
-                  ? 'bg-white text-slate-900 shadow-2xs font-bold'
+                  ? 'bg-clinic-lime/25 text-clinic-forest shadow-2xs font-bold ring-1 ring-clinic-forest/20'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -234,7 +234,7 @@ export default function TreatmentPlansPage() {
               onClick={() => setActiveTab('no_appointment')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 activeTab === 'no_appointment'
-                  ? 'bg-white text-slate-900 shadow-2xs font-bold'
+                  ? 'bg-clinic-lime/25 text-clinic-forest shadow-2xs font-bold ring-1 ring-clinic-forest/20'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -249,7 +249,7 @@ export default function TreatmentPlansPage() {
               onClick={() => setActiveTab('no_next_appointment')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 activeTab === 'no_next_appointment'
-                  ? 'bg-white text-slate-900 shadow-2xs font-bold'
+                  ? 'bg-clinic-lime/25 text-clinic-forest shadow-2xs font-bold ring-1 ring-clinic-forest/20'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -264,7 +264,7 @@ export default function TreatmentPlansPage() {
               onClick={() => setActiveTab('closed')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 activeTab === 'closed'
-                  ? 'bg-white text-slate-900 shadow-2xs font-bold'
+                  ? 'bg-clinic-lime/25 text-clinic-forest shadow-2xs font-bold ring-1 ring-clinic-forest/20'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -279,7 +279,7 @@ export default function TreatmentPlansPage() {
               onClick={() => setActiveTab('list')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 activeTab === 'list'
-                  ? 'bg-white text-slate-900 shadow-2xs font-bold'
+                  ? 'bg-clinic-lime/25 text-clinic-forest shadow-2xs font-bold ring-1 ring-clinic-forest/20'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -296,7 +296,7 @@ export default function TreatmentPlansPage() {
               placeholder="Search by name or number..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-white border border-slate-200/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-2xs"
+              className="w-full pl-9 pr-4 py-2 text-xs bg-white border border-slate-200/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 shadow-2xs"
             />
           </div>
 
@@ -319,13 +319,13 @@ export default function TreatmentPlansPage() {
                   >
                     {/* Left: Patient Avatar & Plan Meta */}
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-blue-400 group-hover:text-blue-600 transition-colors">
+                      <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-clinic-emerald/50 group-hover:text-clinic-forest transition-colors">
                         {plan.patientInitials}
                       </div>
 
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors truncate">
+                          <h3 className="text-sm font-bold text-slate-900 group-hover:text-clinic-forest transition-colors truncate">
                             {plan.patientName}
                           </h3>
                         </div>
@@ -384,7 +384,7 @@ export default function TreatmentPlansPage() {
                           e.stopPropagation();
                           setSelectedPlanId(plan.id);
                         }}
-                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-2xs transition-all active:scale-98"
+                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-all active:scale-98"
                       >
                         Open
                       </button>
@@ -424,7 +424,7 @@ export default function TreatmentPlansPage() {
                   placeholder="e.g. Comprehensive Scaling & Composite Restoration"
                   value={newPlanTitle}
                   onChange={(e) => setNewPlanTitle(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20"
                   required
                 />
               </div>
@@ -436,7 +436,7 @@ export default function TreatmentPlansPage() {
                 <select
                   value={newPlanPatientId}
                   onChange={(e) => setNewPlanPatientId(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white"
+                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 bg-white"
                 >
                   {store.appointments.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -456,7 +456,7 @@ export default function TreatmentPlansPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-2xs transition-colors"
+                  className="px-4 py-2 text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white rounded-xl shadow-2xs transition-colors"
                 >
                   Create Plan
                 </button>
