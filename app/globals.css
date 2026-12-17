@@ -93,13 +93,187 @@
   }
 }
 
-.animate-marquee {
-  display: inline-flex;
-  animation: marquee 25s linear infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .animate-marquee {
+    display: inline-flex;
+    animation: marquee 28s linear infinite;
+  }
+
+  .animate-marquee:hover,
+  .animate-marquee[data-paused="true"] {
+    animation-play-state: paused;
+  }
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    display: inline-flex;
+    animation: none;
+  }
+}
+
+/* ========================================================================= */
+/* MODERN WEB GUIDANCE: NATIVE DIALOG, ACCORDION & RESPONSIVE NAVBAR         */
+/* ========================================================================= */
+
+/* Native <dialog> modal backdrop scroll containment (prevents background scroll chaining) */
+dialog.clinic-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.clinic-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(10, 29, 18, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Accessible FAQ Accordion using native <details> & ::details-content */
+.faq-accordion details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.faq-accordion details summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion details summary::before {
+  content: "";
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: #133622;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center / 70%;
+  rotate: -90deg;
+}
+
+.faq-accordion details[open] > summary::before {
+  rotate: 0deg;
+  background-color: #16a34a;
+}
+
+.faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion details summary::before {
+    transition: rotate 0.22s ease, background-color 0.22s ease;
+  }
+
+  .faq-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Responsive Site Navigation (one semantic list adapting between popover & inline) */
+.clinic-header .clinic-header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.clinic-header.is-measuring * {
+  transition: none !important;
+}
+
+.clinic-header .clinic-menu-button {
+  anchor-name: --clinic-menu-btn;
+}
+
+.clinic-header .clinic-site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 5.5rem;
+  inset-block-start: anchor(--clinic-menu-btn bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(85dvw, 22rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 7rem);
+  margin-block-start: 0.5rem;
+  overflow: auto;
+}
+
+.clinic-header .clinic-site-menu:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+.clinic-header.is-wide .clinic-menu-button {
+  display: none;
+}
+
+.clinic-header.is-wide .clinic-site-menu,
+.clinic-header.is-wide .clinic-site-menu:not(:is(:popover-open, .\:popover-open)) {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.clinic-header.is-wide .clinic-site-menu::backdrop {
+  display: none;
+}
+
+/* Subgrid card track alignment with explicit preceding fallback */
+.clinic-services-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .clinic-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+  }
+
+  .clinic-service-card {
+    grid-row: span 2;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-rows: subgrid;
+  }
+}
+
+/* Subtle diagonal clinical architectural bands */
+.clinic-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.045) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+}
+
+.clinic-dot-grid {
+  background-image: radial-gradient(rgba(19, 54, 34, 0.11) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
 }
 
 /* ========================================================================= */

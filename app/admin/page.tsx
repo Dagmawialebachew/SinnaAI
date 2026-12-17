@@ -67,7 +67,7 @@ export default function AdminPage() {
   const clinicPresets = [
     {
       slug: 'bole-dental',
-      name: 'Bole Dental Studio',
+      name: 'Nahome Dental Speciality Clinic',
       location: 'Bole Medhanialem',
       prefix: 'BDS',
       badge: 'Flagship Center',
@@ -1010,7 +1010,7 @@ export default function AdminPage() {
             <div className="space-y-2">
               <div className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs">
                 <div>
-                  <span className="font-semibold text-slate-800">1. Bole Dental Studio Profile & Hours</span>
+                  <span className="font-semibold text-slate-800">1. Nahome Dental Speciality Clinic Profile &amp; Hours</span>
                   <p className="text-[11px] text-slate-500">Morning Star Mall 3rd Floor, Bole Medhanialem · Mon-Sat 8:30 AM - 7:00 PM · MoR TIN: 0049283711</p>
                 </div>
                 <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono font-semibold">Indexed</span>

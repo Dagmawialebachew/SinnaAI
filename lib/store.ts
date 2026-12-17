@@ -96,11 +96,26 @@ const getInitialState = (): SinnaState => {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
+        const restoredClinics =
+          parsed.clinics && Object.keys(parsed.clinics).length > 0
+            ? {
+                ...parsed.clinics,
+                ...(parsed.clinics['bole-dental']?.name === 'Bole Dental Studio'
+                  ? {
+                      'bole-dental': {
+                        ...parsed.clinics['bole-dental'],
+                        name: INITIAL_CLINICS['bole-dental'].name,
+                        accountName: INITIAL_CLINICS['bole-dental'].accountName,
+                      },
+                    }
+                  : {}),
+              }
+            : INITIAL_CLINICS;
         return {
           ...parsed,
           activeDoctorId: parsed.activeDoctorId || 'doc-senait',
           currentUser: parsed.currentUser || DEFAULT_USERS.reception,
-          clinics: parsed.clinics && Object.keys(parsed.clinics).length > 0 ? parsed.clinics : INITIAL_CLINICS,
+          clinics: restoredClinics,
           chairs: Array.isArray(parsed.chairs) && parsed.chairs.length > 0 ? parsed.chairs : INITIAL_OPERATORY_CHAIRS,
           appointments: Array.isArray(parsed.appointments) ? parsed.appointments : INITIAL_APPOINTMENTS,
           treatmentPlans: Array.isArray(parsed.treatmentPlans) ? parsed.treatmentPlans : INITIAL_TREATMENT_PLANS,

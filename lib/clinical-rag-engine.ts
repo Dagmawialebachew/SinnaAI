@@ -112,7 +112,7 @@ export const CLINICAL_KNOWLEDGE_DOCS = [
   {
     id: 'clinic-profile',
     title: 'Clinic Identity, Location & Schedule',
-    content: `Clinic: Bole Dental Studio (Sinna Dental AI Partner Clinic).
+    content: `Clinic: Nahome Dental Speciality Clinic (Sinna Dental AI Partner Clinic).
 Location: Bole Medhanialem, Morning Star Mall 3rd Floor, Addis Ababa, Ethiopia.
 Direct Clinical Telephone: +251 91 122 3344.
 Social Channels: Telegram: @boledental_addis, Instagram: @boledentalstudio.
@@ -494,7 +494,7 @@ export function buildGroundedSystemInstruction(
         .join('\n')
     : 'No overdue recalls.';
 
-  const clinicName = snapshot.clinicName || 'Bole Dental Studio';
+  const clinicName = snapshot.clinicName || 'Nahome Dental Speciality Clinic';
   const clinicLocation = snapshot.clinicLocation || 'Bole Medhanialem, Morning Star Mall 3rd Floor, Addis Ababa';
   const clinicPhone = snapshot.clinicPhone || '+251 91 122 3344';
   const clinicTin = snapshot.clinicTin || '0049283711';
@@ -657,7 +657,7 @@ export function resolveOfflineClinicalQuery(
   snapshot: LiveClinicSnapshot
 ): { text: string; sources: string[]; suggestedPrompts?: string[]; bookingWidget?: InChatBookingData } {
   const q = query.toLowerCase().trim();
-  const clinicName = snapshot.clinicName || 'Bole Dental Studio';
+  const clinicName = snapshot.clinicName || 'Nahome Dental Speciality Clinic';
   const clinicLocation = snapshot.clinicLocation || 'Bole Medhanialem, Morning Star Mall 3rd Floor, Addis Ababa';
   const clinicPhone = snapshot.clinicPhone || '+251 91 122 3344';
   const clinicTin = snapshot.clinicTin || '0049283711';
@@ -831,7 +831,7 @@ export function resolveOfflineClinicalQuery(
       return {
         text: responseAm,
         sources: [
-          `Bole Dental Studio Clinical Archive (${matchedPatient.mrn})`,
+          `Nahome Dental Speciality Clinic Archive (${matchedPatient.mrn})`,
           'FDI Odontogram & Staged Treatment Ledger',
           'Ministry of Revenues TIN 0049283711'
         ],
@@ -861,7 +861,7 @@ export function resolveOfflineClinicalQuery(
       sources: [
         `Patient Chart ${matchedPatient.mrn}`,
         'Active Restorative Staging Ledger',
-        'Bole Dental Clinical Repository'
+        'Nahome Dental Clinical Repository'
       ],
       suggestedPrompts: [
         `Does ${matchedPatient.name.split(' ')[0]} have any drug allergies?`,
@@ -918,7 +918,7 @@ export function resolveOfflineClinicalQuery(
 
     return {
       text: lang === 'am' ? textAm : textEn,
-      sources: ['Restorative Clinical Protocols', 'Bole Dental Fee Schedule'],
+      sources: ['Restorative Clinical Protocols', 'Nahome Dental Fee Schedule'],
       suggestedPrompts: [
         lang === 'am' ? 'የስር ህክምና (Root canal) ዋጋ ስንት ነው?' : 'How much is root canal treatment (RCT)?',
         lang === 'am' ? 'የትዕግስት አለሙ ህክምና እቅድ ምንድን ነው?' : 'What is the treatment plan for Tigist Alemu?'
@@ -948,7 +948,7 @@ export function resolveOfflineClinicalQuery(
 
     return {
       text: lang === 'am' ? textAm : textEn,
-      sources: ['Oral & Maxillofacial Surgery Protocol', 'Bole Dental Tariff'],
+      sources: ['Oral & Maxillofacial Surgery Protocol', 'Nahome Dental Tariff'],
       suggestedPrompts: [
         lang === 'am' ? 'ከዶ/ር ዳዊት ጋር ቀጠሮ መያዝ እችላለሁ?' : 'Can I book an appointment with Dr. Dawit Bekele?',
       ],
@@ -975,7 +975,7 @@ export function resolveOfflineClinicalQuery(
 
     return {
       text: lang === 'am' ? textAm : textEn,
-      sources: ['Implantology Clinical Standards', 'Bole Dental Surgical Catalog'],
+      sources: ['Implantology Clinical Standards', 'Nahome Dental Surgical Catalog'],
       suggestedPrompts: [
         lang === 'am' ? 'የ 300 ብር ቅድመ ክፍያ ደንብ ምንድን ነው?' : 'What is your 300 ETB deposit policy?',
       ],
@@ -1161,7 +1161,7 @@ export function resolveOfflineClinicalQuery(
       text: lang === 'am' ? textAm : textEn,
       sources: [
         'FDRE Ministry of Revenues Proclamation No. 983/2016',
-        `Bole Dental Studio TIN ${clinicTin}`,
+        `Nahome Dental Speciality Clinic TIN ${clinicTin}`,
         'Live Fiscal Cashier Ledger'
       ],
       suggestedPrompts: [
@@ -1182,7 +1182,7 @@ export function resolveOfflineClinicalQuery(
   ) {
     return {
       text: t.cleaning[lang],
-      sources: ['Official Fee Schedule', 'Bole Dental Clinical Guidelines'],
+      sources: ['Official Fee Schedule', 'Nahome Dental Clinical Guidelines'],
       suggestedPrompts: [
         lang === 'am' ? 'የ 300 ብር ቅድመ ክፍያ ደንብ ምንድን ነው?' : lang === 'om' ? 'Kaffaltiin duraa 300 ETB maali?' : 'What is your 300 ETB deposit policy?',
         lang === 'am' ? 'ከዶ/ር ሰናይት ጋር እንዴት ቀጠሮ መያዝ እችላለሁ?' : lang === 'om' ? 'Dr. Senaayit waliin akkamittan qabadha?' : 'How do I book with Dr. Senait?',
@@ -1225,7 +1225,7 @@ export function resolveOfflineClinicalQuery(
   ) {
     return {
       text: t.location[lang],
-      sources: ['Bole Dental Studio Clinic Profile', 'Google Maps Verified Entry'],
+      sources: ['Nahome Dental Speciality Clinic Profile', 'Google Maps Verified Entry'],
       suggestedPrompts: [
         lang === 'am' ? 'ስፔሻሊስት ሀኪሞቹ እነማን ናቸው?' : lang === 'om' ? 'Ogeessonni eenyu?' : 'Who are the attending dentists?',
       ],
@@ -1259,7 +1259,7 @@ export function resolveOfflineClinicalQuery(
   ) {
     return {
       text: t.rct[lang],
-      sources: ['Endodontic Clinical Guidelines', 'Bole Dental Fee Schedule'],
+      sources: ['Endodontic Clinical Guidelines', 'Nahome Dental Fee Schedule'],
       suggestedPrompts: [
         lang === 'am' ? 'የጥርስ ማጽዳት ክፍያ ስንት ነው?' : lang === 'om' ? 'Gatiin qulqulleessa meeqa?' : 'How much is teeth cleaning?',
       ],
@@ -1317,7 +1317,7 @@ export function resolveOfflineClinicalQuery(
   ) {
     return {
       text: t.booking[lang],
-      sources: ['Bole Dental Patient Booking Protocols', 'AfroMessage SMS Telecommunications Gateway'],
+      sources: ['Nahome Dental Patient Booking Protocols', 'AfroMessage SMS Telecommunications Gateway'],
       suggestedPrompts: [
         lang === 'am' ? 'የጥርስ ማጽዳት ክፍያ ስንት ነው?' : lang === 'om' ? 'Gatiin qulqulleessa meeqa?' : 'How much is teeth cleaning & scaling?',
         lang === 'am' ? 'የ 300 ብር ቅድመ ክፍያ ደንብ ምንድን ነው?' : lang === 'om' ? 'Kaffaltiin duraa 300 ETB maali?' : 'What is your 300 ETB deposit policy?',
@@ -1333,14 +1333,14 @@ export function resolveOfflineClinicalQuery(
 
   // Default Grounded Response
   const defaultText: Record<ChatLanguage, string> = {
-    en: `Welcome to Bole Dental Studio (Sinna Dental AI).\n\nI am your verified clinical copilot. I can assist you with:\n- **Today's Schedule & Operatory Chairs:** Live appointment status and waiting queue.\n- **Official Ethiopian Fees:** Cleaning (1,500 ETB), RCT (4,500 - 6,800 ETB), Braces, and Extractions.\n- **Deposit & Booking:** 300 ETB Telebirr deposit with instant AfroMessage SMS confirmation.\n- **Location:** Morning Star Mall 3rd Floor, Bole Medhanialem (+251 91 122 3344).\n\nPlease choose a question below or enter your clinical inquiry.`,
-    am: `እንኳን ወደ ቦሌ ዴንታል ስቱዲዮ (ሲና ዴንታል AI) በደህና መጡ።\n\nእኔ የተረጋገጠ ክሊኒካዊ ረዳትዎ ነኝ። በሚከተሉት ጉዳዮች ላይ ልረዳዎት እችላለሁ፦\n- **የዛሬው የቀጠሮ ሰሌዳ እና ወንበሮች፦** የዛሬ ቀጠሮዎች እና መቀበያ ክፍል ውስጥ ያሉ ታካሚዎች ሁኔታ።\n- **ኦፊሴላዊ የህክምና ዋጋዎች፦** የጥርስ ማጽዳት (1,500 ብር)፣ የነርቭ ህክምና (4,500 - 6,800 ብር)፣ ብሬስ እና የጥርስ ንቀላ።\n- **ቅድመ ክፍያ እና ቀጠሮ፦** 300 ብር በቴሌብር ከፈጣን SMS ማረጋገጫ ጋር።\n- **አድራሻ፦** ሞርኒንግ ስታር ሞል 3ኛ ፎቅ፣ ቦሌ መድኃኔዓለም (+251 91 122 3344)።\n\nከታች ከተዘረዘሩት ጥያቄዎች አንዱን ይምረጡ ወይም ጥያቄዎን ይጻፉ።`,
-    om: `Baga gara Bole Dental Studio (Sinna Dental AI) dhuftan.\n\nAni gargaaraa yaala ilkaanii keessani. Wanta barbaaddan na gaafachuu dandeessu:\n- **Beellama Har'aa fi Barcumoota:** Haala beellamaa fi kutaa eeggannoo.\n- **Gatii Yaalaa:** Qulqulleessa (1,500 ETB), Yaala Narvii (4,500 - 6,800 ETB), Braces.\n- **Kaffaltii Duraa:** 300 ETB Telebirr mirkaneessa SMS wajjin.\n- **Teessoo:** Morning Star Mall Fooqii 3ffaa, Bole Medhanialem (+251 91 122 3344).`,
+    en: `Welcome to Nahome Dental Speciality Clinic (Sinna Dental AI).\n\nI am your verified clinical copilot. I can assist you with:\n- **Today's Schedule & Operatory Chairs:** Live appointment status and waiting queue.\n- **Official Ethiopian Fees:** Cleaning (1,500 ETB), RCT (4,500 - 6,800 ETB), Braces, and Extractions.\n- **Deposit & Booking:** 300 ETB Telebirr deposit with instant AfroMessage SMS confirmation.\n- **Location:** Morning Star Mall 3rd Floor, Bole Medhanialem (+251 91 122 3344).\n\nPlease choose a question below or enter your clinical inquiry.`,
+    am: `እንኳን ወደ ናሆም ዴንታል ስፔሻሊቲ ክሊኒክ (ሲና ዴንታል AI) በደህና መጡ።\n\nእኔ የተረጋገጠ ክሊኒካዊ ረዳትዎ ነኝ። በሚከተሉት ጉዳዮች ላይ ልረዳዎት እችላለሁ፦\n- **የዛሬው የቀጠሮ ሰሌዳ እና ወንበሮች፦** የዛሬ ቀጠሮዎች እና መቀበያ ክፍል ውስጥ ያሉ ታካሚዎች ሁኔታ።\n- **ኦፊሴላዊ የህክምና ዋጋዎች፦** የጥርስ ማጽዳት (1,500 ብር)፣ የነርቭ ህክምና (4,500 - 6,800 ብር)፣ ብሬስ እና የጥርስ ንቀላ።\n- **ቅድመ ክፍያ እና ቀጠሮ፦** 300 ብር በቴሌብር ከፈጣን SMS ማረጋገጫ ጋር።\n- **አድራሻ፦** ሞርኒንግ ስታር ሞል 3ኛ ፎቅ፣ ቦሌ መድኃኔዓለም (+251 91 122 3344)።\n\nከታች ከተዘረዘሩት ጥያቄዎች አንዱን ይምረጡ ወይም ጥያቄዎን ይጻፉ።`,
+    om: `Baga gara Nahome Dental Speciality Clinic (Sinna Dental AI) dhuftan.\n\nAni gargaaraa yaala ilkaanii keessani. Wanta barbaaddan na gaafachuu dandeessu:\n- **Beellama Har'aa fi Barcumoota:** Haala beellamaa fi kutaa eeggannoo.\n- **Gatii Yaalaa:** Qulqulleessa (1,500 ETB), Yaala Narvii (4,500 - 6,800 ETB), Braces.\n- **Kaffaltii Duraa:** 300 ETB Telebirr mirkaneessa SMS wajjin.\n- **Teessoo:** Morning Star Mall Fooqii 3ffaa, Bole Medhanialem (+251 91 122 3344).`,
   };
 
   return {
     text: defaultText[lang],
-    sources: ['Bole Dental Studio Clinical Knowledge Base'],
+    sources: ['Nahome Dental Speciality Clinic Knowledge Base'],
     suggestedPrompts: STARTER_PROMPTS.patient[lang],
   };
 }

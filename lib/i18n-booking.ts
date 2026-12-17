@@ -235,7 +235,7 @@ export const BOOKING_DICTIONARY: Record<BookingLang, BookingTranslations> = {
     switchLang: 'Afaan',
     doctorLead: 'Ogeessa Olaanaa Ilkaanii (Muuxannoo Waggaa 11)',
     doctorSurgeon: 'Ogeessa Baqaqsanii Yaaluu Ilkaanii (Muuxannoo Waggaa 9)',
-    clinicAbout: "Bole Dental Studio giddugala yaala ilkaanii ammayyaa Finfinnee, gamoo Morning Star Mall irratti argamudha. Teeknooloojii ammayyaa, raajii dijitaalaa fi qulqullina olaanaatiin tajaajila gaarii kenna.",
+    clinicAbout: "Nahome Dental Speciality Clinic giddugala yaala ilkaanii ammayyaa Finfinnee, gamoo Morning Star Mall irratti argamudha. Teeknooloojii ammayyaa, raajii dijitaalaa fi qulqullina olaanaatiin tajaajila gaarii kenna.",
     clinicTagline: "Yaala ilkaanii ammayyaa fi amansiisaa Finfinneetti",
   },
 };

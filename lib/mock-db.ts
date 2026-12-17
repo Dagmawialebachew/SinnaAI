@@ -4,7 +4,7 @@ export const INITIAL_CLINICS: Record<string, Clinic> = {
   'bole-dental': {
     id: 'clinic-bole-001',
     slug: 'bole-dental',
-    name: 'Bole Dental Studio',
+    name: 'Nahome Dental Speciality Clinic',
     taglineEn: 'Comprehensive Dental Care & Specialized Oral Surgery in Addis Ababa',
     taglineAm: 'ዘመናዊ እና የተሟላ የጥርስ ህክምናና የቀዶ ጥገና ማዕከል — ቦሌ መድኃኔዓለም',
     location: 'Bole Medhanialem, Morning Star Mall 3rd Floor',
@@ -19,7 +19,7 @@ export const INITIAL_CLINICS: Record<string, Clinic> = {
     mrrPrefix: 'BDS',
     tinNumber: '0049283711',
     telebirrMerchant: '0911223344',
-    accountName: 'Bole Dental Studio PLC',
+    accountName: 'Nahome Dental Speciality Clinic PLC',
     doctors: [
       {
         id: 'doc-senait',

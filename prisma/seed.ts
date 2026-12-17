@@ -17,10 +17,12 @@ async function main() {
   // 1. Upsert Clinic Profile
   const clinic = await prisma.clinic.upsert({
     where: { slug: 'bole-dental' },
-    update: {},
+    update: {
+      name: 'Nahome Dental Speciality Clinic',
+    },
     create: {
       slug: 'bole-dental',
-      name: 'Bole Dental Studio',
+      name: 'Nahome Dental Speciality Clinic',
       taglineEn: 'Modern, Painless Dentistry in Addis Ababa',
       taglineAm: 'ዘመናዊ እና ህመም የሌለው የጥርስ ህክምና በቦሌ',
       location: 'Bole Medhanialem, Morning Star Mall 3rd Floor',

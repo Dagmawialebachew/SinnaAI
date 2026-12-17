@@ -151,7 +151,7 @@ export function printTreatmentQuote(quote: {
   doctorName: string;
   procedures: { description: string; toothNumber?: number; feeETB: number }[];
 }, clinic?: Clinic): void {
-  const clinicName = clinic?.name || 'Bole Dental Studio';
+  const clinicName = clinic?.name || 'Nahome Dental Speciality Clinic';
   const clinicLocation = clinic?.location || 'Bole Medhanialem, Morning Star Mall 3rd Floor, Addis Ababa';
   const clinicPhone = clinic?.phone || '+251 91 122 3344';
   const tinNumber = clinic?.tinNumber || '0049283711';
@@ -329,7 +329,7 @@ export function printFiscalInvoice(invoice: {
   serviceDescription?: string;
   items?: { description: string; toothNumber?: number; amountETB: number }[];
 }, clinic?: Clinic): void {
-  const clinicName = clinic?.name || 'Bole Dental Studio';
+  const clinicName = clinic?.name || 'Nahome Dental Speciality Clinic';
   const clinicLocation = clinic?.location || 'Bole Medhanialem, Morning Star Mall 3rd Floor, Addis Ababa';
   const clinicPhone = clinic?.phone || '+251 91 122 3344';
   const tinNumber = clinic?.tinNumber || '0049283711';
@@ -538,7 +538,7 @@ export function printPatientChart(patient: {
   balanceETB?: number;
   totalPaidETB?: number;
 }, clinic?: Clinic): void {
-  const clinicName = clinic?.name || 'Bole Dental Studio';
+  const clinicName = clinic?.name || 'Nahome Dental Speciality Clinic';
   const clinicLocation = clinic?.location || 'Bole Medhanialem, Addis Ababa';
   const clinicPhone = clinic?.phone || '+251 91 122 3344';
 
@@ -713,7 +713,7 @@ export function printThermalReceipt(data: {
   paymentMethod: string;
   tinNumber?: string;
 }, clinic?: Clinic): void {
-  const clinicName = clinic?.name || 'BOLE DENTAL STUDIO';
+  const clinicName = clinic?.name || 'NAHOME DENTAL SPECIALITY CLINIC';
   const clinicLocation = clinic?.location || 'Bole Medhanialem, Morning Star Mall 3rd Fl';
   const clinicPhone = clinic?.phone || '+251 91 122 3344';
   const tin = clinic?.tinNumber || data.tinNumber || '0049283711';
@@ -815,7 +815,7 @@ export function printTreatmentPlan(plan: {
     authorName: string;
   }[];
 }, clinic?: Clinic): void {
-  const clinicName = clinic?.name || 'Bole Dental Studio';
+  const clinicName = clinic?.name || 'Nahome Dental Speciality Clinic';
   const clinicLocation = clinic?.location || 'Bole Medhanialem, Morning Star Mall 3rd Floor, Addis Ababa';
   const clinicPhone = clinic?.phone || '+251 91 122 3344';
   const tinNumber = clinic?.tinNumber || '0049283711';
@@ -1001,7 +1001,7 @@ export interface DailyReportData {
 }
 
 export function getDailyReportHTML(data?: DailyReportData, clinic?: Clinic): string {
-  const clinicName = clinic?.name || 'BOLE DENTAL STUDIO';
+  const clinicName = clinic?.name || 'NAHOME DENTAL SPECIALITY CLINIC';
   const clinicLocation = clinic?.location || 'Bole Medhanialem, Morning Star Mall 3rd Floor, Addis Ababa';
   const clinicPhone = clinic?.phone || '+251 91 122 3344';
   const tin = clinic?.tinNumber || data?.tinNumber || '0049283711';
@@ -1344,7 +1344,7 @@ export interface WeeklyReportData {
 }
 
 export function getWeeklyReportHTML(data?: WeeklyReportData, clinic?: Clinic): string {
-  const clinicName = clinic?.name || 'BOLE DENTAL STUDIO';
+  const clinicName = clinic?.name || 'NAHOME DENTAL SPECIALITY CLINIC';
   const clinicLocation = clinic?.location || 'Bole Medhanialem, Morning Star Mall 3rd Floor, Addis Ababa';
   const clinicPhone = clinic?.phone || '+251 91 122 3344';
   const tin = clinic?.tinNumber || data?.tinNumber || '0049283711';
@@ -1708,7 +1708,7 @@ export function getComprehensiveReportHTML(
   customData?: Partial<ComprehensiveReportData>,
   clinic?: Clinic
 ): string {
-  const clinicName = clinic?.name || 'BOLE DENTAL STUDIO';
+  const clinicName = clinic?.name || 'NAHOME DENTAL SPECIALITY CLINIC';
   const clinicLocation = clinic?.location || 'Bole Medhanialem, Morning Star Mall 3rd Floor, Addis Ababa';
   const clinicPhone = clinic?.phone || '+251 91 122 3344';
   const tin = clinic?.tinNumber || '0049283711';

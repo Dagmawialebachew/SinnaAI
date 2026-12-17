@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
                   : undefined,
                 sources: [
                   `Google Gemini AI (${model})`,
-                  'Bole Dental Verified Database',
+                  'Nahome Dental Verified Database',
                   snapshot.pageTitle || 'Live Operatory State'
                 ],
                 model,

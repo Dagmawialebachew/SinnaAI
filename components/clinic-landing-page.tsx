@@ -1,6 +1,9 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Calendar,
   Clock,
@@ -9,30 +12,30 @@ import {
   ShieldCheck,
   Star,
   CheckCircle2,
-  ChevronRight,
   ArrowRight,
-  ArrowUpRight,
-  Check,
   Globe,
-  X,
   Sparkles,
   Award,
   Stethoscope,
-  HeartHandshake,
-  ChevronDown,
-  ChevronUp,
   SlidersHorizontal,
-  Menu
+  HeartHandshake,
+  Building2,
+  Menu,
+  X,
+  Pause,
+  Play,
+  ExternalLink,
+  Instagram,
+  Send,
+  Lock,
 } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { BookingLang } from '@/lib/i18n-booking';
 import { useSinnaStore } from '@/lib/store';
 import { PatientBookingPortal } from '@/components/patient-booking-portal';
-import { BookingLang } from '@/lib/i18n-booking';
+import { SmsToast } from '@/components/sms-toast';
 import { SinnaAICopilot } from '@/components/sinna-ai-copilot';
 import { ChatLanguage } from '@/lib/clinical-rag-engine';
 
-// Register GSAP plugins safely on client side
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -42,1012 +45,1025 @@ interface ClinicLandingPageProps {
   initialLang?: BookingLang;
 }
 
-// -----------------------------------------------------------------------------
-// LOCALIZED STRINGS (EN / AM / OM)
-// -----------------------------------------------------------------------------
-const LANDING_I18N = {
+const FALLBACK_DENTAL_IMG =
+  'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&auto=format&fit=crop&q=80';
+
+function DoubleDotMark({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
+  return (
+    <span className="inline-flex items-center shrink-0" aria-hidden="true">
+      <span
+        className={`w-3 h-3 rounded-full ${
+          variant === 'dark' ? 'bg-white/40' : 'bg-[#133622]/25'
+        }`}
+      />
+      <span className="w-3 h-3 rounded-full bg-[#B2F12E] -ml-1.5 ring-2 ring-transparent" />
+    </span>
+  );
+}
+
+function StarburstIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 1.5l1.6 6.2 5.4-3.4-2.9 5.7 6.4 2-6.4 2 2.9 5.7-5.4-3.4-1.6 6.2-1.6-6.2-5.4 3.4 2.9-5.7-6.4-2 6.4-2-2.9-5.7 5.4 3.4z" />
+    </svg>
+  );
+}
+
+function SparkleAccent({ className = 'w-6 h-6 text-[#B2F12E]' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+    </svg>
+  );
+}
+
+function ClinicSealBadge({ label = 'NAHOME DENTAL • ADDIS ABABA • ' }: { label?: string }) {
+  return (
+    <div
+      className="relative w-24 h-24 rounded-full bg-[#133622] border-2 border-[#B2F12E]/80 shadow-xl flex items-center justify-center select-none"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 120 120" className="w-full h-full animate-[spin_22s_linear_infinite]">
+        <defs>
+          <path
+            id="clinic-seal-path"
+            d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+          />
+        </defs>
+        <text
+          fill="#E2F8B5"
+          fontSize="8.8"
+          fontWeight="700"
+          letterSpacing="2.3"
+          fontFamily="ui-sans-serif, system-ui, sans-serif"
+        >
+          <textPath href="#clinic-seal-path">{label.repeat(2)}</textPath>
+        </text>
+      </svg>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-9 h-9 rounded-full bg-[#B2F12E] text-[#133622] flex items-center justify-center shadow-sm">
+          <ArrowRight className="w-4 h-4 -rotate-45 stroke-[2.5]" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const LANDING_I18N: Record<
+  BookingLang,
+  {
+    gateTitle: string;
+    gateSubtitle: string;
+    navHome: string;
+    navServices: string;
+    navAbout: string;
+    navResults: string;
+    navFaq: string;
+    staffPortal: string;
+    heroEyebrow: string;
+    heroTitleLine1: string;
+    heroTitleLine2: string;
+    heroTitleLine3: string;
+    heroSubtitle: string;
+    bookCta: string;
+    exploreCta: string;
+    trustRating: string;
+    trustDeposit: string;
+    tickerItems: string[];
+    pauseTicker: string;
+    resumeTicker: string;
+    aboutEyebrow: string;
+    aboutHeading: string;
+    aboutBody: string;
+    aboutBars: { label: string; pct: number }[];
+    aboutCta: string;
+    stats: { value: string; label: string }[];
+    servicesEyebrow: string;
+    servicesHeading: string;
+    viewAllServices: string;
+    hideAllServices: string;
+    bookTreatment: string;
+    featuredCards: {
+      title: string;
+      desc: string;
+      fee: string;
+      image: string;
+      serviceId: string;
+      featured?: boolean;
+    }[];
+    specialistsEyebrow: string;
+    specialistsHeading: string;
+    bookWithDoctor: string;
+    baEyebrow: string;
+    baHeading: string;
+    baDesc: string;
+    baBefore: string;
+    baAfter: string;
+    baCaption: string;
+    locationHeading: string;
+    mapsBtn: string;
+    callBtn: string;
+    faqEyebrow: string;
+    faqHeading: string;
+    faqs: { q: string; a: string }[];
+    footerNote: string;
+    openBookingLabel: string;
+  }
+> = {
   en: {
-    selectLanguage: 'Select Language',
-    selectLanguageSub: 'Choose your preferred language for a personalized clinic experience',
-    openToday: 'Open Today',
-    bookBtn: 'Book',
-    exploreServices: 'Explore Services',
-    heroBadge: 'Top Rated Dental Care · 4.9/5 Clinical Rating',
-    heroH1Pre: 'Your Best Dental Experience',
-    heroH1Highlight: 'Awaits',
-    heroSub: 'Experience gentle, modern dentistry with digital 3D precision, anxiety-free protocols, and patient-first comfort.',
-    yearsExpBadge: '15+ Years Clinical Practice',
-    satisfactionBadge: '99% Patient Satisfaction',
-    servicesNav: 'Services',
-    howItWorksNav: 'How It Works',
-    aboutNav: 'About',
-    servicesTitle: 'Clinical Dental Care',
-    servicesSub: 'Comprehensive preventative, restorative, and aesthetic dental care for your whole family.',
-    bookTreatment: 'Select & Book',
-    howItWorksTitle: 'Simple 4-Step Care',
-    howItWorksSub: 'Transparent, stress-free clinical dental visits from booking to follow-up.',
-    step1Title: 'Book Online',
-    step1Desc: 'Reserve your preferred dental treatment and time slot in under 60 seconds.',
-    step2Title: 'Clinical Exam',
-    step2Desc: 'Gentle digital inspection and 32-tooth odontogram staging.',
-    step3Title: 'Personalized Care',
-    step3Desc: 'Pain-free, gentle dentistry using modern biocompatible materials.',
-    step4Title: 'Ongoing Recall',
-    step4Desc: 'Convenient automated SMS reminders and follow-up care.',
-    patientJourneysTitle: 'Clinical Outcomes & Smile Wellness',
-    patientJourneysSub: 'Real smile transformations achieved through modern restorative dentistry.',
-    case1Title: 'Aesthetic Whitening & Realignment',
-    case1Quote: '"Extremely gentle, comfortable experience from start to finish. The team explained every step clearly."',
-    case2Title: 'Permanent Tooth Replacement & Restoration',
-    case2Quote: '"Painless procedure and my restored tooth feels and looks 100% natural. Unmatched clinical quality."',
-    specialtiesTitle: 'Specialized Clinical Departments',
-    specialtiesSub: 'Expert clinical focus areas designed for every stage of your oral health.',
-    faqTitle: 'Frequently Asked Questions',
-    faqSub: 'Common patient questions about clinical treatments and appointments.',
-    hoursTitle: 'Operating Hours',
-    emergencyHotlineTitle: 'Urgent Care Hotline',
-    emergencyHotlineSub: 'Experiencing severe toothache or urgent discomfort? Contact our front desk:',
-    reserveVisitTitle: 'Ready for Your Healthiest Smile?',
-    reserveVisitSub: 'Reserve your appointment online in seconds. Instant SMS confirmation.',
-    directReserveBtn: 'Book Online Now',
-    aboutClinicTitle: 'Modern Clinical Dental Standards',
-    aboutClinicDesc: 'Delivering predictable, hospital-grade dental healthcare in a calm, welcoming environment for every patient.',
-    poweredBy: 'Powered by Sinna Dental AI · Clinical System',
+    gateTitle: 'Welcome to Nahome Dental Speciality Clinic',
+    gateSubtitle: 'Choose your preferred language to explore treatments, clinical specialists, and instant Telebirr scheduling.',
+    navHome: 'Home',
+    navServices: 'Services',
+    navAbout: 'About',
+    navResults: 'Results',
+    navFaq: 'FAQ',
+    staffPortal: 'Staff Portal',
+    heroEyebrow: "Ethiopia's Premier Dental Specialty Center",
+    heroTitleLine1: 'Precision Dentistry &',
+    heroTitleLine2: 'Specialist Oral Care',
+    heroTitleLine3: 'in Addis Ababa',
+    heroSubtitle:
+      'Hospital-grade sterilization, 3D digital radiography, implants, and orthodontic excellence at Morning Star Mall, Bole Medhanialem.',
+    bookCta: 'Book Appointment',
+    exploreCta: 'View All Services',
+    trustRating: '4.9 / 5 Verified Patient Rating',
+    trustDeposit: '300 ETB Telebirr Slot Confirmation',
+    tickerItems: [
+      'Implantology & 3D CBCT',
+      'Orthodontics & Clear Aligners',
+      'Single-Visit Endodontics',
+      'Aesthetic Smile Design',
+      'Laser Teeth Whitening',
+      'Oral & Maxillofacial Surgery',
+      'Restorative Dentistry',
+    ],
+    pauseTicker: 'Pause marquee',
+    resumeTicker: 'Play marquee',
+    aboutEyebrow: 'About Our Clinic',
+    aboutHeading: 'Clinical Precision & Specialist Care Across Every Discipline',
+    aboutBody:
+      'Nahome Dental Speciality Clinic unites Ethiopian specialist dentists, digital CAD/CAM diagnostics, and strict autoclave sterilization protocols inside serene private operatories in Bole Medhanialem.',
+    aboutBars: [
+      { label: 'Hospital-Grade Sterilization & Hygiene', pct: 100 },
+      { label: 'Patient Comfort & Pain-Free Protocols', pct: 99 },
+      { label: 'Digital 3D Diagnostic Accuracy', pct: 98 },
+    ],
+    aboutCta: 'Meet Our Specialists',
+    stats: [
+      { value: '15k+', label: 'Patients Treated' },
+      { value: '14+', label: 'Years Clinical Excellence' },
+      { value: '99%', label: 'Patient Satisfaction' },
+      { value: '20+', label: 'Specialized Treatments' },
+    ],
+    servicesEyebrow: 'Our Specialties',
+    servicesHeading: 'Tailored Treatments for Lasting Oral Health',
+    viewAllServices: 'View All Services',
+    hideAllServices: 'Show Featured Only',
+    bookTreatment: 'Book Treatment',
+    featuredCards: [
+      {
+        title: 'Ultrasonic Scaling & Care',
+        desc: 'Gentle piezo-ultrasonic biofilm removal, periodontal polishing, and digital checkup with zero sensitivity.',
+        fee: '1,500 ETB',
+        image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop&q=80',
+        serviceId: 'srv-cleaning',
+      },
+      {
+        title: 'Titanium Implants & Crowns',
+        desc: '3D-guided Swiss & German titanium dental implants with custom zirconia crowns and multi-year clinical assurance.',
+        fee: '28,000 ETB',
+        image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop&q=80',
+        serviceId: 'srv-implant',
+        featured: true,
+      },
+      {
+        title: 'Orthodontics & Braces',
+        desc: 'Precision self-ligating braces and discreet clear aligners tailored by specialist orthodontists with staged ETB plans.',
+        fee: '800 ETB Consult',
+        image: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&auto=format&fit=crop&q=80',
+        serviceId: 'srv-braces',
+      },
+    ],
+    specialistsEyebrow: 'Specialist Team',
+    specialistsHeading: 'Lead Consultants & Attending Surgeons',
+    bookWithDoctor: 'Reserve With Doctor',
+    baEyebrow: 'Clinical Transformations',
+    baHeading: 'Verified Restorative & Cosmetic Outcomes',
+    baDesc: 'Drag across to inspect natural shade-matched composite layering and full-arch orthodontic symmetry achieved at our clinic.',
+    baBefore: 'Initial Presentation',
+    baAfter: 'Completed Restoration',
+    baCaption: 'Natural enamel translucency · Minimal-prep layering & alignment',
+    locationHeading: 'Visit Nahome Dental Speciality Clinic',
+    mapsBtn: 'Open Google Maps',
+    callBtn: 'Call Reception',
+    faqEyebrow: 'Patient Guidance',
+    faqHeading: 'Frequently Asked Questions',
+    faqs: [
+      {
+        q: 'How does the 300 ETB Telebirr or CBE Birr reservation deposit work?',
+        a: 'Your 300 ETB booking deposit locks your specialist chair immediately via instant SMS confirmation and is deducted in full from your final Ministry of Revenues (MoR) receipt at the clinic.',
+      },
+      {
+        q: 'Are consultations and dental implants painful?',
+        a: 'Every restorative, endodontic, and surgical visit uses buffered local anesthesia, micro-atraumatic instruments, and calm post-procedure care protocols.',
+      },
+      {
+        q: 'Can orthodontic braces or multi-stage restorative work be paid in installments?',
+        a: 'Yes. Formal treatment plans include clear Ethiopian Birr (ETB) staged quotes with transparent monthly or per-visit installment schedules.',
+      },
+      {
+        q: 'What are your sterilization and hygiene standards?',
+        a: 'Every operatory enforces strict Class-B vacuum autoclaving for sealed handpieces, single-use disposables, and hospital-grade surface disinfection between every patient.',
+      },
+    ],
+    footerNote: 'Ministry of Revenues (MoR) Licensed Practice · TIN 0049283711 · Addis Ababa, Ethiopia',
+    openBookingLabel: 'Schedule Appointment',
   },
   am: {
-    selectLanguage: 'ቋንቋ ይምረጡ',
-    selectLanguageSub: 'ለተሟላ የክሊኒክ አገልግሎት የሚፈልጉትን ቋንቋ ይምረጡ',
-    openToday: 'ዛሬ ክፍት ነው',
-    bookBtn: 'ቀጠሮ',
-    exploreServices: 'ህክምናዎችን ይመልከቱ',
-    heroBadge: 'ከፍተኛ ደረጃ የተሰጠው የጥርስ ህክምና · 4.9/5',
-    heroH1Pre: 'ለፈገግታዎ ምርጥ የጥርስ ህክምና',
-    heroH1Highlight: 'እዚህ ያገኛሉ',
-    heroSub: 'በዘመናዊ ዲጂታል ቴክኖሎጂ የታገዘ፣ ከህመም ነፃ የሆነ ጥራት ያለው የጥርስ ህክምና እና ምቾት።',
-    yearsExpBadge: 'ከ15 ዓመት በላይ ልምድ',
-    satisfactionBadge: '99% የታካሚ እርካታ',
-    servicesNav: 'አገልግሎቶች',
-    howItWorksNav: 'የቀጠሮ ሂደት',
-    aboutNav: 'ስለ ክሊኒኩ',
-    servicesTitle: 'የጥርስ ህክምና አገልግሎቶች',
-    servicesSub: 'ለእርስዎ እና ለቤተሰብዎ የተሟላ የመከላከያ፣ የጥገና እና የስነ-ውበት የጥርስ ህክምና።',
-    bookTreatment: 'ይህንን ይምረጡ',
-    howItWorksTitle: 'ቀላል 4 ደረጃዎች',
-    howItWorksSub: 'ቀላል እና ምቹ የቀጠሮ አያያዝ ሂደት ከመጀመሪያው እስከ መጨረሻ።',
-    step1Title: 'ኦንላይን ቀጠሮ',
-    step1Desc: 'የሚፈልጉትን ህክምና እና ምቹ ሰዓት በደቂቃዎች ውስጥ ይምረጡ።',
-    step2Title: 'የመጀመሪያ ምርመራ',
-    step2Desc: 'በዘመናዊ መሳሪያዎች የተሟላ የጥርስ ምርመራ ይደረጋል።',
-    step3Title: 'ህክምናውን ማከናወን',
-    step3Desc: 'በጥንቃቄ እና ከህመም ነፃ በሆነ መንገድ ህክምናው ይሰጣል።',
-    step4Title: 'ቀጣይ ክትትል',
-    step4Desc: 'ወቅታዊ የኤስኤምኤስ (SMS) ማሳሰቢያዎች እና ክትትል ይደረጋል።',
-    patientJourneysTitle: 'የታካሚዎች ፈገግታ ውጤት',
-    patientJourneysSub: 'በክሊኒካችን የተገኙ እውነተኛ የጥርስ ጤና እና ውበት ውጤቶች።',
-    case1Title: 'የጥርስ ማንጣት እና የውበት ህክምና',
-    case1Quote: '"በጣም ምቹ እና ከህመም ነፃ የሆነ ህክምና ነው ያገኘሁት። ሰራተኞቹ እጅግ በጣም ተግባቢ ናቸው።"',
-    case2Title: 'የጥርስ ተከላ እና ጥገና',
-    case2Quote: '"የተተከለው ጥርስ ከተፈጥሮ ጥርሴ ጋር ፍጹም የተስማማ ነው። በሙሉ እምነት ማኘክ ችያለሁ።"',
-    specialtiesTitle: 'ልዩ የህክምና ዘርፎች',
-    specialtiesSub: 'የጥርስ ጤናዎን ለመጠበቅ የተደራጁ የህክምና ዘርፎች።',
-    faqTitle: 'ተደጋግመው የሚጠየቁ ጥያቄዎች',
-    faqSub: 'ስለ ህክምናዎች እና ቀጠሮዎች ጠቃሚ መረጃዎች።',
-    hoursTitle: 'የስራ ሰዓት',
-    emergencyHotlineTitle: 'አስቸኳይ የጥርስ ህመም ስልክ',
-    emergencyHotlineSub: 'ከፍተኛ የጥርስ ህመም ካጋጠመዎት በቀጥታ ይደውሉልን፦',
-    reserveVisitTitle: 'ለጤናማ ፈገግታዎ ቀጠሮ ይያዙ',
-    reserveVisitSub: 'ኦንላይን ቀጠሮዎን በአጭር ጊዜ ውስጥ ይያዙ። ፈጣን የኤስኤምኤስ ማረጋገጫ ይደርስዎታል።',
-    directReserveBtn: 'ኦንላይን ቀጠሮ ይያዙ',
-    aboutClinicTitle: 'ዘመናዊ የጥርስ ህክምና ማዕከል',
-    aboutClinicDesc: 'ታካሚዎችን በቅድሚያ በማስቀደም፣ ዘመናዊ ቴክኖሎጂን ከሙያዊ ክህሎት ጋር በማጣመር ጥራት ያለው ህክምና እንሰጣለን።',
-    poweredBy: 'በ Sinna Dental AI የታገዘ · የክሊኒክ ሲስተም',
+    gateTitle: 'እንኳን ወደ ናሆም ዴንታል ስፔሻሊቲ ክሊኒክ በደህና መጡ',
+    gateSubtitle: 'አገልግሎቶችን ለመመልከት እና በቴሌብር ወይም በሲቢኢ ብር ቀጠሮ ለመያዝ ቋንቋ ይምረጡ።',
+    navHome: 'መነሻ',
+    navServices: 'አገልግሎቶች',
+    navAbout: 'ስለ እኛ',
+    navResults: 'ውጤቶች',
+    navFaq: 'ጥያቄዎች',
+    staffPortal: 'የሰራተኞች መግቢያ',
+    heroEyebrow: 'በኢትዮጵያ ግንባር ቀደም የጥርስ ስፔሻሊቲ ማዕከል',
+    heroTitleLine1: 'ዘመናዊ የጥርስ ህክምና እና',
+    heroTitleLine2: 'የስፔሻሊስት ቀዶ ጥገና',
+    heroTitleLine3: 'በአዲስ አበባ',
+    heroSubtitle:
+      'ከፍተኛ የንጽህና ደረጃ፣ 3D ዲጂታል ራጅ፣ የጥርስ ተከላ እና የብሬስ ህክምና በቦሌ መድኃኔዓለም ሞርኒንግ ስታር ሞል።',
+    bookCta: 'ቀጠሮ ይያዙ',
+    exploreCta: 'ሁሉንም አገልግሎቶች ይመልከቱ',
+    trustRating: '4.9 / 5 የተረጋገጠ የታካሚ እርካታ',
+    trustDeposit: 'በ300 ብር ቴሌብር ቀጠሮ ማረጋገጫ',
+    tickerItems: [
+      'የጥርስ ተከላ እና 3D ምርመራ',
+      'ብሬስ እና የጥርስ ማስተካከል',
+      'የስር (ነርቭ) ህክምና',
+      'የጥርስ ውበት እና ማንጣት',
+      'የአፍ እና የመንጋጋ ቀዶ ጥገና',
+      'ዘመናዊ የጥርስ ሙሌት',
+    ],
+    pauseTicker: 'አቁም',
+    resumeTicker: 'አስቀጥል',
+    aboutEyebrow: 'ስለ ክሊኒካችን',
+    aboutHeading: 'ዓለም አቀፍ ደረጃውን የጠበቀ የጥርስ ስፔሻሊቲ ህክምና',
+    aboutBody:
+      'ናሆም ዴንታል ስፔሻሊቲ ክሊኒክ ልምድ ያላቸው ስፔሻሊስት ሀኪሞችን፣ ዘመናዊ ዲጂታል መሳሪያዎችን እና ጥብቅ የአውቶክሌቭ ንጽህና ስርዓትን አጣምሮ የያዘ ማዕከል ነው።',
+    aboutBars: [
+      { label: 'የሆስፒታል ደረጃ ንጽህና እና ስቴሪላይዜሽን', pct: 100 },
+      { label: 'ያለ ህመም ምቹ የህክምና አገልግሎት', pct: 99 },
+      { label: 'የ 3D ዲጂታል ምርመራ ትክክለኛነት', pct: 98 },
+    ],
+    aboutCta: 'ሀኪሞቻችንን ይመልከቱ',
+    stats: [
+      { value: '15k+', label: 'የታከሙ ታካሚዎች' },
+      { value: '14+', label: 'ዓመታት ክሊኒካዊ ልምድ' },
+      { value: '99%', label: 'የታካሚ እርካታ' },
+      { value: '20+', label: 'ልዩ የህክምና ዘርፎች' },
+    ],
+    servicesEyebrow: 'የህክምና ዘርፎቻችን',
+    servicesHeading: 'ለጤናማ እና ውብ ፈገግታ የተዘጋጁ አገልግሎቶች',
+    viewAllServices: 'ሁሉንም ዋጋዎች ይመልከቱ',
+    hideAllServices: 'ዋናዎቹን ብቻ አሳይ',
+    bookTreatment: 'ህክምና ይያዙ',
+    featuredCards: [
+      {
+        title: 'የጥርስ ማጽዳት (Scaling)',
+        desc: 'በዘመናዊ አልትራሶኒክ መሳሪያ ያለ ህመም እና ያለ መቆጥቆጥ የጥርስ ድንጋይና ቆሻሻ ማጽዳት።',
+        fee: '1,500 ብር',
+        image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop&q=80',
+        serviceId: 'srv-cleaning',
+      },
+      {
+        title: 'የጥርስ ተከላ (Dental Implant)',
+        desc: 'በ3D እቅድ የሚታገዝ የታይታኒየም የጥርስ ተከላ እና ጠንካራ የሴራሚክ ሽፋን።',
+        fee: '28,000 ብር',
+        image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop&q=80',
+        serviceId: 'srv-implant',
+        featured: true,
+      },
+      {
+        title: 'የብሬስ ህክምና (Orthodontics)',
+        desc: 'በስፔሻሊስት የሚታዘዝ ዘመናዊ የብሬስ ማስተካከያ እና ምቹ የክፍያ አማራጭ።',
+        fee: '800 ብር ምርመራ',
+        image: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&auto=format&fit=crop&q=80',
+        serviceId: 'srv-braces',
+      },
+    ],
+    specialistsEyebrow: 'ስፔሻሊስት ሀኪሞች',
+    specialistsHeading: 'አንጋፋ አማካሪ ሀኪሞቻችን እና ቀዶ ጠጋኞች',
+    bookWithDoctor: 'ከሀኪሙ ጋር ይያዙ',
+    baEyebrow: 'ክሊኒካዊ ውጤቶች',
+    baHeading: 'የታከሙ ታካሚዎች እውነተኛ ውጤቶች',
+    baDesc: 'ከህክምናው በፊት እና በኋላ ያለውን ልዩነት ለማየት መስመሩን ወደ ግራ እና ቀኝ ያንሸራትቱ።',
+    baBefore: 'ከህክምና በፊት',
+    baAfter: 'ከህክምና በኋላ',
+    baCaption: 'ተፈጥሯዊ የጥርስ ቀለም እና ትክክለኛ አሰላለፍ',
+    locationHeading: 'ናሆም ዴንታል ስፔሻሊቲ ክሊኒክን ይጎብኙ',
+    mapsBtn: 'ጉግል ካርታ ይክፈቱ',
+    callBtn: 'ወደ መቀበያ ይደውሉ',
+    faqEyebrow: 'የታካሚ መመሪያ',
+    faqHeading: 'በተደጋጋሚ የሚጠየቁ ጥያቄዎች',
+    faqs: [
+      {
+        q: 'የ 300 ብር የቴሌብር ወይም የሲቢኢ ብር ቅድመ ክፍያ እንዴት ይሰራል?',
+        a: 'የ 300 ብር ቅድመ ክፍያ ወንበርዎን በፍጥነት በSMS ያረጋግጣል፤ ክሊኒኩ ሲደርሱም ከጠቅላላው የህክምና ሂሳብዎ ላይ ሙሉ በሙሉ ይቀነሳል።',
+      },
+      {
+        q: 'ህክምናው ወይም የጥርስ ተከላው ህመም አለው?',
+        a: 'ሁሉም ህክምናዎች በዘመናዊ ማደንዘዣ እና ጥንቃቄ በተሞላበት መንገድ ስለሚከናወኑ ህመም አይኖርም።',
+      },
+      {
+        q: 'የብሬስ ወይም ከፍተኛ ህክምናዎችን በክፍያ እቅድ (በየወሩ) መክፈል ይቻላል?',
+        a: 'አዎን፣ ግልጽ የሆነ የህክምና እቅድ እና በየጉብኝቱ ወይም በየወሩ የሚከፈል ምቹ አማራጭ አዘጋጅተናል።',
+      },
+      {
+        q: 'የክሊኒኩ የንጽህና አጠባበቅ እንዴት ነው?',
+        a: 'መሳሪያዎች በሙሉ በClass-B አውቶክሌቭ ከፍተኛ ሙቀት ይጸዳሉ እንዲሁም ለእያንዳንዱ ታካሚ በአዲስ ማሸጊያ ይከፈታሉ።',
+      },
+    ],
+    footerNote: 'በገቢዎች ሚኒስቴር ህጋዊ ፈቃድ ያለው ክሊኒክ · TIN 0049283711 · አዲስ አበባ',
+    openBookingLabel: 'ቀጠሮ ይያዙ',
   },
   om: {
-    selectLanguage: 'Afaan Filadhaa',
-    selectLanguageSub: 'Tajaajila yaala ilkaan keenyaaf afaan filadhaa',
-    openToday: 'Har\'a Banaadha',
-    bookBtn: 'Beellama',
-    exploreServices: 'Tajaajila Ilaalaa',
-    heroBadge: 'Yaala Ilkaanii Sadarkaa Ol\'aanaa · 4.9/5',
-    heroH1Pre: 'Yaala Ilkaan Keessanii Isa Gaarii',
-    heroH1Highlight: 'Asitti Argattu',
-    heroSub: 'Teknooloojii ammayyaatiin, dhukkubbiin malee yaala ilkaanii qulqullina qabu ogeeyyii beekamoodhaan.',
-    yearsExpBadge: 'Muuxannoo Waggaa 15+',
-    satisfactionBadge: '99% Itti Quufinsa Dhukkubsattootaa',
-    servicesNav: 'Tajaajiloota',
-    howItWorksNav: 'Adeemsa Yaalaa',
-    aboutNav: 'Waa\'ee Kilinikaa',
-    servicesTitle: 'Tajaajiloota Yaala Ilkaanii',
-    servicesSub: 'Isinii fi maatii keessaniif tajaajila guutuu ittisaa fi bareedina ilkaanii.',
-    bookTreatment: 'Yaala Filadhaa',
-    howItWorksTitle: 'Tarkaanfii 4 Salphaa',
-    howItWorksSub: 'Adeemsa beellama qabachuu salphaa fi ifa ta\'e.',
-    step1Title: 'Toora Interneetii Beellama',
-    step1Desc: 'Tajaajila barbaaddanii fi sa\'aatii isiniif ta\'u sekondoota muraasa keessatti filadhaa.',
-    step2Title: 'Qorannoo Jalqabaa',
-    step2Desc: 'Meeshaalee ammayyaatiin qorannoo ilkaanii guutuu gaggeessuu.',
-    step3Title: 'Yaala Keennuu',
-    step3Desc: 'Dhukkubbiin malee of-eeggannoodhaan yaala kennuu.',
-    step4Title: 'Hordoffii Itti Fufaa',
-    step4Desc: 'Ergaa gabaabaa (SMS) fi hordoffii fayyaa ilkaanii.',
-    patientJourneysTitle: 'Dhugaa Baatii Dhukkubsattootaa',
-    patientJourneysSub: 'Jijjiirama qabatamaa kilinika keenya keessatti mul\'ate.',
-    case1Title: 'Ilkaan Addeessuu fi Qulqulleessuu',
-    case1Quote: '"Yaalli ani argadhe baay\'ee mijataa fi kan dhukkubbiin hin qabnedha."',
-    case2Title: 'Ilkaan Dhaabuu (Implant)',
-    case2Quote: '"Ilkaan dhaabbate kun isa uumamaa wajjin tokkodha. Baay\'ee natti toleera."',
-    specialtiesTitle: 'Kutaa Yaala Addaa',
-    specialtiesSub: 'Fayyaa ilkaan keessaniif tajaajila addaa.',
-    faqTitle: 'Gaaffilee Yeroo Baay\'ee Gaafataman',
-    faqSub: 'Waa\'ee yaalaa fi beellamaa odeeffannoo barbaachisaa.',
-    hoursTitle: 'Sa\'aatii Hojii Kilinikaa',
-    emergencyHotlineTitle: 'Bilbila Ariifachiisaa',
-    emergencyHotlineSub: 'Dhukkubbiin ilkaanii cimaan yoo isin mudate kallattiin bilbilaa:',
-    reserveVisitTitle: 'Seecca\'aa Ta\'uuf Beellama Qabadhaa',
-    reserveVisitSub: 'Sekondii muraasa keessatti toora interneetiitiin beellama qabadhaa.',
-    directReserveBtn: 'Beellama Qabadhaa',
-    aboutClinicTitle: 'Kilinika Yaala Ilkaan Ammayyaa',
-    aboutClinicDesc: 'Dhukkubsattoota dursiisuudhaan, teknooloojii ammayyaa fi dandeettii ogeeyyiitiin tajaajila gaarii kennina.',
-    poweredBy: 'Sinna Dental AI dhaan deeggarame',
-  }
+    gateTitle: 'Baga gara Nahome Dental Speciality Clinic dhuftan',
+    gateSubtitle: 'Tajaajila ilkaanii ilaalchuu fi Telebirr ykn CBE Birrtiin beellama qabachuuf afaan keessan filadhaa.',
+    navHome: 'Fuula Jalqabaa',
+    navServices: 'Tajaajiloota',
+    navAbout: "Waa'ee Keenya",
+    navResults: "Bu'aa Yaalaa",
+    navFaq: 'Gaaffilee',
+    staffPortal: 'Seensa Hojjettootaa',
+    heroEyebrow: 'Giddugala Yaala Ilkaanii Addaa Itoophiyaa',
+    heroTitleLine1: 'Yaala Ilkaanii Ammayyaa fi',
+    heroTitleLine2: 'Baqaqsanii Yaaluu Addaa',
+    heroTitleLine3: 'Finfinneetti',
+    heroSubtitle:
+      'Qulqullina sadarkaa hospitaalaa, raajii dijitaalaa 3D, dhaabbii ilkaanii fi yaala breesii gamoo Morning Star Mall, Boleetti.',
+    bookCta: 'Beellama Qabadhaa',
+    exploreCta: 'Tajaajiloota Hunda Ilaali',
+    trustRating: 'Sadarkaa 4.9 / 5 Mirkanaa’e',
+    trustDeposit: 'Mirkaneessa Telebirr 300 ETB',
+    tickerItems: [
+      'Dhaabbii Ilkaanii & 3D CBCT',
+      'Yaala Breesii & Qajeelchuu',
+      'Yaala Narvii Ilkaanii',
+      'Miidhagina & Addeessuu',
+      'Baqaqsanii Yaaluu Afaanii',
+      'Guutuu Ilkaanii Ammayyaa',
+    ],
+    pauseTicker: 'Dhaabi',
+    resumeTicker: 'Itti fufi',
+    aboutEyebrow: "Waa'ee Klinika Keenyaa",
+    aboutHeading: 'Ogeessota Olaanoo fi Qulqullina Sadarkaa Addunyaa',
+    aboutBody:
+      'Nahome Dental Speciality Clinic ogeessota yaala ilkaanii muuxannoo olaanaa qaban, teeknooloojii dijitaalaa fi qulqullina autoclave walitti qaba.',
+    aboutBars: [
+      { label: 'Qulqullina Sadarkaa Hospitaalaa', pct: 100 },
+      { label: 'Yaala Dhukkubbii Malee fi Mijataa', pct: 99 },
+      { label: 'Qorannoo Dijitaalaa 3D Sirrii Ta’e', pct: 98 },
+    ],
+    aboutCta: 'Ogeessota Keenya Beekaa',
+    stats: [
+      { value: '15k+', label: 'Dhukkubsattoota Yaalaman' },
+      { value: '14+', label: 'Waggaa Muuxannoo' },
+      { value: '99%', label: 'Itti Quufinsa' },
+      { value: '20+', label: 'Tajaajila Addaa' },
+    ],
+    servicesEyebrow: 'Tajaajiloota Keenya',
+    servicesHeading: 'Kunuunsa Fayyaa Ilkaanii Waaraa Ta’e',
+    viewAllServices: 'Gatii Hunda Ilaali',
+    hideAllServices: 'Filatamoo Qofa Agarsiisi',
+    bookTreatment: 'Yaala Qabadhaa',
+    featuredCards: [
+      {
+        title: 'Qulqulleessa Ilkaanii',
+        desc: 'Meeshaa ultrasonic ammayyaatiin dhukkubbii malee dhagaa fi xurii ilkaanii qulqulleessuu.',
+        fee: '1,500 ETB',
+        image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop&q=80',
+        serviceId: 'srv-cleaning',
+      },
+      {
+        title: 'Dhaabbii Ilkaanii (Implant)',
+        desc: 'Dhaabbii ilkaanii titanium 3Dtiin deeggaramee fi uwwisa seraamikii cimaa.',
+        fee: '28,000 ETB',
+        image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop&q=80',
+        serviceId: 'srv-implant',
+        featured: true,
+      },
+      {
+        title: 'Yaala Breesii (Orthodontics)',
+        desc: 'Qajeelchuu ilkaanii ogeessa addaatiin qophaa’ee fi haala kaffaltii mijataa.',
+        fee: '800 ETB Qorannoo',
+        image: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&auto=format&fit=crop&q=80',
+        serviceId: 'srv-braces',
+      },
+    ],
+    specialistsEyebrow: 'Ogeessota Keenya',
+    specialistsHeading: 'Ogeessota Olaanoo fi Baqaqsanii Yaaltota',
+    bookWithDoctor: 'Ogeessa Kana Filadhaa',
+    baEyebrow: "Bu'aa Yaalaa",
+    baHeading: 'Jijjiirama Yaala Ilkaanii Mirkanaa’e',
+    baDesc: 'Garaagarummaa yaala duraa fi boodaa ilaaluuf sarara gidduu gara bitaa fi mirgaatti sochoosaa.',
+    baBefore: 'Yaala Dura',
+    baAfter: 'Yaala Booda',
+    baCaption: 'Halluu ilkaanii uumamaa fi qajeelchuu sirrii',
+    locationHeading: 'Nahome Dental Speciality Clinic Daawwadhaa',
+    mapsBtn: 'Google Maps Bani',
+    callBtn: 'Bilbilaa',
+    faqEyebrow: 'Qajeelfama Dhukkubsataa',
+    faqHeading: 'Gaaffilee Yeroo Baay’ee Gaafataman',
+    faqs: [
+      {
+        q: 'Kaffaltiin duraa Telebirr ykn CBE Birr 300 ETB akkamitti hojjeta?',
+        a: 'Kaffaltiin 300 ETB barcuma keessan battalumatti mirkaneessa; yeroo yaala xumurtan gatii waliigalaa irraa ni hir’ifama.',
+      },
+      {
+        q: 'Yaalli ilkaanii ykn dhaabbiin ilkaanii dhukkubbii qabaa?',
+        a: 'Lakki, qoricha adoochaa ammayyaa fi meeshaa sirrii fayyadamuun dhukkubbii tokko malee raawwatama.',
+      },
+      {
+        q: 'Yaala breesii fi karoora bal’aa suuta kaffaluun ni danda’amaa?',
+        a: 'Eeyyee, karoora yaalaa ifa ta’een kaffaltii ji’a ji’aan ykn daawwannaa irratti hundaa’e ni dhiyeessina.',
+      },
+      {
+        q: 'Sadarkaan qulqullina klinika keessanii maal fakkaata?',
+        a: 'Meeshaan hundi autoclave Class-B tiin qulqullaa’ee dhukkubsataa hundaaf haaraan banama.',
+      },
+    ],
+    footerNote: 'Klinika Eeyyama Seeraa Qabu · TIN 0049283711 · Finfinnee, Itoophiyaa',
+    openBookingLabel: 'Beellama Qabadhaa',
+  },
 };
 
 export function ClinicLandingPage({
-  clinicSlug,
+  clinicSlug = 'bole-dental',
   initialLang = 'en',
 }: ClinicLandingPageProps) {
   const store = useSinnaStore();
+  const clinic = store.clinics[clinicSlug] || Object.values(store.clinics)[0];
 
-  // Dynamic clinic resolution from active store:
-  // 1. If explicit clinicSlug is provided and matches a key or name, use it.
-  // 2. Otherwise, dynamically resolve to the user's active/customized clinic from the store!
-  const clinic = React.useMemo(() => {
-    if (clinicSlug) {
-      if (store.clinics[clinicSlug]) return store.clinics[clinicSlug];
-      const cleanTarget = clinicSlug.toLowerCase().replace(/[^a-z0-9]/g, '');
-      const found = Object.values(store.clinics).find(
-        (c) =>
-          c.slug.toLowerCase().replace(/[^a-z0-9]/g, '') === cleanTarget ||
-          c.name.toLowerCase().replace(/[^a-z0-9]/g, '') === cleanTarget
-      );
-      if (found) return found;
-    }
-    return store.clinics[store.activeClinicSlug] || Object.values(store.clinics)[0];
-  }, [clinicSlug, store.clinics, store.activeClinicSlug]);
-
-  // 1. Language Gate: Upfront selection before rendering content
   const [lang, setLang] = useState<BookingLang>(initialLang);
-  const [hasChosenLang, setHasChosenLang] = useState<boolean>(false);
-
-  // 2. Booking Engine Transition State
+  const [hasChosenLang, setHasChosenLang] = useState<boolean>(initialLang !== 'en');
   const [isBookingOpen, setIsBookingOpen] = useState<boolean>(false);
   const [preselectedServiceId, setPreselectedServiceId] = useState<string | undefined>(undefined);
+  const [showAllServices, setShowAllServices] = useState<boolean>(false);
+  const [sliderPos, setSliderPos] = useState<number>(54);
+  const [isDraggingSlider, setIsDraggingSlider] = useState<boolean>(false);
+  const [isTickerPaused, setIsTickerPaused] = useState<boolean>(false);
+  const [isNavWide, setIsNavWide] = useState<boolean>(true);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const [activeNavHref, setActiveNavHref] = useState<string>('#hero');
 
-  // 3. Interactive Before & After Slider State
-  const [sliderPosition, setSliderPosition] = useState<number>(50);
-  const sliderContainerRef = useRef<HTMLDivElement>(null);
-  const isDraggingSlider = useRef<boolean>(false);
-
-  // 4. Header Language Dropdown Menu State
-  const [langMenuOpen, setLangMenuOpen] = useState<boolean>(false);
-  const langMenuRef = useRef<HTMLDivElement>(null);
-
-  // 5. FAQ Accordion State
-  const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
-
-  // 6. Mobile Navigation Drawer State
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-
-  // Ref holders for GSAP animations
-  const pageContainerRef = useRef<HTMLDivElement>(null);
-  const langModalRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const heroBadgeRef = useRef<HTMLDivElement>(null);
-  const heroHeadingRef = useRef<HTMLHeadingElement>(null);
-  const heroSubRef = useRef<HTMLParagraphElement>(null);
-  const heroCtasRef = useRef<HTMLDivElement>(null);
-  const heroImageCardRef = useRef<HTMLDivElement>(null);
-  const floatingBadge1Ref = useRef<HTMLDivElement>(null);
-  const floatingBadge2Ref = useRef<HTMLDivElement>(null);
+  const headerInnerRef = useRef<HTMLDivElement>(null);
+  const menuListRef = useRef<HTMLUListElement>(null);
+  const langDialogRef = useRef<HTMLDialogElement>(null);
+  const sliderRef = useRef<HTMLDivElement>(null);
 
-  const t = LANDING_I18N[lang] || LANDING_I18N.en;
+  const copy = LANDING_I18N[lang] || LANDING_I18N.en;
 
-  // Close language menu on outside click
+  // Open native <dialog> language selector when needed (uses top-layer & native Esc handling)
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
-        setLangMenuOpen(false);
+    const dialog = langDialogRef.current;
+    if (!dialog) return;
+    if (!hasChosenLang) {
+      if (!dialog.open) {
+        try {
+          dialog.showModal();
+        } catch {
+          // Ignore if already open
+        }
       }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  // ---------------------------------------------------------------------------
-  // GSAP ANIMATION 1: LANGUAGE GATE ENTRANCE (Ultra-Fast 60fps Entrance)
-  // ---------------------------------------------------------------------------
-  useEffect(() => {
-    if (!hasChosenLang && langModalRef.current) {
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          langModalRef.current,
-          { y: 25, scale: 0.96, opacity: 0 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.4,
-            ease: 'power3.out',
-            clearProps: 'transform,scale',
-          }
-        );
-
-        gsap.fromTo(
-          '.gsap-lang-tile',
-          { y: 14, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.06,
-            duration: 0.35,
-            ease: 'power2.out',
-            delay: 0.08,
-            clearProps: 'transform',
-          }
-        );
-      }, langModalRef);
-
-      return () => ctx.revert();
+    } else if (dialog.open) {
+      dialog.close();
     }
   }, [hasChosenLang]);
 
-  // Handle language selection with instant responsive transition
-  const handleSelectLanguage = (selected: BookingLang) => {
-    if (langModalRef.current) {
-      gsap.to(langModalRef.current, {
-        scale: 0.98,
-        y: -10,
-        opacity: 0,
-        duration: 0.2,
-        ease: 'power2.in',
-        onComplete: () => {
-          setLang(selected);
-          setHasChosenLang(true);
-        },
-      });
-    } else {
-      setLang(selected);
-      setHasChosenLang(true);
-    }
-  };
-
-  // ---------------------------------------------------------------------------
-  // GSAP ANIMATION 2: MAIN PAGE MASTER TIMELINE & 100% RELIABLE REVEALS
-  // ---------------------------------------------------------------------------
+  // Responsive navigation measurement using ResizeObserver (follows modern-web-guidance navbar pattern)
   useEffect(() => {
-    if (!hasChosenLang || isBookingOpen) return;
+    const header = headerRef.current;
+    const inner = headerInnerRef.current;
+    const menu = menuListRef.current;
+    if (!header || !inner || !menu || typeof ResizeObserver === 'undefined') return;
+
+    let rafId = 0;
+    const syncNavLayout = () => {
+      header.classList.add('is-measuring');
+      header.classList.add('is-wide');
+      menu.removeAttribute('popover');
+
+      const fits = inner.scrollWidth <= inner.clientWidth + 1 && window.innerWidth >= 900;
+      setIsNavWide(fits);
+
+      if (fits) {
+        header.classList.add('is-wide');
+        menu.removeAttribute('popover');
+        setIsMobileMenuOpen(false);
+      } else {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+      }
+
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        header.classList.remove('is-measuring');
+      });
+    };
+
+    syncNavLayout();
+    const ro = new ResizeObserver(syncNavLayout);
+    ro.observe(header);
+    ro.observe(menu);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, [lang]);
+
+  // Subtle GPU-composited GSAP entrance motion, skipped under prefers-reduced-motion
+  useEffect(() => {
+    if (isBookingOpen || !hasChosenLang) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // 1. Header Dropdown Glide - Snappy 0.35s
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { y: -18, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.35,
-            ease: 'power2.out',
-            clearProps: 'all',
-          }
-        );
-      }
+      gsap.from('.hero-reveal', {
+        y: 20,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
 
-      // 2. Coordinated Hero Elements Entrance (No lingering opacity: 0)
-      const heroElements = [
-        heroBadgeRef.current,
-        heroHeadingRef.current,
-        heroSubRef.current,
-        heroCtasRef.current,
-      ].filter(Boolean);
-
-      if (heroElements.length > 0) {
-        gsap.fromTo(
-          heroElements,
-          { y: 18, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.06,
-            duration: 0.45,
-            ease: 'power2.out',
-            clearProps: 'all',
-          }
-        );
-      }
-
-      if (heroImageCardRef.current) {
-        gsap.fromTo(
-          heroImageCardRef.current,
-          { scale: 0.96, opacity: 0, y: 15 },
-          {
-            scale: 1,
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            ease: 'power2.out',
-            delay: 0.1,
-            clearProps: 'all',
-          }
-        );
-      }
-
-      // Continuous Subtle Floating Physics for Hero Badges
-      if (floatingBadge1Ref.current) {
-        gsap.to(floatingBadge1Ref.current, {
-          y: -5,
-          duration: 2.2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
-
-      if (floatingBadge2Ref.current) {
-        gsap.to(floatingBadge2Ref.current, {
-          y: -6,
-          duration: 2.6,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          delay: 0.3,
-        });
-      }
-
-      // 3. Ultra-Reliable Native IntersectionObserver Reveals with GSAP
-      // Never leaves cards hidden at opacity: 0 if triggers miss
-      const revealElements = (selector: string, stagger = 0.06) => {
-        const elements = gsap.utils.toArray<HTMLElement>(selector);
-        if (elements.length === 0) return;
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                gsap.fromTo(
-                  elements,
-                  { opacity: 0, y: 20 },
-                  {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.45,
-                    stagger,
-                    ease: 'power2.out',
-                    clearProps: 'all',
-                  }
-                );
-                observer.disconnect();
-              }
-            });
+      gsap.utils.toArray<HTMLElement>('.section-reveal').forEach((el) => {
+        gsap.from(el, {
+          y: 24,
+          opacity: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 86%',
+            once: true,
           },
-          { threshold: 0.1 }
-        );
-
-        const container = elements[0].closest('section') || elements[0].parentElement;
-        if (container) {
-          observer.observe(container);
-        }
-      };
-
-      revealElements('.gsap-service-card', 0.07);
-      revealElements('.gsap-step-card', 0.06);
-      revealElements('.gsap-outcome-card', 0.08);
-      revealElements('.gsap-dept-card', 0.05);
-      revealElements('.gsap-faq-item', 0.05);
-
-      const bookActionCard = document.querySelector<HTMLElement>('.gsap-book-card');
-      if (bookActionCard) {
-        const bookObserver = new IntersectionObserver(
-          (entries) => {
-            if (entries[0]?.isIntersecting) {
-              gsap.fromTo(
-                bookActionCard,
-                { opacity: 0, scale: 0.97, y: 15 },
-                {
-                  opacity: 1,
-                  scale: 1,
-                  y: 0,
-                  duration: 0.5,
-                  ease: 'power2.out',
-                  clearProps: 'all',
-                }
-              );
-              bookObserver.disconnect();
-            }
-          },
-          { threshold: 0.15 }
-        );
-        bookObserver.observe(bookActionCard);
-      }
-    }, pageContainerRef);
+        });
+      });
+    }, rootRef);
 
     return () => ctx.revert();
-  }, [hasChosenLang, isBookingOpen]);
+  }, [isBookingOpen, hasChosenLang]);
 
-  // Before & After Drag Handlers
+  // Interactive Before/After comparison drag
   const handleSliderMove = (clientX: number) => {
-    if (!sliderContainerRef.current) return;
-    const rect = sliderContainerRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const percentage = Math.max(5, Math.min(95, (x / rect.width) * 100));
-    setSliderPosition(percentage);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (e.touches[0]) {
-      handleSliderMove(e.touches[0].clientX);
-    }
-  };
-
-  const handleMouseDown = () => {
-    isDraggingSlider.current = true;
+    if (!sliderRef.current) return;
+    const rect = sliderRef.current.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSliderPos(Math.max(8, Math.min(92, pct)));
   };
 
   useEffect(() => {
-    const handleMouseUp = () => {
-      isDraggingSlider.current = false;
+    const onMove = (e: MouseEvent | TouchEvent) => {
+      if (!isDraggingSlider) return;
+      const clientX = 'touches' in e ? e.touches[0]?.clientX ?? 0 : e.clientX;
+      handleSliderMove(clientX);
     };
-    const handleGlobalMouseMove = (e: MouseEvent) => {
-      if (isDraggingSlider.current) {
-        handleSliderMove(e.clientX);
-      }
-    };
+    const onUp = () => setIsDraggingSlider(false);
 
-    window.addEventListener('mouseup', handleMouseUp);
-    window.addEventListener('mousemove', handleGlobalMouseMove);
+    if (isDraggingSlider) {
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchend', onUp);
+    }
     return () => {
-      window.removeEventListener('mouseup', handleMouseUp);
-      window.removeEventListener('mousemove', handleGlobalMouseMove);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      window.removeEventListener('touchend', onUp);
     };
-  }, []);
+  }, [isDraggingSlider]);
 
-  // Action: Select service and open booking
-  const handleSelectService = (serviceId: string) => {
+  const openBooking = (serviceId?: string) => {
     setPreselectedServiceId(serviceId);
     setIsBookingOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Scroll to section helper
-  const scrollToSection = (id: string) => {
-    setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  const scrollToSection = (href: string) => {
+    setActiveNavHref(href);
+    setIsMobileMenuOpen(false);
+    const menuEl = menuListRef.current as (HTMLUListElement & { hidePopover?: () => void }) | null;
+    if (menuEl && typeof menuEl.hidePopover === 'function') {
+      try {
+        menuEl.hidePopover();
+      } catch {
+        // Ignore if already closed
+      }
+    }
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  // ---------------------------------------------------------------------------
-  // STEP 0: SEAMLESS DIRECT TRANSITION TO PATIENT BOOKING PORTAL (NO SCRIM/MODAL)
-  // ---------------------------------------------------------------------------
+  const navItems = useMemo(
+    () => [
+      { href: '#hero', label: copy.navHome },
+      { href: '#services', label: copy.navServices },
+      { href: '#about', label: copy.navAbout },
+      { href: '#results', label: copy.navResults },
+      { href: '#faq', label: copy.navFaq },
+    ],
+    [copy]
+  );
+
+  // Full dynamic booking workflow view
   if (isBookingOpen) {
     return (
-      <div className="min-h-screen bg-white animate-in fade-in duration-200">
-        <PatientBookingPortal
-          clinicSlug={clinic.slug}
-          initialLang={lang}
-          skipLanguageModal={true}
-          initialServiceId={preselectedServiceId}
-          onBackToApp={() => {
-            setIsBookingOpen(false);
-            setPreselectedServiceId(undefined);
-          }}
-        />
-      </div>
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // STEP 1: 2027 TOP 0.0001% LUXURY UPFRONT LANGUAGE SELECTION GATE (GSAP Animated)
-  // ---------------------------------------------------------------------------
-  if (!hasChosenLang) {
-    return (
-      <div className="min-h-screen bg-[#F4F5F7] flex items-center justify-center p-4 selection:bg-[#1E50FF] selection:text-white relative overflow-hidden">
-        
-        {/* Subtle Ambient Radial Lighting */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-blue-500/8 via-cyan-400/5 to-emerald-400/8 rounded-full blur-3xl pointer-events-none" />
-
-        {/* Luxury Language Card with Enhanced Studio Elevation Shadow */}
-        <div
-          ref={langModalRef}
-          className="relative max-w-md w-full bg-white/98 backdrop-blur-2xl rounded-3xl border border-slate-200/90 shadow-[0_30px_90px_-15px_rgba(15,23,42,0.22),0_0_60px_-10px_rgba(30,80,255,0.20)] p-7 sm:p-9 space-y-6 text-center z-10 transition-transform"
-        >
-          {/* Top Verification Pill */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span suppressHydrationWarning>{clinic.name} · Verified Practice</span>
-          </div>
-
-          {/* Clinic Brand Identity Mark */}
-          <div className="space-y-3">
-            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 text-white flex items-center justify-center mx-auto shadow-lg shadow-slate-950/20 ring-4 ring-slate-100">
-              <svg className="w-7 h-7 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2C8 2 5 4.5 5 8c0 3 1.5 6 2 9 .4 2.4 1.5 5 5 5s4.6-2.6 5-5c.5-3 2-6 2-9 0-3.5-3-6-7-6z" />
-                <path d="M12 2v7" />
-              </svg>
-            </div>
-            
-            <div>
-              <h2 suppressHydrationWarning className="text-xl sm:text-2xl font-black tracking-tight text-slate-950">
-                {clinic.name}
-              </h2>
-              <div className="inline-flex items-center gap-1.5 text-xs text-slate-500 font-mono mt-1">
-                <MapPin className="w-3 h-3 text-rose-500 shrink-0" />
-                <span suppressHydrationWarning>{clinic.location.split(',')[0]} · Addis Ababa, Ethiopia</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Section Prompt */}
-          <div className="space-y-1 pt-1 border-t border-slate-100">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Select Language · ቋንቋ ይምረጡ · Afaan Filadhaa
-            </p>
-            <p className="text-[11px] text-slate-400">
-              Choose your language to proceed to clinic services and online booking
-            </p>
-          </div>
-
-          {/* 3 Luxury Sculpted Language Tiles */}
-          <div className="space-y-2.5">
-            {/* 1. English */}
-            <button
-              type="button"
-              onClick={() => handleSelectLanguage('en')}
-              className="gsap-lang-tile w-full p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 bg-slate-50/60 hover:bg-white hover:border-[#1E50FF] hover:ring-2 hover:ring-[#1E50FF]/15 shadow-2xs hover:shadow-md transition-all duration-200 flex items-center justify-between group cursor-pointer active:scale-[0.98]"
-            >
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-slate-900 text-white font-mono font-bold text-xs flex items-center justify-center transition-transform group-hover:scale-105 shadow-2xs">
-                  EN
-                </div>
-                <div className="text-left">
-                  <p className="text-sm font-bold text-slate-950 group-hover:text-[#1E50FF] transition-colors">
-                    English
-                  </p>
-                  <p className="text-[11px] text-slate-400">International Dental Care Standard</p>
-                </div>
-              </div>
-              <div className="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-blue-50 text-slate-400 group-hover:text-[#1E50FF] flex items-center justify-center transition-colors">
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </div>
-            </button>
-
-            {/* 2. Amharic */}
-            <button
-              type="button"
-              onClick={() => handleSelectLanguage('am')}
-              className="gsap-lang-tile w-full p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 bg-slate-50/60 hover:bg-white hover:border-[#1E50FF] hover:ring-2 hover:ring-[#1E50FF]/15 shadow-2xs hover:shadow-md transition-all duration-200 flex items-center justify-between group cursor-pointer active:scale-[0.98]"
-            >
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#1E50FF] to-sky-400 text-white font-mono font-bold text-xs flex items-center justify-center transition-transform group-hover:scale-105 shadow-2xs font-amharic">
-                  አማ
-                </div>
-                <div className="text-left">
-                  <p className="text-sm font-bold text-slate-950 group-hover:text-[#1E50FF] transition-colors font-amharic">
-                    አማርኛ (Amharic)
-                  </p>
-                  <p className="text-[11px] text-slate-400">የአማርኛ ቋንቋ የክሊኒክ አገልግሎት</p>
-                </div>
-              </div>
-              <div className="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-blue-50 text-slate-400 group-hover:text-[#1E50FF] flex items-center justify-center transition-colors">
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </div>
-            </button>
-
-            {/* 3. Afaan Oromoo */}
-            <button
-              type="button"
-              onClick={() => handleSelectLanguage('om')}
-              className="gsap-lang-tile w-full p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 bg-slate-50/60 hover:bg-white hover:border-[#1E50FF] hover:ring-2 hover:ring-[#1E50FF]/15 shadow-2xs hover:shadow-md transition-all duration-200 flex items-center justify-between group cursor-pointer active:scale-[0.98]"
-            >
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 text-white font-mono font-bold text-xs flex items-center justify-center transition-transform group-hover:scale-105 shadow-2xs">
-                  OM
-                </div>
-                <div className="text-left">
-                  <p className="text-sm font-bold text-slate-950 group-hover:text-[#1E50FF] transition-colors">
-                    Afaan Oromoo
-                  </p>
-                  <p className="text-[11px] text-slate-400">Tajaajila yaala ilkaanii afaan oromootiin</p>
-                </div>
-              </div>
-              <div className="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-blue-50 text-slate-400 group-hover:text-[#1E50FF] flex items-center justify-center transition-colors">
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </div>
-            </button>
-          </div>
-
-          {/* Bottom Trust Assurance */}
-          <div className="pt-2 text-[11px] text-slate-500 flex items-center justify-center gap-1.5 border-t border-slate-100">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>Direct online chair booking · Instant SMS confirmation · 100% Free</span>
-          </div>
-        </div>
-      </div>
+      <PatientBookingPortal
+        clinicSlug={clinic.slug}
+        initialLang={lang}
+        skipLanguageModal={true}
+        initialServiceId={preselectedServiceId}
+        onBackToApp={() => setIsBookingOpen(false)}
+      />
     );
   }
 
   return (
     <div
-      ref={pageContainerRef}
-      className="min-h-screen bg-[#F4F5F7] text-slate-900 font-sans antialiased selection:bg-[#1E50FF] selection:text-white relative"
+      ref={rootRef}
+      className="min-h-dvh bg-[#F7F8F7] text-[#0F291A] font-sans selection:bg-[#B2F12E] selection:text-[#133622] pb-20 md:pb-0"
     >
+      <SmsToast />
 
-      {/* --------------------------------------------------------------------------- */}
-      {/* 1. MINDLY-STYLE FLOATING NAVBAR (GSAP Animated)                             */}
-      {/* --------------------------------------------------------------------------- */}
-      <header
-        ref={headerRef}
-        className="sticky top-0 z-40 bg-[#F4F5F7]/90 backdrop-blur-md border-b border-slate-200/70 transition-all"
+      {/* Native <dialog> Language Gate (Modal, Top Layer, Esc dismissible -> defaults to EN) */}
+      <dialog
+        ref={langDialogRef}
+        aria-labelledby="lang-gate-title"
+        onCancel={() => setHasChosenLang(true)}
+        className="clinic-modal m-auto max-w-md w-[calc(100%-2rem)] rounded-[28px] border border-[#133622]/15 bg-white p-0 shadow-2xl text-[#0F291A] open:animate-in open:fade-in open:zoom-in-95"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          
-          {/* Left Brand Wordmark */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-slate-950 text-white flex items-center justify-center shrink-0 shadow-xs">
-              <svg className="w-4 h-4 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2C8 2 5 4.5 5 8c0 3 1.5 6 2 9 .4 2.4 1.5 5 5 5s4.6-2.6 5-5c.5-3 2-6 2-9 0-3.5-3-6-7-6z" />
-                <path d="M12 2v7" />
-              </svg>
-            </div>
-            <div className="leading-tight">
-              <span suppressHydrationWarning className="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 truncate block max-w-[170px] sm:max-w-xs">
+        <div className="bg-[#133622] text-white px-7 py-6 relative overflow-clip">
+          <div className="clinic-diagonal-stripes absolute inset-0 pointer-events-none" />
+          <div className="relative z-10 flex items-center gap-3 mb-3">
+            <span className="w-10 h-10 rounded-full bg-[#B2F12E] text-[#133622] flex items-center justify-center shadow-sm">
+              <Globe className="w-5 h-5" />
+            </span>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#B2F12E]">
                 {clinic.name}
-              </span>
-            </div>
-          </div>
-
-          {/* Center: Mindly Floating Pill Nav (Services · How It Works · About) */}
-          <nav className="hidden md:flex items-center bg-white/80 backdrop-blur-md border border-slate-200/90 rounded-full p-1 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
-            <button
-              onClick={() => scrollToSection('services-section')}
-              className="px-4 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all cursor-pointer"
-            >
-              {t.servicesNav}
-            </button>
-            <button
-              onClick={() => scrollToSection('process-section')}
-              className="px-4 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all cursor-pointer"
-            >
-              {t.howItWorksNav}
-            </button>
-            <button
-              onClick={() => scrollToSection('about-section')}
-              className="px-4 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-all cursor-pointer"
-            >
-              {t.aboutNav}
-            </button>
-          </nav>
-
-          {/* Right: Language Pill Dropdown + "Book" Pill Button */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            
-            {/* Language Switcher Pill */}
-            <div ref={langMenuRef} className="relative">
-              <button
-                onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:text-slate-950 transition-all shadow-2xs cursor-pointer"
-                title="Change Language"
-              >
-                <Globe className="w-3.5 h-3.5 text-slate-500" />
-                <span className="font-mono text-xs font-bold">
-                  {lang === 'en' ? 'EN' : lang === 'am' ? 'አማ' : 'ORO'}
-                </span>
-                <ChevronDown className="w-3 h-3 text-slate-400" />
-              </button>
-
-              {langMenuOpen && (
-                <div className="absolute right-0 mt-1.5 w-36 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 space-y-1 z-50 text-xs animate-spring-pop">
-                  <button
-                    onClick={() => {
-                      setLang('en');
-                      setLangMenuOpen(false);
-                    }}
-                    className={`w-full text-left px-3 py-1.5 rounded-xl font-semibold flex items-center justify-between ${lang === 'en' ? 'bg-slate-100 text-[#1E50FF]' : 'text-slate-700 hover:bg-slate-50'}`}
-                  >
-                    <span>English</span>
-                    {lang === 'en' && <Check className="w-3.5 h-3.5" />}
-                  </button>
-                  <button
-                    onClick={() => {
-                      setLang('am');
-                      setLangMenuOpen(false);
-                    }}
-                    className={`w-full text-left px-3 py-1.5 rounded-xl font-semibold flex items-center justify-between font-amharic ${lang === 'am' ? 'bg-slate-100 text-[#1E50FF]' : 'text-slate-700 hover:bg-slate-50'}`}
-                  >
-                    <span>አማርኛ</span>
-                    {lang === 'am' && <Check className="w-3.5 h-3.5" />}
-                  </button>
-                  <button
-                    onClick={() => {
-                      setLang('om');
-                      setLangMenuOpen(false);
-                    }}
-                    className={`w-full text-left px-3 py-1.5 rounded-xl font-semibold flex items-center justify-between ${lang === 'om' ? 'bg-slate-100 text-[#1E50FF]' : 'text-slate-700 hover:bg-slate-50'}`}
-                  >
-                    <span>Afaan Oromoo</span>
-                    {lang === 'om' && <Check className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Mindly-style High-Contrast "Book" CTA Pill */}
-            <button
-              onClick={() => setIsBookingOpen(true)}
-              className="inline-flex items-center justify-center gap-1 px-4 sm:px-5 py-2 rounded-full bg-slate-950 hover:bg-slate-800 active:scale-95 text-white font-bold text-xs tracking-wide shadow-sm hover:shadow-md transition-all cursor-pointer whitespace-nowrap"
-            >
-              <span>{t.bookBtn}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 ml-0.5" />
-            </button>
-
-            {/* Mobile Hamburger Menu Toggle */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 rounded-xl text-slate-700 hover:bg-white border border-slate-200"
-              aria-label="Toggle Menu"
-            >
-              <Menu className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown Nav */}
-        {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 text-xs font-bold text-slate-700">
-            <button onClick={() => scrollToSection('services-section')} className="block w-full text-left py-1.5 hover:text-[#1E50FF]">
-              {t.servicesNav}
-            </button>
-            <button onClick={() => scrollToSection('process-section')} className="block w-full text-left py-1.5 hover:text-[#1E50FF]">
-              {t.howItWorksNav}
-            </button>
-            <button onClick={() => scrollToSection('about-section')} className="block w-full text-left py-1.5 hover:text-[#1E50FF]">
-              {t.aboutNav}
-            </button>
-          </div>
-        )}
-      </header>
-
-      {/* --------------------------------------------------------------------------- */}
-      {/* 2. HERO SECTION (GSAP Orchestrated Animation)                               */}
-      {/* --------------------------------------------------------------------------- */}
-      <section className="relative pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-6">
-              
-              {/* Trust Badge */}
-              <div
-                ref={heroBadgeRef}
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200/90 shadow-2xs"
-              >
-                <div className="flex items-center text-amber-400">
-                  <Star className="w-3 h-3 fill-current" />
-                  <Star className="w-3 h-3 fill-current" />
-                  <Star className="w-3 h-3 fill-current" />
-                  <Star className="w-3 h-3 fill-current" />
-                  <Star className="w-3 h-3 fill-current" />
-                </div>
-                <span className="text-xs font-semibold text-slate-700">
-                  {t.heroBadge}
-                </span>
-              </div>
-
-              {/* High-Contrast Bold Headline */}
-              <h1
-                ref={heroHeadingRef}
-                className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.12]"
-              >
-                {t.heroH1Pre}{' '}
-                <span className="text-[#1E50FF] inline-block">
-                  {t.heroH1Highlight}
-                </span>
-              </h1>
-
-              {/* Subtitle */}
-              <p
-                ref={heroSubRef}
-                className="text-sm sm:text-base text-slate-600 max-w-lg leading-relaxed"
-              >
-                {t.heroSub}
               </p>
-
-              {/* Dual Action CTAs */}
-              <div
-                ref={heroCtasRef}
-                className="flex flex-wrap items-center gap-3 pt-1"
-              >
-                <button
-                  onClick={() => setIsBookingOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-slate-950 hover:bg-slate-800 active:scale-95 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md transition-all cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4" />
-                  <span>{t.bookBtn}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  onClick={() => scrollToSection('services-section')}
-                  className="inline-flex items-center justify-center px-5 py-3.5 rounded-full bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-200 shadow-2xs transition-all cursor-pointer"
-                >
-                  <span>{t.exploreServices}</span>
-                </button>
-              </div>
-
-              {/* Micro Trust Indicators */}
-              <div className="pt-3 flex flex-wrap items-center gap-5 text-xs text-slate-500 font-medium border-t border-slate-200/80">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span>Instant SMS confirmation</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E50FF]" />
-                  <span>Telebirr & CBE Cashless POS</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Hero Visual: Universal Shared Dental Technology & Care */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-sm lg:max-w-none">
-                
-                {/* Operatory Visual Card */}
-                <div
-                  ref={heroImageCardRef}
-                  className="rounded-3xl overflow-hidden border-4 border-white shadow-xl aspect-[4/3] sm:aspect-[16/12] bg-slate-200"
-                >
-                  <img
-                    src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&auto=format&fit=crop&q=80"
-                    alt="Clinical Operatory Standard"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Floating Experience Chip (Continuous GSAP float) */}
-                <div
-                  ref={floatingBadge1Ref}
-                  className="absolute -top-3 -left-3 bg-white/95 backdrop-blur-md p-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-2.5"
-                >
-                  <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold text-xs border border-emerald-200">
-                    15+
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-slate-900">{t.yearsExpBadge}</p>
-                    <p className="text-[10px] text-slate-400">Clinical Standards</p>
-                  </div>
-                </div>
-
-                {/* Floating Satisfaction Chip (Continuous GSAP float) */}
-                <div
-                  ref={floatingBadge2Ref}
-                  className="absolute -bottom-3 -right-3 bg-white/95 backdrop-blur-md p-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-2.5"
-                >
-                  <div className="w-8 h-8 rounded-xl bg-[#1E50FF]/10 text-[#1E50FF] flex items-center justify-center">
-                    <HeartHandshake className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-slate-900">{t.satisfactionBadge}</p>
-                    <p className="text-[10px] text-slate-400">Verified Patients</p>
-                  </div>
-                </div>
-              </div>
+              <h1 id="lang-gate-title" className="text-lg font-extrabold leading-tight">
+                Select Language / ቋንቋ ይምረጡ
+              </h1>
             </div>
           </div>
+          <p className="relative z-10 text-xs text-emerald-100/85 leading-relaxed">
+            {copy.gateSubtitle}
+          </p>
         </div>
-      </section>
 
-      {/* --------------------------------------------------------------------------- */}
-      {/* 3. REPEATING ROYAL BLUE RIBBON                                             */}
-      {/* --------------------------------------------------------------------------- */}
-      <div className="w-full bg-[#1E50FF] text-white py-3 overflow-hidden select-none shadow-xs">
-        <div className="flex items-center gap-8 whitespace-nowrap animate-marquee">
-          {[1, 2, 3].map((rep) => (
-            <React.Fragment key={rep}>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
-                <Stethoscope className="w-3.5 h-3.5 text-cyan-200" />
-                <span>General Dentistry</span>
+        <div className="p-6 space-y-2.5 bg-white">
+          {(
+            [
+              { code: 'en' as BookingLang, title: 'English', sub: 'International & Clinical View' },
+              { code: 'am' as BookingLang, title: 'አማርኛ (Amharic)', sub: 'ሙሉ የኢትዮጵያ ክሊኒካዊ አገልግሎት' },
+              { code: 'om' as BookingLang, title: 'Afaan Oromoo', sub: 'Tajaajila Yaala Ilkaanii Addaa' },
+            ] as const
+          ).map((item, idx) => (
+            <button
+              key={item.code}
+              type="button"
+              autoFocus={idx === 0}
+              onClick={() => {
+                setLang(item.code);
+                setHasChosenLang(true);
+              }}
+              className="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl border border-slate-200 hover:border-[#133622] hover:bg-[#F7F8F7] transition-colors text-left group focus-visible:outline-2 focus-visible:outline-[#133622]"
+            >
+              <div>
+                <p className="text-sm font-extrabold text-[#0F291A]">{item.title}</p>
+                <p className="text-xs text-[#526058]">{item.sub}</p>
               </div>
-              <Sparkles className="w-3 h-3 text-white/40" />
-
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-200" />
-                <span>Teeth Whitening</span>
-              </div>
-              <Sparkles className="w-3.5 h-3.5 text-white/40" />
-
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
-                <ShieldCheck className="w-3.5 h-3.5 text-cyan-200" />
-                <span>Dental Implants</span>
-              </div>
-              <Sparkles className="w-3.5 h-3.5 text-white/40" />
-
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
-                <Award className="w-3.5 h-3.5 text-cyan-200" />
-                <span>Dental Sealants</span>
-              </div>
-              <Sparkles className="w-3.5 h-3.5 text-white/40" />
-
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
-                <HeartHandshake className="w-3.5 h-3.5 text-cyan-200" />
-                <span>Emergency Care</span>
-              </div>
-              <Sparkles className="w-3.5 h-3.5 text-white/40" />
-            </React.Fragment>
+              <span className="w-8 h-8 rounded-full bg-[#133622] text-[#B2F12E] flex items-center justify-center group-hover:scale-105 transition-transform">
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </button>
           ))}
+        </div>
+      </dialog>
+
+      {/* 1. TOP UTILITY STRIP (Dark Forest Green + Angled Electric-Lime Social Cap) */}
+      <div className="bg-[#133622] text-white text-xs border-b border-[#1E4F34] relative overflow-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 min-h-[42px]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 py-2 text-emerald-50/90 font-medium">
+            <a
+              href={`tel:${clinic.phone.replace(/\s+/g, '')}`}
+              className="inline-flex items-center gap-1.5 hover:text-[#B2F12E] transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#B2F12E]" />
+              <span className="font-mono">{clinic.phone}</span>
+            </a>
+            <span className="hidden sm:inline-flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#B2F12E]" />
+              <span>{clinic.openHours}</span>
+            </span>
+            <span className="hidden lg:inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#B2F12E]" />
+              <span>{clinic.location}</span>
+            </span>
+          </div>
+
+          {/* Angled Electric Lime Social & Direct Action Cap */}
+          <div
+            className="bg-[#B2F12E] text-[#133622] py-1.5 pl-8 pr-3 sm:pr-4 flex items-center gap-2 ml-auto self-stretch"
+            style={{ clipPath: 'polygon(14px 0, 100% 0, 100% 100%, 0 100%)' }}
+          >
+            <a
+              href={`https://t.me/${clinic.telegramChannel}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Clinic Telegram Channel"
+              className="w-6 h-6 rounded-full bg-[#133622] text-[#B2F12E] flex items-center justify-center hover:scale-105 transition-transform"
+            >
+              <Send className="w-3 h-3" />
+            </a>
+            <a
+              href={`https://instagram.com/${clinic.instagramHandle}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Clinic Instagram"
+              className="w-6 h-6 rounded-full bg-[#133622] text-[#B2F12E] flex items-center justify-center hover:scale-105 transition-transform"
+            >
+              <Instagram className="w-3 h-3" />
+            </a>
+            <a
+              href={clinic.googleMapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Google Maps Location"
+              className="w-6 h-6 rounded-full bg-[#133622] text-[#B2F12E] flex items-center justify-center hover:scale-105 transition-transform"
+            >
+              <MapPin className="w-3 h-3" />
+            </a>
+            <Link
+              href="/login"
+              className="ml-1 text-[11px] font-extrabold uppercase tracking-wide text-[#133622] hover:underline inline-flex items-center gap-1"
+            >
+              <Lock className="w-3 h-3" />
+              <span className="hidden sm:inline">{copy.staffPortal}</span>
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* --------------------------------------------------------------------------- */}
-      {/* 4. ABOUT SECTION                                                            */}
-      {/* --------------------------------------------------------------------------- */}
-      <section id="about-section" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <div className="lg:col-span-5 relative">
-              <div className="rounded-3xl overflow-hidden border-4 border-slate-100 shadow-lg aspect-square">
-                <img
-                  src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&auto=format&fit=crop&q=80"
-                  alt="Clinical Consultation"
-                  className="w-full h-full object-cover"
-                />
+      {/* 2. STICKY MAIN HEADER (Semantic Single-Nav Architecture) */}
+      <header
+        ref={headerRef}
+        className="clinic-header is-wide sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_16px_-6px_rgba(19,54,34,0.08)]"
+      >
+        <div
+          ref={headerInnerRef}
+          className="clinic-header-inner max-w-7xl mx-auto px-4 sm:px-6 h-[74px] flex items-center justify-between gap-4"
+        >
+          {/* Brand Wordmark */}
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('#hero');
+            }}
+            className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-[#133622] rounded-xl"
+          >
+            <span className="w-10 h-10 rounded-full bg-[#B2F12E] text-[#133622] flex items-center justify-center shadow-sm ring-1 ring-[#133622]/15">
+              <Stethoscope className="w-5 h-5 stroke-[2.2]" />
+            </span>
+            <div className="leading-tight">
+              <span className="block text-[15px] sm:text-base font-extrabold tracking-tight text-[#0F291A]">
+                {clinic.name}
+              </span>
+              <span className="block text-[11px] font-semibold text-[#526058] tracking-wide">
+                Addis Ababa · Specialty Care
+              </span>
+            </div>
+          </a>
+
+          {/* Navigation + Actions */}
+          <nav aria-label="Primary" className="flex items-center gap-3">
+            <ul
+              ref={menuListRef}
+              id="clinic-site-menu"
+              className={`clinic-site-menu ${
+                !isNavWide
+                  ? 'rounded-2xl bg-white border border-slate-200 shadow-2xl p-3 space-y-1'
+                  : ''
+              }`}
+            >
+              {navItems.map((item) => {
+                const isActive = activeNavHref === item.href;
+                return (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(item.href);
+                      }}
+                      className={`relative block px-3 py-2 text-sm font-semibold rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-[#133622] ${
+                        isActive
+                          ? 'text-[#133622] font-bold bg-[#B2F12E]/25 md:bg-transparent'
+                          : 'text-[#526058] hover:text-[#133622] hover:bg-slate-100/80'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && isNavWide && (
+                        <span
+                          className="absolute left-3 right-3 -bottom-0.5 h-[2.5px] rounded-full bg-[#133622]"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Compact Language Switcher */}
+            <div className="hidden sm:inline-flex items-center bg-[#F2F5F3] p-1 rounded-full border border-slate-200/90">
+              {(['en', 'am', 'om'] as BookingLang[]).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors ${
+                    lang === l
+                      ? 'bg-[#133622] text-[#B2F12E] shadow-xs'
+                      : 'text-[#526058] hover:text-[#0F291A]'
+                  }`}
+                >
+                  {l === 'en' ? 'EN' : l === 'am' ? 'አማ' : 'OM'}
+                </button>
+              ))}
+            </div>
+
+            {/* Dark Forest Green Primary CTA Pill */}
+            <button
+              type="button"
+              onClick={() => openBooking()}
+              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#133622] hover:bg-[#1B4A2F] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
+            >
+              <span>{copy.bookCta}</span>
+              <span className="w-5 h-5 rounded-full bg-[#B2F12E] text-[#133622] flex items-center justify-center">
+                <ArrowRight className="w-3 h-3 stroke-[2.5]" />
+              </span>
+            </button>
+
+            {/* Mobile Popover Menu Trigger (hidden when header.is-wide) */}
+            <button
+              type="button"
+              {...({
+                popovertarget: 'clinic-site-menu',
+                popovertargetaction: 'toggle',
+              } as Record<string, string>)}
+              aria-controls="clinic-site-menu"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="clinic-menu-button inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-200 bg-white text-[#133622] hover:bg-[#F7F8F7]"
+              aria-label="Toggle Navigation Menu"
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      {/* 3. HERO SECTION (#F7F8F7 with Micro-Dot Clinical Clusters & 3-Panel Staggered Photo Collage) */}
+      <section id="hero" className="relative bg-[#F7F8F7] pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-clip">
+        {/* Subtle decorative dot clusters matching the reference */}
+        <div
+          className="clinic-dot-grid absolute top-6 left-1/2 -translate-x-1/2 w-56 h-24 opacity-60 pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="clinic-dot-grid absolute bottom-4 left-[18%] w-40 h-20 opacity-50 pointer-events-none"
+          aria-hidden="true"
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Left Copy Column */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="hero-reveal inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-xs">
+                <DoubleDotMark />
+                <span className="text-xs font-bold tracking-tight text-[#133622]">
+                  {copy.heroEyebrow}
+                </span>
+              </div>
+
+              <h1 className="hero-reveal text-[clamp(2.35rem,4.5vw,3.65rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#0F291A]">
+                <span className="block">{copy.heroTitleLine1}</span>
+                <span className="block">{copy.heroTitleLine2}</span>
+                <span className="block text-[#1D5435]">{copy.heroTitleLine3}</span>
+              </h1>
+
+              <p className="hero-reveal text-base sm:text-lg text-[#526058] max-w-xl leading-relaxed">
+                {copy.heroSubtitle}
+              </p>
+
+              <div className="hero-reveal flex flex-wrap items-center gap-5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => openBooking()}
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#133622] hover:bg-[#1C4D31] text-white text-sm font-bold shadow-lg shadow-[#133622]/15 transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
+                >
+                  <span>{copy.bookCta}</span>
+                  <ArrowRight className="w-4 h-4 text-[#B2F12E]" />
+                </button>
+
+                <a
+                  href="#services"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('#services');
+                  }}
+                  className="text-sm font-bold text-[#0F291A] underline underline-offset-4 decoration-2 decoration-[#133622]/40 hover:decoration-[#133622] transition-colors"
+                >
+                  {copy.exploreCta}
+                </a>
+              </div>
+
+              {/* Concise Clinical Trust Line */}
+              <div className="hero-reveal pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200/80 text-xs font-semibold text-[#526058]">
+                <span className="inline-flex items-center gap-1.5 text-[#0F291A]">
+                  <Star className="w-4 h-4 fill-[#B2F12E] text-[#133622]" />
+                  <span>{copy.trustRating}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#16794B]" />
+                  <span>{copy.trustDeposit}</span>
+                </span>
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-5">
-              <span suppressHydrationWarning className="text-xs font-bold text-[#1E50FF] uppercase tracking-wider">
-                {clinic.name}
-              </span>
+            {/* Right 3-Panel Staggered Capsule Photo Collage */}
+            <div className="hero-reveal lg:col-span-6 relative">
+              <div className="relative max-w-lg mx-auto">
+                {/* Lime corner sparkle */}
+                <SparkleAccent className="w-8 h-8 text-[#B2F12E] absolute -bottom-3 -right-2 z-20 drop-shadow-sm" />
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                {t.aboutClinicTitle}
-              </h2>
-
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {t.aboutClinicDesc}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E50FF] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900">Modern Digital 3D Imaging</h4>
-                    <p className="text-[11px] text-slate-500">Low-radiation imaging and clear diagnostics.</p>
+                <div className="grid grid-cols-12 gap-3.5 items-center">
+                  {/* Left Panel (offset lower) */}
+                  <div className="col-span-6 pt-10 space-y-3.5">
+                    <div className="relative aspect-[4/4.3] rounded-[28px] overflow-clip bg-white p-1.5 shadow-xl ring-1 ring-slate-200/80">
+                      <img
+                        src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&auto=format&fit=crop&q=80"
+                        alt={`${clinic.name} surgical dental suite`}
+                        onError={(e) => {
+                          e.currentTarget.src = FALLBACK_DENTAL_IMG;
+                        }}
+                        className="w-full h-full object-cover rounded-[22px]"
+                      />
+                    </div>
+                    {/* Circular Stamp Badge anchoring left-bottom overlap */}
+                    <div className="flex justify-end pr-2 -mt-10 relative z-20">
+                      <ClinicSealBadge />
+                    </div>
                   </div>
-                </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E50FF] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900">Gentle Chairside Manner</h4>
-                    <p className="text-[11px] text-slate-500">Comfortable, anxiety-free appointments.</p>
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E50FF] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900">Sterilization Protocols</h4>
-                    <p className="text-[11px] text-slate-500">Strict hospital-grade hygiene controls.</p>
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E50FF] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900">Telebirr & CBE Cashless</h4>
-                    <p className="text-[11px] text-slate-500">Convenient payment methods at reception.</p>
+                  {/* Right Stacked Two Panels */}
+                  <div className="col-span-6 space-y-3.5">
+                    <div className="relative aspect-[4/4.4] rounded-[28px] overflow-clip bg-white p-1.5 shadow-xl ring-1 ring-slate-200/80">
+                      <img
+                        src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop&q=80"
+                        alt="Specialist dental consultation"
+                        onError={(e) => {
+                          e.currentTarget.src = FALLBACK_DENTAL_IMG;
+                        }}
+                        className="w-full h-full object-cover rounded-[22px]"
+                      />
+                    </div>
+                    <div className="relative aspect-[16/10.5] rounded-[26px] overflow-clip bg-white p-1.5 shadow-lg ring-1 ring-slate-200/80">
+                      <img
+                        src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop&q=80"
+                        alt="Modern restorative dental care"
+                        onError={(e) => {
+                          e.currentTarget.src = FALLBACK_DENTAL_IMG;
+                        }}
+                        className="w-full h-full object-cover rounded-[20px]"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1056,538 +1072,598 @@ export function ClinicLandingPage({
         </div>
       </section>
 
-      {/* --------------------------------------------------------------------------- */}
-      {/* 5. SERVICES GRID (GSAP Cascading Reveal - Zero Fees Listed)                 */}
-      {/* --------------------------------------------------------------------------- */}
-      <section id="services-section" className="py-20 bg-[#F4F5F7] border-t border-slate-200/70">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          
-          <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
-            <span className="text-xs font-bold text-[#1E50FF] uppercase tracking-wider">
-              {t.servicesTitle}
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900">
-              Care Tailored to Your Smile
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500">
-              {t.servicesSub}
-            </p>
+      {/* 4. SPECIALTY MARQUEE TICKER RIBBON (Dark Forest Green + Electric Lime Starbursts + WCAG Pause Control) */}
+      <div className="bg-[#133622] text-white border-y border-[#1E4F34] relative overflow-clip">
+        <div className="flex items-center">
+          <div className="flex-1 overflow-clip py-4">
+            <div
+              className="animate-marquee items-center whitespace-nowrap"
+              data-paused={isTickerPaused ? 'true' : 'false'}
+            >
+              {[0, 1].map((dup) => (
+                <div key={dup} className="inline-flex items-center">
+                  {copy.tickerItems.map((item, idx) => (
+                    <React.Fragment key={`${dup}-${idx}`}>
+                      <span className="px-6 text-sm sm:text-base font-bold tracking-tight text-white">
+                        {item}
+                      </span>
+                      <StarburstIcon className="w-4 h-4 text-[#B2F12E] shrink-0" />
+                    </React.Fragment>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {clinic.services.map((service, index) => {
-              const servicePhotos = [
-                'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&auto=format&fit=crop&q=80',
-                'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&auto=format&fit=crop&q=80',
-                'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&auto=format&fit=crop&q=80',
-                'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&auto=format&fit=crop&q=80',
-                'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&auto=format&fit=crop&q=80',
-              ];
-              const photo = servicePhotos[index % servicePhotos.length];
+          <div className="pr-4 pl-3 bg-[#133622] border-l border-[#1E4F34] py-2.5 shrink-0 z-10">
+            <button
+              type="button"
+              onClick={() => setIsTickerPaused((prev) => !prev)}
+              aria-label={isTickerPaused ? copy.resumeTicker : copy.pauseTicker}
+              title={isTickerPaused ? copy.resumeTicker : copy.pauseTicker}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1D4A31] hover:bg-[#255C3E] text-[#B2F12E] text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-[#B2F12E]"
+            >
+              {isTickerPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">
+                {isTickerPaused ? copy.resumeTicker : copy.pauseTicker}
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
 
-              return (
-                <div
-                  key={service.id}
-                  className="gsap-service-card bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="relative h-40 overflow-hidden bg-slate-100">
-                      <img
-                        src={photo}
-                        alt={service.nameEn}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent" />
-                      
-                      <div className="absolute top-3 left-3 w-8 h-8 rounded-lg bg-slate-950 text-white flex items-center justify-center shadow-xs">
-                        <Stethoscope className="w-4 h-4" />
-                      </div>
+      {/* 5. ABOUT OUR CLINIC & CLINICAL PRECISION BARS (#FFFFFF) */}
+      <section id="about" className="bg-white py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
+          {/* Centered Section Header */}
+          <div className="section-reveal text-center max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#133622]">
+              <DoubleDotMark />
+              <span>{copy.aboutEyebrow}</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F291A] leading-tight">
+              {copy.aboutHeading}
+            </h2>
+          </div>
 
-                      <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold text-slate-800 shadow-2xs flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-slate-500" />
-                        <span>{service.durationMinutes} min</span>
-                      </div>
+          {/* 2-Column Asymmetric Photo Collage + Precision Progress Bars */}
+          <div className="section-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Dual Stacked Landscape Collage + Circular Certification Seal */}
+            <div className="lg:col-span-6 relative">
+              <div className="space-y-4">
+                <div className="w-11/12 aspect-[16/9] rounded-[24px] overflow-clip bg-slate-100 shadow-lg ring-1 ring-slate-200">
+                  <img
+                    src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=900&auto=format&fit=crop&q=80"
+                    alt="Clinical specialists collaborating"
+                    onError={(e) => {
+                      e.currentTarget.src = FALLBACK_DENTAL_IMG;
+                    }}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="w-11/12 ml-auto aspect-[16/9] rounded-[24px] overflow-clip bg-slate-100 shadow-lg ring-1 ring-slate-200">
+                  <img
+                    src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=900&auto=format&fit=crop&q=80"
+                    alt="Digital dental diagnostic examination"
+                    onError={(e) => {
+                      e.currentTarget.src = FALLBACK_DENTAL_IMG;
+                    }}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="hidden sm:block absolute top-1/2 -translate-y-1/2 right-2 z-20">
+                <ClinicSealBadge label="MINISTRY VERIFIED • CLINIC • " />
+              </div>
+            </div>
+
+            {/* Right Clinical Summary & 3 Precision Metric Bars */}
+            <div className="lg:col-span-6 space-y-7">
+              <p className="text-base text-[#526058] leading-relaxed">{copy.aboutBody}</p>
+
+              <div className="space-y-5">
+                {copy.aboutBars.map((bar) => (
+                  <div key={bar.label} className="space-y-2">
+                    <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-[#0F291A]">
+                      <span>{bar.label}</span>
+                      <span className="font-mono text-[#133622]">{bar.pct}%</span>
                     </div>
-
-                    <div className="p-5 space-y-2">
-                      <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#1E50FF] transition-colors">
-                        {lang === 'am' ? service.nameAm : service.nameEn}
-                      </h3>
-                      <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
-                        {service.description}
-                      </p>
+                    <div className="relative h-2 w-full rounded-full bg-[#E5EAE7]">
+                      <div
+                        className="h-full rounded-full bg-[#133622] relative"
+                        style={{ width: `${bar.pct}%` }}
+                      >
+                        <span
+                          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-4 rounded-full bg-white border-[3px] border-[#B2F12E] shadow-xs"
+                          aria-hidden="true"
+                        />
+                      </div>
                     </div>
                   </div>
+                ))}
+              </div>
 
-                  <div className="p-5 pt-0">
+              <div>
+                <a
+                  href="#specialists"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('#specialists');
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#133622] hover:bg-[#1B4A2F] text-white text-sm font-bold shadow-sm transition-colors"
+                >
+                  <span>{copy.aboutCta}</span>
+                  <ArrowRight className="w-4 h-4 text-[#B2F12E]" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Column KPI Metrics Row with Lime Double-Dot Dividers */}
+          <div className="section-reveal grid grid-cols-2 lg:grid-cols-4 gap-6 pt-8 border-t border-slate-200/80">
+            {copy.stats.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className="relative flex items-center justify-between pr-4 py-2"
+              >
+                <div>
+                  <p className="text-3xl sm:text-4xl font-extrabold tracking-tight font-mono text-[#0F291A]">
+                    {stat.value}
+                  </p>
+                  <p className="text-xs sm:text-sm font-semibold text-[#526058] mt-1">
+                    {stat.label}
+                  </p>
+                </div>
+                {idx < copy.stats.length - 1 && (
+                  <div className="hidden lg:flex items-center gap-3" aria-hidden="true">
+                    <DoubleDotMark />
+                    <span className="h-10 w-px bg-slate-200" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SERVICES SHOWCASE SECTION (Dark Forest Green #133622 + Translucent Side Cards + Highlighted Lime Center Card) */}
+      <section
+        id="services"
+        className="bg-[#133622] text-white relative overflow-clip border-y border-[#1E4F34]"
+      >
+        {/* Top Diagonal Accent Strip */}
+        <div className="clinic-diagonal-stripes h-7 w-full border-b border-white/10" aria-hidden="true" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20 space-y-10">
+          {/* Header Row */}
+          <div className="section-reveal flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-2.5 max-w-xl">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#B2F12E]">
+                <DoubleDotMark variant="dark" />
+                <span>{copy.servicesEyebrow}</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                {copy.servicesHeading}
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowAllServices((prev) => !prev)}
+              className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#B2F12E] text-[#133622] text-xs sm:text-sm font-extrabold transition-colors shadow-sm"
+            >
+              <span>{showAllServices ? copy.hideAllServices : copy.viewAllServices}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* 3-Column Subgrid Signature Showcase */}
+          <div className="section-reveal clinic-services-grid">
+            {copy.featuredCards.map((card) =>
+              card.featured ? (
+                /* Highlighted Center Card: Solid Electric Lime #B2F12E, Copy Top + Photo Bottom */
+                <article
+                  key={card.title}
+                  className="clinic-service-card rounded-[26px] bg-[#B2F12E] text-[#0F291A] p-6 shadow-xl flex flex-col justify-between gap-5"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#133622] text-[#B2F12E] text-[11px] font-bold font-mono">
+                        {card.fee}
+                      </span>
+                      <Sparkles className="w-4 h-4 text-[#133622]" />
+                    </div>
+                    <h3 className="text-xl font-extrabold tracking-tight">{card.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#133622]/85 leading-relaxed">
+                      {card.desc}
+                    </p>
                     <button
-                      onClick={() => handleSelectService(service.id)}
-                      className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-slate-950 hover:text-white text-slate-900 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border border-slate-200/80"
+                      type="button"
+                      onClick={() => openBooking(card.serviceId)}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#133622] hover:gap-2.5 transition-all"
                     >
-                      <span>{t.bookTreatment}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <span>{copy.bookTreatment}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="aspect-[16/10] rounded-[18px] overflow-clip bg-[#133622]/10">
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      onError={(e) => {
+                        e.currentTarget.src = FALLBACK_DENTAL_IMG;
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </article>
+              ) : (
+                /* Flanking Cards: Translucent Dark Emerald #1D4A31, Photo Top + Copy Bottom */
+                <article
+                  key={card.title}
+                  className="clinic-service-card rounded-[26px] bg-[#1D4A31] border border-white/10 p-6 flex flex-col justify-between gap-5"
+                >
+                  <div className="aspect-[16/10] rounded-[18px] overflow-clip bg-[#133622]">
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      onError={(e) => {
+                        e.currentTarget.src = FALLBACK_DENTAL_IMG;
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white">
+                        {card.title}
+                      </h3>
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[#B2F12E] text-[11px] font-bold font-mono shrink-0">
+                        {card.fee}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
+                      {card.desc}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => openBooking(card.serviceId)}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#B2F12E] hover:gap-2.5 transition-all"
+                    >
+                      <span>{copy.bookTreatment}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </article>
+              )
+            )}
+          </div>
+
+          {/* Expandable Complete Clinic Fee Schedule Matrix from Live Store */}
+          {showAllServices && (
+            <div className="pt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {clinic.services.map((srv) => (
+                <div
+                  key={srv.id}
+                  className="rounded-2xl bg-[#1A442D] border border-white/10 p-5 flex flex-col justify-between gap-3 hover:border-[#B2F12E]/50 transition-colors"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-sm font-bold text-white leading-snug">
+                        {lang === 'am' ? srv.nameAm : srv.nameEn}
+                      </h3>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#B2F12E] text-[#133622] text-xs font-extrabold font-mono shrink-0">
+                        {srv.priceETB.toLocaleString()} ETB
+                      </span>
+                    </div>
+                    <p className="text-xs text-emerald-100/75 mt-2 leading-relaxed">
+                      {srv.description}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
+                    <span className="text-emerald-200/70 font-mono">
+                      {srv.durationMinutes} min · {clinic.depositPolicyETB} ETB Deposit
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => openBooking(srv.id)}
+                      className="font-bold text-[#B2F12E] inline-flex items-center gap-1 hover:underline"
+                    >
+                      <span>{copy.bookTreatment}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
+
+        {/* Bottom Diagonal Accent Strip */}
+        <div className="clinic-diagonal-stripes h-7 w-full border-t border-white/10" aria-hidden="true" />
       </section>
 
-      {/* --------------------------------------------------------------------------- */}
-      {/* 6. HOW IT WORKS (GSAP Staggered Reveal)                                     */}
-      {/* --------------------------------------------------------------------------- */}
-      <section id="process-section" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          
-          <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
-            <span className="text-xs font-bold text-[#1E50FF] uppercase tracking-wider">
-              {t.howItWorksTitle}
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900">
-              Straightforward Clinical Care
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500">
-              {t.howItWorksSub}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="gsap-step-card bg-[#F4F5F7] p-5 rounded-2xl border border-slate-200/80 space-y-2.5">
-              <div className="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-bold text-xs font-mono shadow-xs">
-                01
+      {/* 7. ATTENDING SPECIALISTS & INTERACTIVE BEFORE/AFTER SECTION (#F7F8F7) */}
+      <section id="specialists" className="bg-[#F7F8F7] py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+          {/* Specialists Grid */}
+          <div className="section-reveal space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#133622]">
+                  <DoubleDotMark />
+                  <span>{copy.specialistsEyebrow}</span>
+                </div>
+                <h2 className="text-3xl font-extrabold tracking-tight text-[#0F291A]">
+                  {copy.specialistsHeading}
+                </h2>
               </div>
-              <h3 className="text-sm font-bold text-slate-900">{t.step1Title}</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">{t.step1Desc}</p>
-            </div>
-
-            <div className="gsap-step-card bg-[#F4F5F7] p-5 rounded-2xl border border-slate-200/80 space-y-2.5">
-              <div className="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-bold text-xs font-mono shadow-xs">
-                02
-              </div>
-              <h3 className="text-sm font-bold text-slate-900">{t.step2Title}</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">{t.step2Desc}</p>
-            </div>
-
-            <div className="gsap-step-card bg-[#F4F5F7] p-5 rounded-2xl border border-slate-200/80 space-y-2.5">
-              <div className="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-bold text-xs font-mono shadow-xs">
-                03
-              </div>
-              <h3 className="text-sm font-bold text-slate-900">{t.step3Title}</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">{t.step3Desc}</p>
-            </div>
-
-            <div className="gsap-step-card bg-[#F4F5F7] p-5 rounded-2xl border border-slate-200/80 space-y-2.5">
-              <div className="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-bold text-xs font-mono shadow-xs">
-                04
-              </div>
-              <h3 className="text-sm font-bold text-slate-900">{t.step4Title}</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">{t.step4Desc}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* --------------------------------------------------------------------------- */}
-      {/* 7. PATIENT OUTCOMES (Doctor Portal Light Green Card Styling + GSAP)         */}
-      {/* --------------------------------------------------------------------------- */}
-      <section id="outcomes-section" className="py-20 bg-[#F4F5F7] border-t border-slate-200/70">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          
-          <div className="bg-gradient-to-b from-[#F2FBF6] via-white to-[#F2FBF6] rounded-3xl p-7 sm:p-11 border border-emerald-200/90 shadow-sm relative overflow-hidden">
-            
-            <div className="max-w-xl mb-9 space-y-2 relative z-10">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider border border-emerald-300">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{t.patientJourneysTitle}</span>
+              <span className="text-xs font-mono font-bold px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[#133622]">
+                {clinic.doctors.length} Board-Certified Consultants
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Verified Clinical Outcomes
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600">
-                {t.patientJourneysSub}
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
-              <div className="gsap-outcome-card bg-white p-5 rounded-2xl border border-emerald-200 shadow-2xs space-y-3.5 flex flex-col justify-between">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-                      Aesthetic Whitening
-                    </span>
-                    <span className="text-xs text-slate-400 font-mono">3 Sessions</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {clinic.doctors.map((doc) => (
+                <article
+                  key={doc.id}
+                  className="rounded-[24px] bg-white border border-slate-200/90 p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-14 h-14 rounded-2xl bg-[#133622] text-[#B2F12E] font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm">
+                      {doc.name
+                        .replace('Dr. ', '')
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')}
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-lg font-extrabold text-[#0F291A]">{doc.name}</h3>
+                      <p className="text-xs font-bold text-[#16794B]">{doc.specialty}</p>
+                      <p className="text-xs text-[#526058]">
+                        {lang === 'am' ? doc.titleAm : doc.titleEn} ·{' '}
+                        {doc.availableDays.join(', ')}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900">{t.case1Title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed italic">{t.case1Quote}</p>
-                  <div className="rounded-xl overflow-hidden aspect-[16/9] border border-slate-200">
-                    <img
-                      src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&auto=format&fit=crop&q=80"
-                      alt="Whitening Outcome"
-                      className="w-full h-full object-cover"
-                    />
+                  <button
+                    type="button"
+                    onClick={() => openBooking()}
+                    className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#133622] hover:bg-[#1B4A2F] text-white text-xs font-bold transition-colors"
+                  >
+                    <span>{copy.bookWithDoctor}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#B2F12E]" />
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Interactive Before & After + Clinic Location Split */}
+          <div id="results" className="section-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Before / After Comparison Slider */}
+            <div className="lg:col-span-7 rounded-[28px] bg-white border border-slate-200/90 p-6 shadow-sm flex flex-col justify-between gap-5">
+              <div className="space-y-1.5">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#133622]">
+                  <DoubleDotMark />
+                  <span>{copy.baEyebrow}</span>
+                </div>
+                <h2 className="text-2xl font-extrabold tracking-tight text-[#0F291A]">
+                  {copy.baHeading}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#526058]">{copy.baDesc}</p>
+              </div>
+
+              <div
+                ref={sliderRef}
+                onMouseDown={(e) => {
+                  setIsDraggingSlider(true);
+                  handleSliderMove(e.clientX);
+                }}
+                onTouchStart={(e) => {
+                  setIsDraggingSlider(true);
+                  if (e.touches[0]) handleSliderMove(e.touches[0].clientX);
+                }}
+                className="relative aspect-[16/9.5] w-full rounded-[20px] overflow-clip select-none cursor-ew-resize border border-slate-200"
+              >
+                {/* After (Base) */}
+                <img
+                  src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1000&auto=format&fit=crop&q=85"
+                  alt={copy.baAfter}
+                  onError={(e) => {
+                    e.currentTarget.src = FALLBACK_DENTAL_IMG;
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                />
+                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#133622] text-[#B2F12E] text-[11px] font-bold">
+                  {copy.baAfter}
+                </span>
+
+                {/* Before (Clipped) */}
+                <div
+                  className="absolute inset-0 overflow-clip"
+                  style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1000&auto=format&fit=crop&q=85"
+                    alt={copy.baBefore}
+                    onError={(e) => {
+                      e.currentTarget.src = FALLBACK_DENTAL_IMG;
+                    }}
+                    className="absolute inset-0 w-full h-full object-cover grayscale contrast-110 pointer-events-none"
+                  />
+                  <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-[11px] font-bold">
+                    {copy.baBefore}
+                  </span>
+                </div>
+
+                {/* Divider & Handle */}
+                <div
+                  className="absolute top-0 bottom-0 w-0.5 bg-[#B2F12E] pointer-events-none"
+                  style={{ left: `${sliderPos}%` }}
+                >
+                  <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-[#133622] border-2 border-[#B2F12E] text-[#B2F12E] shadow-lg flex items-center justify-center">
+                    <SlidersHorizontal className="w-4 h-4" />
                   </div>
                 </div>
-                <button
-                  onClick={() => setIsBookingOpen(true)}
-                  className="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all text-center cursor-pointer"
-                >
-                  {t.bookBtn}
-                </button>
               </div>
 
-              <div className="gsap-outcome-card bg-white p-5 rounded-2xl border border-emerald-200 shadow-2xs space-y-3.5 flex flex-col justify-between">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1E50FF] border border-blue-200 text-xs font-bold">
-                      Implant & Restoration
-                    </span>
-                    <span className="text-xs text-slate-400 font-mono">Permanent</span>
+              <p className="text-xs font-semibold text-[#526058] flex items-center gap-2">
+                <Award className="w-4 h-4 text-[#16794B]" />
+                <span>{copy.baCaption}</span>
+              </p>
+            </div>
+
+            {/* Clinic Location & Direct Visit Card */}
+            <div className="lg:col-span-5 rounded-[28px] bg-[#133622] text-white p-7 flex flex-col justify-between gap-6 relative overflow-clip">
+              <div className="clinic-diagonal-stripes absolute inset-0 opacity-45 pointer-events-none" />
+              <div className="relative z-10 space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1D4A31] text-[#B2F12E] text-xs font-bold">
+                  <Building2 className="w-3.5 h-3.5" />
+                  <span>Bole Medhanialem · Addis Ababa</span>
+                </div>
+
+                <h2 className="text-2xl font-extrabold tracking-tight leading-snug">
+                  {copy.locationHeading}
+                </h2>
+
+                <div className="space-y-3 text-sm text-emerald-50/90">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-[#B2F12E] shrink-0 mt-0.5" />
+                    <span>{clinic.location}</span>
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900">{t.case2Title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed italic">{t.case2Quote}</p>
-                  <div className="rounded-xl overflow-hidden aspect-[16/9] border border-slate-200">
-                    <img
-                      src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&auto=format&fit=crop&q=80"
-                      alt="Implant Outcome"
-                      className="w-full h-full object-cover"
-                    />
+                  <div className="flex items-start gap-3">
+                    <Clock className="w-4 h-4 text-[#B2F12E] shrink-0 mt-0.5" />
+                    <span>{clinic.openHours}</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-4 h-4 text-[#B2F12E] shrink-0 mt-0.5" />
+                    <span className="font-mono">{clinic.phone}</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <HeartHandshake className="w-4 h-4 text-[#B2F12E] shrink-0 mt-0.5" />
+                    <span>Telebirr, CBE Birr &amp; Chapa Accepted · MoR TIN {clinic.tinNumber}</span>
                   </div>
                 </div>
-                <button
-                  onClick={() => setIsBookingOpen(true)}
-                  className="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all text-center cursor-pointer"
+              </div>
+
+              <div className="relative z-10 flex flex-wrap gap-3 pt-3 border-t border-white/15">
+                <a
+                  href={clinic.googleMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#B2F12E] hover:bg-[#c5f952] text-[#133622] text-xs font-extrabold transition-colors"
                 >
-                  {t.bookBtn}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* --------------------------------------------------------------------------- */}
-      {/* 8. INTERACTIVE BEFORE & AFTER SLIDER                                        */}
-      {/* --------------------------------------------------------------------------- */}
-      <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="text-center max-w-lg mx-auto space-y-1.5">
-            <span className="text-xs font-bold text-[#1E50FF] uppercase tracking-wider">
-              Visual Results
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Drag to Inspect Smile Alignment
-            </h2>
-            <p className="text-xs text-slate-400">
-              Slide left and right to inspect the clinical difference.
-            </p>
-          </div>
-
-          <div
-            ref={sliderContainerRef}
-            onMouseDown={handleMouseDown}
-            onTouchMove={handleTouchMove}
-            className="relative max-w-2xl mx-auto aspect-[16/10] sm:aspect-[16/9] rounded-3xl overflow-hidden shadow-xl border-4 border-slate-100 select-none cursor-ew-resize bg-slate-200"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1000&auto=format&fit=crop&q=80"
-              alt="After Clinical Care"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute top-3 right-3 bg-emerald-600/90 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md z-10">
-              AFTER
-            </div>
-
-            <div
-              className="absolute inset-y-0 left-0 overflow-hidden"
-              style={{ width: `${sliderPosition}%` }}
-            >
-              <img
-                src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1000&auto=format&fit=crop&q=80"
-                alt="Before Clinical Care"
-                className="absolute inset-y-0 left-0 max-w-none h-full object-cover filter brightness-90"
-                style={{ width: sliderContainerRef.current ? `${sliderContainerRef.current.clientWidth}px` : '100%' }}
-              />
-              <div className="absolute top-3 left-3 bg-slate-900/90 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md z-10">
-                BEFORE
-              </div>
-            </div>
-
-            <div
-              className="absolute inset-y-0 w-1 bg-white shadow-[0_0_15px_rgba(0,0,0,0.5)] z-20 flex items-center justify-center pointer-events-none"
-              style={{ left: `${sliderPosition}%` }}
-            >
-              <div className="w-8 h-8 rounded-full bg-slate-950 text-white flex items-center justify-center shadow-lg border border-white text-xs font-bold pointer-events-auto">
-                <SlidersHorizontal className="w-3.5 h-3.5" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* --------------------------------------------------------------------------- */}
-      {/* 9. SPECIALIZED CLINICAL DEPARTMENTS (GSAP Staggered Reveal)                  */}
-      {/* --------------------------------------------------------------------------- */}
-      <section id="specialties-section" className="py-20 bg-[#F4F5F7] border-t border-slate-200/70">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-          
-          <div className="text-center max-w-xl mx-auto space-y-1.5">
-            <span className="text-xs font-bold text-[#1E50FF] uppercase tracking-wider">
-              {t.specialtiesTitle}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Comprehensive Oral Health
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500">
-              {t.specialtiesSub}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="gsap-dept-card bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1E50FF] flex items-center justify-center">
-                <Stethoscope className="w-5 h-5" />
-              </div>
-              <h4 className="text-sm font-bold text-slate-900">Preventative & Hygiene</h4>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Routine cleanings, fluoride therapy, and calculus prevention.
-              </p>
-            </div>
-
-            <div className="gsap-dept-card bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h4 className="text-sm font-bold text-slate-900">Restorative & Endo</h4>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Root canal preservation, composite restorations, and core build-ups.
-              </p>
-            </div>
-
-            <div className="gsap-dept-card bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <h4 className="text-sm font-bold text-slate-900">Aesthetics & Whitening</h4>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                In-office cold light laser whitening and aesthetic smile makeovers.
-              </p>
-            </div>
-
-            <div className="gsap-dept-card bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
-                <Award className="w-5 h-5" />
-              </div>
-              <h4 className="text-sm font-bold text-slate-900">Implants & Surgery</h4>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Titanium fixtures, zirconia crowns, and gentle surgical extractions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* --------------------------------------------------------------------------- */}
-      {/* 10. DIRECT HIGH-CONVERSION BOOKING ACTION (GSAP Zoom Effect)                */}
-      {/* --------------------------------------------------------------------------- */}
-      <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="gsap-book-card bg-gradient-to-r from-blue-50 via-white to-emerald-50 rounded-3xl p-7 sm:p-11 border border-slate-200 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            <div className="lg:col-span-8 space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E50FF]/10 text-[#1E50FF] text-xs font-bold uppercase tracking-wider">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>Online Reservation</span>
-              </span>
-
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                {t.reserveVisitTitle}
-              </h2>
-
-              <p className="text-xs sm:text-sm text-slate-600 max-w-lg leading-relaxed">
-                {t.reserveVisitSub}
-              </p>
-
-              <div className="pt-1">
-                <button
-                  onClick={() => setIsBookingOpen(true)}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-950 hover:bg-slate-800 active:scale-95 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md transition-all cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4" />
-                  <span>{t.directReserveBtn}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
-              <div className="space-y-0.5">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  {t.hoursTitle}
-                </h4>
-                <p className="text-xs font-semibold text-slate-800">{clinic.openHours}</p>
-              </div>
-
-              <div className="pt-2 border-t border-slate-100 space-y-0.5">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                  {t.emergencyHotlineTitle}
-                </h4>
+                  <span>{copy.mapsBtn}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
                 <a
                   href={`tel:${clinic.phone.replace(/\s+/g, '')}`}
-                  className="font-mono text-sm font-bold text-slate-900 block hover:text-[#1E50FF]"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1D4A31] hover:bg-[#255C3E] border border-white/15 text-white text-xs font-bold transition-colors"
                 >
-                  {clinic.phone}
+                  <Phone className="w-3.5 h-3.5 text-[#B2F12E]" />
+                  <span>{copy.callBtn}</span>
                 </a>
-                <p className="text-[10px] text-slate-400">Direct clinic reception line</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* --------------------------------------------------------------------------- */}
-      {/* 11. FAQ ACCORDION (GSAP Staggered Reveal)                                   */}
-      {/* --------------------------------------------------------------------------- */}
-      <section id="faq-section" className="py-20 bg-[#F4F5F7] border-t border-slate-200/70">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
-          
-          <div className="text-center space-y-1.5">
-            <span className="text-xs font-bold text-[#1E50FF] uppercase tracking-wider">
-              {t.faqTitle}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Clear Answers Before Your Visit
+      {/* 8. FAQ ACCORDION (Native <details> + ::details-content guidance compliant) */}
+      <section
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="faq-accordion bg-white py-16 lg:py-20 border-t border-slate-200/80"
+      >
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+          <div className="section-reveal text-center space-y-2.5">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#133622]">
+              <DoubleDotMark />
+              <span>{copy.faqEyebrow}</span>
+            </div>
+            <h2 id="faq-heading" className="text-3xl font-extrabold tracking-tight text-[#0F291A]">
+              {copy.faqHeading}
             </h2>
-            <p className="text-xs text-slate-400">
-              {t.faqSub}
-            </p>
           </div>
 
-          <div className="space-y-2.5">
-            {[
-              {
-                q: 'How quickly will my appointment be confirmed?',
-                a: 'Immediately. Once you pick your treatment and time slot, our system sends an instant confirmation SMS directly to your phone number.',
-              },
-              {
-                q: 'What payment options do you support at reception?',
-                a: 'We accept Telebirr merchant payments, CBE Birr, local debit cards, and physical cash. You only settle after your clinical procedure is completed.',
-              },
-              {
-                q: 'Is ultrasonic scaling or teeth cleaning painful?',
-                a: 'Not at all. We utilize gentle ultrasonic scalers with fine warm-water irrigation that removes plaque without scratching enamel.',
-              },
-              {
-                q: 'Can I reschedule if my schedule changes?',
-                a: 'Yes, absolutely. You can reschedule anytime without penalty by calling reception or replying to your booking SMS.',
-              },
-            ].map((faq, index) => {
-              const isExpanded = expandedFaqIndex === index;
-              return (
-                <div
-                  key={index}
-                  className="gsap-faq-item border border-slate-200/90 rounded-2xl overflow-hidden bg-white shadow-2xs"
-                >
-                  <button
-                    onClick={() => setExpandedFaqIndex(isExpanded ? null : index)}
-                    className="w-full p-4 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-slate-900 hover:text-[#1E50FF] transition-colors cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <span className="p-1 rounded-full bg-slate-100 text-slate-500 shrink-0">
-                      {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                    </span>
-                  </button>
-                  {isExpanded && (
-                    <div className="px-4 pb-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
-                      {faq.a}
-                    </div>
-                  )}
+          <div className="section-reveal space-y-3">
+            {copy.faqs.map((faq) => (
+              <details
+                key={faq.q}
+                className="group rounded-2xl border border-slate-200/90 bg-[#F7F8F7] open:bg-white open:border-[#133622]/30 open:shadow-sm transition-colors"
+              >
+                <summary className="px-5 py-4 text-sm sm:text-base font-bold text-[#0F291A] select-none focus-visible:outline-2 focus-visible:outline-[#133622] rounded-2xl">
+                  <span>{faq.q}</span>
+                </summary>
+                <div className="px-5 pb-4 pl-12 text-xs sm:text-sm text-[#526058] leading-relaxed">
+                  {faq.a}
                 </div>
-              );
-            })}
+              </details>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* --------------------------------------------------------------------------- */}
-      {/* 12. CLEAN FOOTER (Subtle Sinna AI Attribution)                             */}
-      {/* --------------------------------------------------------------------------- */}
-      <footer className="bg-slate-950 text-slate-400 pt-14 pb-10 border-t border-slate-900">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
-            <div className="space-y-2.5">
-              <span suppressHydrationWarning className="text-sm font-extrabold text-white block">
-                {clinic.name}
+      {/* 9. ARCHITECTURAL DARK FOREST-GREEN FOOTER */}
+      <footer className="bg-[#133622] text-white border-t border-[#1E4F34]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 pb-20 md:pb-14 md:pr-56 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="space-y-2 max-w-md">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-full bg-[#B2F12E] text-[#133622] flex items-center justify-center">
+                <Stethoscope className="w-4 h-4 stroke-[2.2]" />
               </span>
-              <p className="text-slate-400 leading-relaxed">
-                Hospital-grade clinical dentistry in Addis Ababa. Gentle chairside manner and modern comfort.
-              </p>
-              <p suppressHydrationWarning className="text-slate-300 font-mono">{clinic.location}</p>
+              <span className="text-base font-extrabold tracking-tight">{clinic.name}</span>
             </div>
-
-            <div className="space-y-2">
-              <p className="text-white font-bold text-xs uppercase tracking-wider">Working Hours</p>
-              <p suppressHydrationWarning className="text-slate-300">{clinic.openHours}</p>
-              <div className="pt-1">
-                <p className="text-emerald-400 font-bold">Reception Hotline:</p>
-                <p suppressHydrationWarning className="font-mono text-white text-sm">{clinic.phone}</p>
-              </div>
-            </div>
-
-            <div className="space-y-2.5">
-              <p className="text-white font-bold text-xs uppercase tracking-wider">Quick Reservation</p>
-              <p className="text-slate-400">
-                Book your examination in under a minute with instant SMS confirmation.
-              </p>
-              <button
-                onClick={() => setIsBookingOpen(true)}
-                className="px-4 py-2 rounded-full bg-white text-slate-950 font-bold text-xs hover:bg-slate-100 transition-colors"
-              >
-                {t.bookBtn}
-              </button>
-            </div>
+            <p className="text-xs text-emerald-100/75 leading-relaxed">{copy.footerNote}</p>
           </div>
 
-          <div className="pt-6 border-t border-slate-900 text-[11px] text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <p suppressHydrationWarning>© 2026 {clinic.name}. All rights reserved.</p>
-            <div className="flex items-center gap-1.5 text-slate-400 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#1E50FF]" />
-              <span>{t.poweredBy}</span>
-            </div>
+          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-emerald-100/90">
+            <button
+              type="button"
+              onClick={() => openBooking()}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B2F12E] hover:bg-[#c5f952] text-[#133622] font-extrabold transition-colors"
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>{copy.openBookingLabel}</span>
+            </button>
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#1D4A31] hover:bg-[#255C3E] border border-white/15 text-white font-bold transition-colors"
+            >
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#B2F12E]" />
+              <span>{copy.staffPortal}</span>
+            </Link>
           </div>
         </div>
       </footer>
 
-      {/* --------------------------------------------------------------------------- */}
-      {/* 13. MOBILE PERSISTENT BOTTOM CONVERSION DOCK                                */}
-      {/* --------------------------------------------------------------------------- */}
-      <div className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 p-3 shadow-2xl flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-          <div className="text-xs leading-tight">
-            <p suppressHydrationWarning className="font-bold text-slate-900 truncate max-w-[170px]">{clinic.name}</p>
-            <p className="text-[10px] text-slate-400">{t.openToday}</p>
-          </div>
-        </div>
-
-        <button
-          onClick={() => setIsBookingOpen(true)}
-          className="px-5 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs shadow-sm whitespace-nowrap flex items-center gap-1 cursor-pointer"
+      {/* Mobile Sticky Action Bar */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 flex items-center gap-3 shadow-lg">
+        <a
+          href={`tel:${clinic.phone.replace(/\s+/g, '')}`}
+          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full border border-slate-300 text-[#133622] text-xs font-extrabold"
         >
-          <span>{t.bookBtn}</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
+          <Phone className="w-3.5 h-3.5" />
+          <span>{copy.callBtn}</span>
+        </a>
+        <button
+          type="button"
+          onClick={() => openBooking()}
+          className="flex-[1.5] inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#133622] text-white text-xs font-extrabold"
+        >
+          <span>{copy.bookCta}</span>
+          <ArrowRight className="w-3.5 h-3.5 text-[#B2F12E]" />
         </button>
       </div>
 
-      {/* --------------------------------------------------------------------------- */}
-      {/* 14. SINNA AI PATIENT COPILOT (Grounded in Clinic Services & Multilingual)   */}
-      {/* --------------------------------------------------------------------------- */}
       <SinnaAICopilot
         mode="patient"
-        triggerPosition="landing-page"
         currentLang={lang as ChatLanguage}
+        triggerPosition="landing-page"
         onLanguageChange={(newLang) => setLang(newLang as BookingLang)}
       />
     </div>

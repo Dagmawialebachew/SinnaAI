@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
           stationName: stationName || 'Chair 1 Operatory & Management',
           clinic: {
             id: 'cln-bole-1',
-            name: 'Bole Dental Studio',
+            name: 'Nahome Dental Speciality Clinic',
             slug: 'bole-dental',
             tinNumber: '0049283711',
           },
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
           stationName: stationName || 'Reception Station #1',
           clinic: {
             id: 'cln-bole-1',
-            name: 'Bole Dental Studio',
+            name: 'Nahome Dental Speciality Clinic',
             slug: 'bole-dental',
             tinNumber: '0049283711',
           },

@@ -50,7 +50,7 @@ export function getClinicalReportHTML(
   data: ReportStatsData,
   clinic?: Clinic | { name?: string; location?: string; phone?: string; tinNumber?: string; mrrPrefix?: string }
 ): string {
-  const clinicName = clinic?.name || 'Bole Dental Studio';
+  const clinicName = clinic?.name || 'Nahome Dental Speciality Clinic';
   const tinNumber = (clinic as any)?.tinNumber || '0049283711';
   const dateStr = new Date().toISOString().slice(0, 10);
   const totalReceivables = data.receivables0_30 + data.receivables31_60;
@@ -314,7 +314,7 @@ export function getClinicalReportHTML(
           <div style="text-align: right;">
             <div style="display: inline-block; border: 1.5px dashed #9CA3AF; border-radius: 4px; padding: 4px 8px; text-align: center; background: #FAFAFA;">
               <div style="font-family: 'Montserrat', sans-serif; font-size: 6.5pt; font-weight: 800; color: #111827; text-transform: uppercase;">
-                BOLE DENTAL
+                NAHOME DENTAL
               </div>
               <div style="font-size: 6pt; color: #059669; font-weight: 700;">
                 MoR VERIFIED
