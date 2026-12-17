@@ -397,7 +397,7 @@ export default function ReportsPage() {
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                 }`}
             >
-              <IconComp className={`w-3.5 h-3.5 ${isSelected ? 'text-clinic-emerald' : 'text-slate-400'}`} />
+              <IconComp className={`w-3.5 h-3.5 ${isSelected ? 'text-clinic-emerald' : 'text-clinic-muted'}`} />
               <span className="truncate">{t.label}</span>
             </button>
           );
@@ -653,19 +653,19 @@ export default function ReportsPage() {
 
                 {/* Date Axis Badges */}
                 <div
-                  className="absolute text-xs text-slate-400 font-mono -translate-x-1/2 pointer-events-none"
+                  className="absolute text-xs text-clinic-muted font-mono -translate-x-1/2 pointer-events-none"
                   style={{ left: '3%', bottom: '0px' }}
                 >
                   {currentStats.timeAxisLabels[0]}
                 </div>
                 <div
-                  className="absolute text-xs text-slate-400 font-mono -translate-x-1/2 pointer-events-none"
+                  className="absolute text-xs text-clinic-muted font-mono -translate-x-1/2 pointer-events-none"
                   style={{ left: '50%', bottom: '0px' }}
                 >
                   {currentStats.timeAxisLabels[1]}
                 </div>
                 <div
-                  className="absolute text-xs text-slate-400 font-mono -translate-x-1/2 pointer-events-none"
+                  className="absolute text-xs text-clinic-muted font-mono -translate-x-1/2 pointer-events-none"
                   style={{ left: '96%', bottom: '0px' }}
                 >
                   {currentStats.timeAxisLabels[2]}
@@ -718,7 +718,7 @@ export default function ReportsPage() {
 
                 {/* Donut Center */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">Total</div>
+                  <div className="text-[10px] text-clinic-muted uppercase font-semibold">Total</div>
                   <div className="text-xs font-bold text-slate-900 font-mono">
                     {currentStats.collectedETB >= 1000000
                       ? `${(currentStats.collectedETB / 1000000).toFixed(2)}M ETB`
@@ -782,7 +782,7 @@ export default function ReportsPage() {
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
               Tax & VAT Breakdown
             </h3>
-            <span className="text-[10px] font-mono text-slate-400">TIN {clinic.tinNumber || '0049283711'}</span>
+            <span className="text-[10px] font-mono text-clinic-muted">TIN {clinic.tinNumber || '0049283711'}</span>
           </div>
           <span className="text-[10px] font-bold text-clinic-forest bg-clinic-lime/25 px-2 py-0.5 rounded border border-clinic-forest/20">
             15% VAT
@@ -888,7 +888,7 @@ export default function ReportsPage() {
                   <div className="min-w-0">
                     <div className="text-sm font-semibold text-slate-900 truncate flex items-center gap-2">
                       <span>Dr. Senait Tadesse</span>
-                      <span className="text-xs text-slate-400 font-normal font-amharic">ዶ/ር ሰናይት ታደሰ</span>
+                      <span className="text-xs text-clinic-muted font-normal font-amharic">ዶ/ር ሰናይት ታደሰ</span>
                       <span className="text-[10px] bg-clinic-wash text-clinic-forest font-semibold px-2 py-0.5 rounded border border-clinic-forest/20">
                         Lead Specialist · Chair 1
                       </span>
@@ -917,7 +917,7 @@ export default function ReportsPage() {
                   <div className="min-w-0">
                     <div className="text-sm font-semibold text-slate-900 truncate flex items-center gap-2">
                       <span>Dr. Dawit Bekele</span>
-                      <span className="text-xs text-slate-400 font-normal font-amharic">ዶ/ር ዳዊት በቀለ</span>
+                      <span className="text-xs text-clinic-muted font-normal font-amharic">ዶ/ር ዳዊት በቀለ</span>
                       <span className="text-[10px] bg-emerald-50 text-clinic-emerald font-semibold px-2 py-0.5 rounded border border-emerald-200">
                         Oral Surgeon · Chair 2
                       </span>
@@ -1051,7 +1051,7 @@ export default function ReportsPage() {
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-slate-900 truncate">{p.name}</span>
                         {p.nameAmharic && (
-                          <span className="text-[11px] text-slate-400 font-amharic hidden sm:inline truncate">
+                          <span className="text-[11px] text-clinic-muted font-amharic hidden sm:inline truncate">
                             ({p.nameAmharic})
                           </span>
                         )}
@@ -1074,7 +1074,7 @@ export default function ReportsPage() {
                         {p.daysOverdue} days overdue
                       </span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400" />
+                    <ChevronRight className="w-4 h-4 text-clinic-muted" />
                   </div>
                 </div>
               ))}
@@ -1105,7 +1105,7 @@ export default function ReportsPage() {
               <button
                 type="button"
                 onClick={() => setIsOverdueModalOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                className="p-1.5 text-clinic-muted hover:text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1114,7 +1114,7 @@ export default function ReportsPage() {
             {/* Search Input */}
             <div className="p-3 border-b border-slate-100 bg-white">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-clinic-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Search overdue accounts by name, phone, or MRN..."
@@ -1128,7 +1128,7 @@ export default function ReportsPage() {
             {/* Patients List */}
             <div className="flex-1 overflow-y-auto p-4 divide-y divide-slate-100 space-y-2">
               {filteredOverduePatients.length === 0 ? (
-                <div className="p-12 text-center text-slate-400 text-xs">
+                <div className="p-12 text-center text-clinic-muted text-xs">
                   No matching overdue accounts found.
                 </div>
               ) : (
@@ -1145,7 +1145,7 @@ export default function ReportsPage() {
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-bold text-slate-900 truncate">{patient.name}</span>
                           {patient.nameAmharic && (
-                            <span className="text-[11px] text-slate-400 font-amharic hidden sm:inline truncate">
+                            <span className="text-[11px] text-clinic-muted font-amharic hidden sm:inline truncate">
                               ({patient.nameAmharic})
                             </span>
                           )}
@@ -1267,7 +1267,7 @@ export default function ReportsPage() {
                 <button
                   type="button"
                   onClick={() => setIsReportModalOpen(false)}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                  className="p-1.5 text-clinic-muted hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>

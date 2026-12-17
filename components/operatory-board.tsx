@@ -70,7 +70,7 @@ export function OperatoryBoard({
               key={chair.id}
               className={`rounded-2xl border p-4 flex flex-col justify-between transition-all ${
                 isOccupied 
-                  ? 'bg-clinic-wash/40 border-clinic-forest/20 shadow-xs' 
+                  ? 'bg-clinic-wash/40 border-clinic-forest/20 shadow-xs'
                   : isSanitizing
                   ? 'bg-amber-50/40 border-amber-200'
                   : 'bg-slate-50/50 border-slate-200 hover:border-slate-300'

@@ -788,7 +788,7 @@ export function ClinicLandingPage({
 
           {/* Angled Electric Lime Social & Direct Action Cap */}
           <div
-            className="bg-[#B2F12E] text-[#133622] py-1.5 pl-8 pr-3 sm:pr-4 flex items-center gap-2 ml-auto self-stretch"
+            className="bg-[#B2F12E] text-[#133622] py-1.5 pl-5 sm:pl-8 pr-2 sm:pr-4 flex items-center gap-1 sm:gap-2 ml-auto self-stretch"
             style={{ clipPath: 'polygon(14px 0, 100% 0, 100% 100%, 0 100%)' }}
           >
             <a
@@ -845,16 +845,16 @@ export function ClinicLandingPage({
               e.preventDefault();
               scrollToSection('#hero');
             }}
-            className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-[#133622] rounded-xl"
+            className="min-w-0 !shrink !whitespace-normal flex items-center gap-2 sm:gap-3 group focus-visible:outline-2 focus-visible:outline-[#133622] rounded-xl"
           >
-            <span className="w-10 h-10 rounded-full bg-[#B2F12E] text-[#133622] flex items-center justify-center shadow-sm ring-1 ring-[#133622]/15">
+            <span className="w-10 h-10 shrink-0 rounded-full bg-[#B2F12E] text-[#133622] flex items-center justify-center shadow-sm ring-1 ring-[#133622]/15">
               <Stethoscope className="w-5 h-5 stroke-[2.2]" />
             </span>
             <div className="leading-tight">
-              <span className="block text-[15px] sm:text-base font-extrabold tracking-tight text-[#0F291A]">
+              <span className="line-clamp-2 text-sm sm:text-base font-extrabold tracking-tight text-[#0F291A]">
                 {clinic.name}
               </span>
-              <span className="block text-[11px] font-semibold text-[#526058] tracking-wide">
+              <span className="hidden sm:block text-[11px] font-semibold text-[#526058] tracking-wide">
                 Addis Ababa · Specialty Care
               </span>
             </div>
@@ -923,10 +923,11 @@ export function ClinicLandingPage({
             <button
               type="button"
               onClick={() => openBooking()}
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#133622] hover:bg-[#1B4A2F] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
+              className="inline-flex items-center justify-center gap-2 w-10 h-10 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 rounded-full bg-[#133622] hover:bg-[#1B4A2F] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
             >
-              <span>{copy.bookCta}</span>
-              <span className="w-5 h-5 rounded-full bg-[#B2F12E] text-[#133622] flex items-center justify-center">
+              <Calendar aria-hidden="true" className="sm:hidden w-4 h-4 text-clinic-lime" />
+              <span className="sr-only sm:not-sr-only">{copy.bookCta}</span>
+              <span className="hidden sm:flex w-5 h-5 rounded-full bg-[#B2F12E] text-[#133622] items-center justify-center">
                 <ArrowRight className="w-3 h-3 stroke-[2.5]" />
               </span>
             </button>
@@ -972,10 +973,10 @@ export function ClinicLandingPage({
                 </span>
               </div>
 
-              <h1 className="hero-reveal text-[clamp(2.35rem,4.5vw,3.65rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#0F291A]">
+              <h1 className="hero-reveal text-[clamp(1.65rem,8.6vw,2.35rem)] sm:text-[clamp(2.35rem,4.5vw,3.65rem)] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#0F291A]">
                 <span className="block">{copy.heroTitleLine1}</span>
                 <span className="block">{copy.heroTitleLine2}</span>
-                <span className="block text-[#1D5435]">{copy.heroTitleLine3}</span>
+                <span className="block text-clinic-forestCard">{copy.heroTitleLine3}</span>
               </h1>
 
               <p className="hero-reveal text-base sm:text-lg text-[#526058] max-w-xl leading-relaxed">
@@ -986,7 +987,7 @@ export function ClinicLandingPage({
                 <button
                   type="button"
                   onClick={() => openBooking()}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#133622] hover:bg-[#1C4D31] text-white text-sm font-bold shadow-lg shadow-[#133622]/15 transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#133622] hover:bg-clinic-forestHover text-white text-sm font-bold shadow-lg shadow-[#133622]/15 transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
                 >
                   <span>{copy.bookCta}</span>
                   <ArrowRight className="w-4 h-4 text-[#B2F12E]" />
@@ -1410,7 +1411,7 @@ export function ClinicLandingPage({
               {clinic.doctors.map((doc) => (
                 <article
                   key={doc.id}
-                  className="rounded-[24px] bg-white border border-slate-200/90 p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
+                  className="rounded-[24px] bg-white border border-slate-200/90 p-6 shadow-sm flex flex-col sm:flex-row md:flex-col xl:flex-row items-start sm:items-center md:items-start xl:items-center justify-between gap-5"
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-14 h-14 rounded-2xl bg-[#133622] text-[#B2F12E] font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm">

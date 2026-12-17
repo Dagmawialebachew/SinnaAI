@@ -294,7 +294,7 @@ export function BookingModal({
                   onClick={() => setPatientMode('new')}
                   className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
                     patientMode === 'new' 
-                      ? 'bg-clinic-forest text-white' 
+                      ? 'bg-clinic-forest text-white'
                       : 'bg-white text-slate-600 border border-slate-200'
                   }`}
                 >
@@ -305,7 +305,7 @@ export function BookingModal({
                   onClick={() => setPatientMode('existing')}
                   className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
                     patientMode === 'existing' 
-                      ? 'bg-clinic-forest text-white' 
+                      ? 'bg-clinic-forest text-white'
                       : 'bg-white text-slate-600 border border-slate-200'
                   }`}
                 >

@@ -77,8 +77,10 @@ export default function SchedulePage() {
   const [currentAnchorDate, setCurrentAnchorDate] = useState<Date>(() => new Date());
 
   // Real-time dynamic clock tracking (updates every 30s)
+  const [clockReady, setClockReady] = useState(false);
   const [nowTime, setNowTime] = useState<Date>(() => new Date());
   useEffect(() => {
+    setClockReady(true);
     const timer = setInterval(() => setNowTime(new Date()), 30000);
     return () => clearInterval(timer);
   }, []);
@@ -223,7 +225,7 @@ export default function SchedulePage() {
   // Live real-time indicator line position
   const currentHourFraction = nowTime.getHours() + nowTime.getMinutes() / 60;
   const liveIndicatorTopPx = Math.max(0, (currentHourFraction - 9) * 112);
-  const isNowInBusinessHours = currentHourFraction >= 9 && currentHourFraction <= 19;
+  const isNowInBusinessHours = clockReady && currentHourFraction >= 9 && currentHourFraction <= 19;
 
   // Open booking modal for a specific slot coordinate
   const handleOpenSlotBooking = (dateIso: string, hour: number, chairNum: number = 1) => {
@@ -362,7 +364,7 @@ export default function SchedulePage() {
             <span className="font-bold">Owner Oversight Mode:</span>
             <span className="text-slate-300">Live operatory timeline is in read-only audit view. Patient check-in, chair seating, and completion are restricted to front desk and doctor stations.</span>
           </div>
-          <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold bg-clinic-forestHover px-2 py-0.5 rounded border border-slate-700">Audit Active</span>
+          <span className="text-[10px] uppercase font-mono tracking-wider text-clinic-lime font-bold bg-clinic-forestHover px-2 py-0.5 rounded border border-slate-700">Audit Active</span>
         </div>
       )}
 
@@ -446,7 +448,7 @@ export default function SchedulePage() {
         <div className="flex items-center gap-2 text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">
           <Clock className="w-3.5 h-3.5 text-slate-400" />
           <span className="font-mono text-[11px] font-semibold text-slate-700">
-            {nowTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+            {clockReady ? nowTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'}
           </span>
         </div>
       </div>
@@ -677,19 +679,19 @@ export default function SchedulePage() {
                           const chairBorderColor = isCancelled
                             ? 'rgb(225, 29, 72)'
                             : isChair1
-                            ? 'rgb(59, 130, 246)'
-                            : 'rgb(16, 185, 129)';
+                            ? 'var(--clinic-forest)'
+                            : '#16794B';
                           const chairBg = isCancelled
                             ? 'rgba(244, 63, 94, 0.16)'
                             : isChair1
-                            ? 'rgba(59, 130, 246, 0.12)'
-                            : 'rgba(16, 185, 129, 0.12)';
+                            ? '#EFFCD4'
+                            : 'rgba(22, 121, 75, 0.10)';
                           const doctorInitials = apt.doctorName.includes('Senait') ? 'ST' : 'DB';
                           const doctorBg = isCancelled
                             ? 'rgb(225, 29, 72)'
                             : doctorInitials === 'ST'
-                            ? 'rgb(59, 130, 246)'
-                            : 'rgb(16, 185, 129)';
+                            ? 'var(--clinic-forest)'
+                            : '#16794B';
 
                           const cleanProcedureName = apt.serviceName || 'Clinical Consultation';
 

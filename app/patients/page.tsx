@@ -3773,7 +3773,7 @@ export default function PatientsPage() {
                           </span>
                         )}
                         <span className="font-mono text-[10px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 shadow-2xs whitespace-nowrap shrink-0">
-                          {patient.mrn || 'BDS-00000'}
+                          {isMounted ? patient.mrn || 'BDS-00000' : '—'}
                         </span>
                       </div>
 
