@@ -300,6 +300,49 @@ dialog.clinic-modal::backdrop {
   background-size: 20px 20px;
 }
 
+/* Modern Web Guidance: Forms & Post-Interaction Validation Utilities */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.clinic-form-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+}
+
+.clinic-form-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.clinic-form-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #16794b;
+}
+
+@media (pointer: coarse) {
+  .clinic-form-input {
+    min-block-size: 52px;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* ========================================================================= */
 /* TOP 0.001% LUXURY CLINICAL GLASSMORPHISM UTILITIES                        */
 /* ========================================================================= */
