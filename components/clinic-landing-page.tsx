@@ -553,6 +553,7 @@ export function ClinicLandingPage({
     if (!header || !inner || !menu || typeof ResizeObserver === 'undefined') return;
 
     let rafId = 0;
+    let measureRafId = 0;
     const syncNavLayout = () => {
       header.classList.add('is-measuring');
       header.classList.add('is-wide');
@@ -577,12 +578,15 @@ export function ClinicLandingPage({
     };
 
     syncNavLayout();
-    const ro = new ResizeObserver(syncNavLayout);
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(measureRafId);
+      measureRafId = requestAnimationFrame(syncNavLayout);
+    });
     ro.observe(header);
-    ro.observe(menu);
 
     return () => {
       cancelAnimationFrame(rafId);
+      cancelAnimationFrame(measureRafId);
       ro.disconnect();
     };
   }, [lang]);
@@ -865,11 +869,17 @@ export function ClinicLandingPage({
             <ul
               ref={menuListRef}
               id="clinic-site-menu"
+              onToggle={(e) => {
+                const ev = e.nativeEvent as Event & { newState?: string };
+                if (ev.newState) {
+                  setIsMobileMenuOpen(ev.newState === 'open');
+                }
+              }}
               className={`clinic-site-menu ${
                 !isNavWide
                   ? 'rounded-2xl bg-white border border-slate-200 shadow-2xl p-3 space-y-1'
                   : ''
-              }`}
+              } ${!isNavWide && isMobileMenuOpen ? '!block' : ''}`}
             >
               {navItems.map((item) => {
                 const isActive = activeNavHref === item.href;
@@ -899,6 +909,31 @@ export function ClinicLandingPage({
                   </li>
                 );
               })}
+              {!isNavWide && (
+                <li className="pt-2 mt-2 border-t border-slate-100 sm:hidden">
+                  <div className="flex items-center justify-between gap-1 bg-[#F2F5F3] p-1 rounded-full">
+                    {(['en', 'am', 'om'] as BookingLang[]).map((l) => (
+                      <button
+                        key={l}
+                        type="button"
+                        onClick={() => {
+                          setLang(l);
+                          setIsMobileMenuOpen(false);
+                          const menuEl = menuListRef.current as (HTMLUListElement & { hidePopover?: () => void }) | null;
+                          menuEl?.hidePopover?.();
+                        }}
+                        className={`flex-1 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                          lang === l
+                            ? 'bg-[#133622] text-[#B2F12E]'
+                            : 'text-[#526058]'
+                        }`}
+                      >
+                        {l === 'en' ? 'EN' : l === 'am' ? 'አማ' : 'OM'}
+                      </button>
+                    ))}
+                  </div>
+                </li>
+              )}
             </ul>
 
             {/* Compact Language Switcher */}
@@ -935,12 +970,16 @@ export function ClinicLandingPage({
             {/* Mobile Popover Menu Trigger (hidden when header.is-wide) */}
             <button
               type="button"
-              {...({
-                popovertarget: 'clinic-site-menu',
-                popovertargetaction: 'toggle',
-              } as Record<string, string>)}
+              popoverTarget="clinic-site-menu"
+              popoverTargetAction="toggle"
               aria-controls="clinic-site-menu"
-              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => {
+                const menuEl = menuListRef.current as (HTMLUListElement & { togglePopover?: () => void }) | null;
+                if (!menuEl || typeof menuEl.togglePopover !== 'function') {
+                  setIsMobileMenuOpen((prev) => !prev);
+                }
+              }}
               className="clinic-menu-button inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-200 bg-white text-[#133622] hover:bg-[#F7F8F7]"
               aria-label="Toggle Navigation Menu"
             >
