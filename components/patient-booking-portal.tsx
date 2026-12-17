@@ -38,24 +38,12 @@ import {
   LocalizedService
 } from '@/lib/i18n-booking';
 import { useSinnaStore, sinnaStore } from '@/lib/store';
-import { INITIAL_CLINICS } from '@/lib/mock-db';
-import { Doctor, Appointment, Clinic } from '@/lib/types';
+import { Doctor, Appointment } from '@/lib/types';
 import { SmsToast } from '@/components/sms-toast';
 import { SinnaAICopilot } from '@/components/sinna-ai-copilot';
 import { ChatLanguage } from '@/lib/clinical-rag-engine';
 
-// Showcase only. Reuse the existing sample roster without copying another clinic's
-// contact details, payment accounts or identity into the public booking flow.
-const nahomePreviewClinic: Clinic = {
-  id: 'preview-nahome', slug: 'nahome', name: 'Nahome Speciality Clinic', mrrPrefix: 'NSC',
-  doctors: INITIAL_CLINICS['bole-dental'].doctors,
-  services: [], taglineEn: '', taglineAm: '', location: '', phone: '', telegramChannel: '',
-  instagramHandle: '', googleMapsUrl: '', openHours: '', rating: 0, reviewCount: 0, depositPolicyETB: 0,
-};
-
 interface PatientBookingPortalProps {
-  nahomePreview?: boolean;
-  onLanguageChange?: (lang: BookingLang) => void;
   clinicSlug?: string;
   initialLang?: BookingLang;
   skipLanguageModal?: boolean;
@@ -172,8 +160,6 @@ const CATEGORIES: { id: ServiceCategory; labelEn: string; labelAm: string; label
 
 export function PatientBookingPortal({
   clinicSlug,
-  nahomePreview = false,
-  onLanguageChange,
   initialLang = 'am',
   skipLanguageModal = false,
   initialServiceId,
@@ -181,7 +167,7 @@ export function PatientBookingPortal({
 }: PatientBookingPortalProps) {
   const store = useSinnaStore();
   const targetSlug = clinicSlug || store.activeClinicSlug;
-  const clinic = nahomePreview ? nahomePreviewClinic : (targetSlug && store.clinics[targetSlug]) || store.clinics[store.activeClinicSlug] || Object.values(store.clinics)[0];
+  const clinic = (targetSlug && store.clinics[targetSlug]) || store.clinics[store.activeClinicSlug] || Object.values(store.clinics)[0];
 
   // Language & Modal State: If language already selected upfront on landing page, skip prompt
   const [lang, setLang] = useState<BookingLang>(initialLang);
@@ -219,8 +205,6 @@ export function PatientBookingPortal({
   }, [initialServiceId]);
 
   const [selectedService, setSelectedService] = useState<LocalizedService>(initialSrv);
-  // No payment account or SMS integration is configured for the showcase.
-  const requiresDeposit = !nahomePreview && selectedService.depositRequired;
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor>(clinic.doctors[0]);
 
   // Date State - Default to Amharic display label
@@ -407,22 +391,22 @@ export function PatientBookingPortal({
         startsAt,
         endsAt,
         status: 'confirmed',
-        paymentStatus: requiresDeposit ? 'deposit_paid' : 'none',
+        paymentStatus: selectedService.depositRequired ? 'deposit_paid' : 'none',
         notes: patientNotes.trim() ? `Patient Note: ${patientNotes.trim()} [Slot: ${selectedSlot}]` : `Slot: ${selectedSlot}`,
         totalDueETB: selectedService.priceETB,
-        depositPaidETB: requiresDeposit ? selectedService.depositAmountETB : 0,
-        depositMethod: !requiresDeposit ? undefined : paymentRail === 'telebirr' ? 'telebirr' : 'cbe',
+        depositPaidETB: selectedService.depositRequired ? selectedService.depositAmountETB : 0,
+        depositMethod: paymentRail === 'telebirr' ? 'telebirr' : 'cbe',
         source: 'online',
         isOnlineBooking: true,
         bookedVia: 'Sinna Web Portal (በኦንላይን የቀጠሮ መመዝገቢያ)',
       });
 
-      // The store records an in-app notification locally.
+      // Dispatch real AfroMessage SMS notification explicitly providing the BDS-5 digit patient card number
       const cardNum = createdApt.id;
-      const smsAm = `ሰላም ${patientName}፣ የታካሚ ካርድ ቁጥርዎ ${cardNum} ነው። በ ${clinic.name} የቀጠሮዎ ቀን ${selectedDateDisplay} በ ${selectedSlot} ሰዓት ተይዟል። ${requiresDeposit ? `${selectedService.depositAmountETB} ብር ቅድመ ክፍያ በቴሌብር ተቀብለናል።` : ''} አድራሻ: ${clinic.location}። ስልክ: ${clinic.phone}`;
-      const smsEn = `Hello ${patientName}, your patient card number is ${cardNum}. Your appointment at ${clinic.name} with ${selectedDoctor.name} is confirmed for ${selectedDateDisplay} at ${selectedSlot}. ${requiresDeposit ? `${selectedService.depositAmountETB} ETB deposit received.` : ''} Location: ${clinic.location}. Phone: ${clinic.phone}`;
+      const smsAm = `ሰላም ${patientName}፣ የታካሚ ካርድ ቁጥርዎ ${cardNum} ነው። በ ${clinic.name} የቀጠሮዎ ቀን ${selectedDateDisplay} በ ${selectedSlot} ሰዓት ተይዟል። ${selectedService.depositRequired ? `${selectedService.depositAmountETB} ብር ቅድመ ክፍያ በቴሌብር ተቀብለናል።` : ''} አድራሻ: ${clinic.location}። ስልክ: ${clinic.phone}`;
+      const smsEn = `Hello ${patientName}, your patient card number is ${cardNum}. Your appointment at ${clinic.name} with ${selectedDoctor.name} is confirmed for ${selectedDateDisplay} at ${selectedSlot}. ${selectedService.depositRequired ? `${selectedService.depositAmountETB} ETB deposit received.` : ''} Location: ${clinic.location}. Phone: ${clinic.phone}`;
 
-      if (!nahomePreview) sinnaStore.sendSms({
+      sinnaStore.sendSms({
         id: `sms-${Date.now()}`,
         recipientName: patientName.trim(),
         recipientPhone: patientPhone.trim(),
@@ -439,7 +423,6 @@ export function PatientBookingPortal({
 
   const handleSelectLanguage = (selectedLang: BookingLang) => {
     setLang(selectedLang);
-    onLanguageChange?.(selectedLang);
     setShowLanguageModal(false);
     setHasSelectedLanguage(true);
   };
@@ -796,7 +779,7 @@ export function PatientBookingPortal({
       <div className="max-w-md mx-auto px-3 sm:px-4 pt-3 sm:pt-4 space-y-3">
 
         {/* MOBILE TOP NAVIGATION BAR */}
-        <div className="bg-white border border-slate-200/90 shadow-2xs rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="bg-white border border-slate-200/90 shadow-2xs rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
 
           {/* Back button: on step > 1 goes back in wizard. On step 1, if onBackToApp is provided, returns to clinic overview */}
           {step > 1 && !confirmedAppointment ? (
@@ -823,7 +806,7 @@ export function PatientBookingPortal({
               <div className="w-8 h-8 rounded-xl bg-slate-900 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
                 {clinic.name ? clinic.name.split(' ').map((w: string) => w[0]).join('').slice(0, 3) : 'BDS'}
               </div>
-              <span className="font-bold text-xs text-slate-900 tracking-tight">{clinic.name}</span>
+              <span className="font-bold text-xs text-slate-900 tracking-tight whitespace-nowrap">{clinic.name}</span>
             </div>
           )}
 
@@ -899,7 +882,6 @@ export function PatientBookingPortal({
         )}
 
         {/* ========================================================================= */}
-        {nahomePreview ? <h1 className="text-center font-semibold text-slate-900">{clinic.name}</h1> : <>
         {/* 1ST CARD: CLINIC DETAILS (FULL ON STEP 1, COLLAPSED DYNAMICALLY ON NEXT STEPS) */}
         {/* ========================================================================= */}
         <div className="bg-white border border-slate-200/90 shadow-sm rounded-3xl p-4 sm:p-5 relative overflow-hidden transition-all duration-300">
@@ -1036,7 +1018,6 @@ export function PatientBookingPortal({
 
         </div>
 
-        </>}
         {/* ========================================================================= */}
         {/* 2ND CARD: GLASSY INTERACTIVE WIZARD CONTAINER (LUXURY GLASSMORPHISM)      */}
         {/* ========================================================================= */}
@@ -1138,7 +1119,7 @@ export function PatientBookingPortal({
 
                           {/* Deposit tag if required */}
                           <div className="mt-2.5 pt-2 border-t border-slate-200/50 flex items-center justify-between text-[11px] gap-2">
-                            {nahomePreview ? <span /> : srv.depositRequired ? (
+                            {srv.depositRequired ? (
                               <span className="text-emerald-700 font-semibold inline-flex items-center gap-1 truncate text-[11px]">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
                                 <span className="truncate">
@@ -1492,13 +1473,13 @@ export function PatientBookingPortal({
                   <div>
                     <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold mb-1">
                       <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                      <span>{nahomePreview ? clinic.name : t.badgeVerified}</span>
+                      <span>{t.badgeVerified}</span>
                     </div>
                     <h2 className="text-base sm:text-lg font-bold text-slate-950 tracking-tight leading-tight">
                       {cleanStepTitle(t.step3Details)}
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      {!nahomePreview && t.smsGuarantee}
+                      {t.smsGuarantee}
                     </p>
                   </div>
 
@@ -1516,7 +1497,7 @@ export function PatientBookingPortal({
                       <span className="text-[11px] shrink-0">Time:</span>
                       <span className="font-bold text-slate-900 truncate">{selectedDateDisplay} · {selectedSlot}</span>
                     </div>
-                    {requiresDeposit && (
+                    {selectedService.depositRequired && (
                       <div className="flex justify-between text-slate-600 pt-1.5 border-t border-slate-200/50">
                         <span className="text-[11px] font-semibold text-slate-700">Deposit:</span>
                         <span className="font-bold text-emerald-700 font-mono">{selectedService.depositAmountETB} ETB</span>
@@ -1553,7 +1534,7 @@ export function PatientBookingPortal({
                         className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono text-slate-900 glass-card-luxury focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 transition-all"
                       />
                       <p className="text-[10px] text-slate-400 mt-1">
-                        {!nahomePreview && t.phoneHelp}
+                        {t.phoneHelp}
                       </p>
                     </div>
 
@@ -1571,7 +1552,7 @@ export function PatientBookingPortal({
                     </div>
 
                     {/* Payment Rail Options */}
-                    {requiresDeposit && (
+                    {selectedService.depositRequired && (
                       <div className="space-y-2 pt-1">
                         <label className="block text-xs font-bold text-slate-700">
                           {t.paymentRail}
@@ -1630,13 +1611,13 @@ export function PatientBookingPortal({
                     </button>
                     <button
                       type="submit"
-                      disabled={isProcessing || !patientName.trim() || patientPhone.replace(/\D/g, '').length < 9}
+                      disabled={isProcessing || !patientName.trim()}
                       className="flex-1 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-xs active:scale-[0.99]"
                     >
                       {isProcessing ? (
                         <span className="flex items-center gap-2">
                           <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                          <span>{nahomePreview ? t.confirmBtn : t.verifyingPayment}</span>
+                          <span>{t.verifyingPayment}</span>
                         </span>
                       ) : (
                         <>
@@ -1664,10 +1645,10 @@ export function PatientBookingPortal({
 
             <div className="space-y-1">
               <h2 className="text-xl font-bold tracking-tight text-slate-950">
-                {nahomePreview ? { en: 'Appointment saved on this device', am: 'ቀጠሮዎ በዚህ መሣሪያ ላይ ተቀምጧል', om: 'Beellamni meeshaa kana irratti kuufameera' }[lang] : t.instantBookingSuccess}
+                {t.instantBookingSuccess}
               </h2>
               <p className="text-xs text-slate-500 max-w-xs mx-auto">
-                {!nahomePreview && t.smsGuarantee}
+                {t.smsGuarantee}
               </p>
             </div>
 
@@ -1736,11 +1717,11 @@ export function PatientBookingPortal({
                 )}
               </div>
 
-              {clinic.location && <>
+              {/* Clinic Location */}
               <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                 <span className="truncate">{clinic.location}</span>
-              </div></>}
+              </div>
             </div>
 
             {/* Action Buttons */}
@@ -1775,18 +1756,18 @@ export function PatientBookingPortal({
 
         {/* Minimalist Clinical Footer */}
         <div className="text-center text-[10px] text-slate-400 font-mono py-2 space-y-0.5">
-          <p>{clinic.name}{!nahomePreview && ' · Addis Ababa, Ethiopia'}</p>
+          <p>{clinic.name} · Addis Ababa, Ethiopia</p>
           <p>{clinic.location}</p>
         </div>
 
       </div>
 
       {/* Floating Patient Assistant */}
-      {!nahomePreview && <SinnaAICopilot
+      <SinnaAICopilot
         mode="patient"
         currentLang={lang as ChatLanguage}
         onLanguageChange={(newLang) => setLang(newLang as BookingLang)}
-      />}
+      />
     </div>
   );
 }
