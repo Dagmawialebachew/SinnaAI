@@ -515,7 +515,7 @@ export function ClinicLandingPage({
   const [sliderPos, setSliderPos] = useState<number>(54);
   const [isDraggingSlider, setIsDraggingSlider] = useState<boolean>(false);
   const [isTickerPaused, setIsTickerPaused] = useState<boolean>(false);
-  const [isNavWide, setIsNavWide] = useState<boolean>(true);
+  const [isNavWide, setIsNavWide] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [activeNavHref, setActiveNavHref] = useState<string>('#hero');
 
@@ -558,7 +558,7 @@ export function ClinicLandingPage({
       header.classList.add('is-wide');
       menu.removeAttribute('popover');
 
-      const fits = inner.scrollWidth <= inner.clientWidth + 1 && window.innerWidth >= 900;
+      const fits = inner.scrollWidth <= inner.clientWidth + 1 && window.innerWidth >= 960;
       setIsNavWide(fits);
 
       if (fits) {
@@ -832,7 +832,7 @@ export function ClinicLandingPage({
       {/* 2. STICKY MAIN HEADER (Semantic Single-Nav Architecture) */}
       <header
         ref={headerRef}
-        className="clinic-header is-wide sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_16px_-6px_rgba(19,54,34,0.08)]"
+        className={`clinic-header ${isNavWide ? 'is-wide' : ''} sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_16px_-6px_rgba(19,54,34,0.08)]`}
       >
         <div
           ref={headerInnerRef}
@@ -845,7 +845,7 @@ export function ClinicLandingPage({
               e.preventDefault();
               scrollToSection('#hero');
             }}
-            className="min-w-0 !shrink !whitespace-normal flex items-center gap-2 sm:gap-3 group focus-visible:outline-2 focus-visible:outline-[#133622] rounded-xl"
+            className="min-w-0 flex-1 !shrink !whitespace-normal flex items-center gap-2 sm:gap-3 group focus-visible:outline-2 focus-visible:outline-[#133622] rounded-xl"
           >
             <span className="w-10 h-10 shrink-0 rounded-full bg-[#B2F12E] text-[#133622] flex items-center justify-center shadow-sm ring-1 ring-[#133622]/15">
               <Stethoscope className="w-5 h-5 stroke-[2.2]" />
@@ -861,7 +861,7 @@ export function ClinicLandingPage({
           </a>
 
           {/* Navigation + Actions */}
-          <nav aria-label="Primary" className="flex items-center gap-3">
+          <nav aria-label="Primary" className="flex items-center gap-2 sm:gap-3 shrink-0">
             <ul
               ref={menuListRef}
               id="clinic-site-menu"
