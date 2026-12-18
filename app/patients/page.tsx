@@ -885,7 +885,7 @@ export default function PatientsPage() {
           const q = searchQuery.toLowerCase().trim();
           const cleanQ = q.replace(/\D/g, '');
           const matchName = p.name.toLowerCase().includes(q) || (p.nameAmharic && p.nameAmharic.toLowerCase().includes(q));
-          const matchPhone = (p.phone || '').replace(/\D/g, '').includes(cleanQ) || (p.phone || '').toLowerCase().includes(q);
+          const matchPhone = (cleanQ.length > 0 && (p.phone || '').replace(/\D/g, '').includes(cleanQ)) || (p.phone || '').toLowerCase().includes(q);
           const matchMrn = (p.mrn || '').toLowerCase().includes(q) || (info.apt?.patientChart?.cardNo || '').toLowerCase().includes(q);
           const matchId = (p.id || '').toLowerCase().includes(q);
           const matchService = (info.service || '').toLowerCase().includes(q) || (p.activePlanTitle || '').toLowerCase().includes(q);
@@ -3211,7 +3211,7 @@ export default function PatientsPage() {
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 max-w-full items-center gap-2">
           {isDoctor && (
             <DoctorSwitcherPill
               doctors={clinic.doctors}
@@ -3420,10 +3420,18 @@ export default function PatientsPage() {
 
       {/* 3. DATE / VISIT FILTER TABS */}
       <section className="staff-list pt-5">
-      <ListSummary kind="patients" label="Patients shown" count={filteredPatients.length} total={directoryStats.total} detail="Booked online" value={filteredPatients.filter(p => getPatientVisitInfo(p).isOnline).length} />
+      <ListSummary
+        kind="patients"
+        label="Patients shown"
+        count={filteredPatients.length}
+        total={directoryStats.total}
+        detail="Booked online"
+        value={filteredPatients.filter((p) => getPatientVisitInfo(p).isOnline).length}
+      />
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 pb-4 sm:px-6">
         <div className="staff-tabs">
-          <button aria-pressed={dateTab === 'all'}
+          <button
+            aria-pressed={dateTab === 'all'}
             type="button"
             onClick={() => setDateTab('all')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
@@ -3434,12 +3442,13 @@ export default function PatientsPage() {
           >
             <Users className="w-3.5 h-3.5" />
             <span>All Patients</span>
-            <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${dateTab === 'all' ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700'}`}>
+            <span className={`staff-count px-1.5 py-0.2 rounded-full text-[10px] font-mono ${dateTab === 'all' ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700'}`}>
               {directoryStats.total}
             </span>
           </button>
 
-          <button aria-pressed={dateTab === 'today'}
+          <button
+            aria-pressed={dateTab === 'today'}
             type="button"
             onClick={() => setDateTab('today')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
@@ -3450,12 +3459,13 @@ export default function PatientsPage() {
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Today</span>
-            <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${dateTab === 'today' ? 'bg-emerald-700 text-white' : 'bg-emerald-100 text-emerald-800'}`}>
+            <span className={`staff-count px-1.5 py-0.2 rounded-full text-[10px] font-mono ${dateTab === 'today' ? 'bg-emerald-700 text-white' : 'bg-emerald-100 text-emerald-800'}`}>
               {directoryStats.todayCount}
             </span>
           </button>
 
-          <button aria-pressed={dateTab === 'tomorrow'}
+          <button
+            aria-pressed={dateTab === 'tomorrow'}
             type="button"
             onClick={() => setDateTab('tomorrow')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
@@ -3466,12 +3476,13 @@ export default function PatientsPage() {
           >
             <Clock className="w-3.5 h-3.5" />
             <span>Tomorrow</span>
-            <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${dateTab === 'tomorrow' ? 'bg-emerald-700 text-white' : 'bg-clinic-lime/25 text-clinic-forest'}`}>
+            <span className={`staff-count px-1.5 py-0.2 rounded-full text-[10px] font-mono ${dateTab === 'tomorrow' ? 'bg-emerald-700 text-white' : 'bg-clinic-lime/25 text-clinic-forest'}`}>
               {directoryStats.tomorrowCount}
             </span>
           </button>
 
-          <button aria-pressed={dateTab === 'yesterday'}
+          <button
+            aria-pressed={dateTab === 'yesterday'}
             type="button"
             onClick={() => setDateTab('yesterday')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
@@ -3484,7 +3495,8 @@ export default function PatientsPage() {
             <span>Yesterday / Past</span>
           </button>
 
-          <button aria-pressed={dateTab === 'upcoming'}
+          <button
+            aria-pressed={dateTab === 'upcoming'}
             type="button"
             onClick={() => setDateTab('upcoming')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
@@ -3523,7 +3535,7 @@ export default function PatientsPage() {
       {/* 4. MULTI-FILTER STRIP & SEARCH */}
       <div className="staff-toolbar">
         <div className="w-full flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0 basis-64">
+          <div className="flex flex-wrap items-center gap-2 min-w-0 w-full xl:w-auto xl:flex-1">
             {/* Search Input across name, phone, card-number */}
             <div className="relative w-full sm:w-72">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -3547,11 +3559,11 @@ export default function PatientsPage() {
 
             {/* Doctor Scoping: Reception / Owner filter dropdown only. Doctor is automatically locked to his/her patients */}
             {!isDoctor && (
-              <div className="relative">
+              <div className="min-w-0 max-sm:flex-1 relative">
                 <select
                   value={doctorFilter}
                   onChange={(e) => setDoctorFilter(e.target.value as any)}
-                  className="appearance-none pl-7 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
+                  className="max-sm:w-full truncate appearance-none pl-7 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 >
                   <option value="all">Specialist: All Doctors</option>
                   <option value="senait">Dr. Senait Tadesse (Chair 1)</option>
@@ -3563,11 +3575,11 @@ export default function PatientsPage() {
             )}
 
             {/* Status Filter Dropdown */}
-            <div className="relative">
+            <div className="min-w-0 max-sm:flex-1 relative">
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as any)}
-                className="appearance-none pl-6 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
+                className="max-sm:w-full truncate appearance-none pl-6 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
               >
                 <option value="active">Status · Active</option>
                 <option value="all">Status · All</option>
@@ -3579,11 +3591,11 @@ export default function PatientsPage() {
           </div>
 
           {/* Sort Dropdown */}
-          <div className="relative">
+          <div className="min-w-0 max-sm:w-full relative">
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="appearance-none pl-7 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
+              className="max-sm:w-full truncate appearance-none pl-7 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 shadow-2xs cursor-pointer focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
             >
               <option value="last_visit">Sort · Last visit / schedule</option>
               <option value="name">Sort · Patient Name (A-Z)</option>
@@ -3747,7 +3759,7 @@ export default function PatientsPage() {
                       <div className={`w-10 h-10 rounded-full border font-bold text-xs flex items-center justify-center transition-colors shadow-2xs ${
                         isCancelled
                           ? 'bg-rose-100 border-rose-300 text-rose-800'
-                          : 'bg-slate-100 border-slate-200 text-slate-700 group-hover:border-clinic-emerald/30 group-hover:text-clinic-forest'
+                          : 'staff-avatar border-clinic-forest/10 group-hover:border-clinic-emerald/30 group-hover:text-clinic-forest'
                       }`}>
                         {initials}
                       </div>

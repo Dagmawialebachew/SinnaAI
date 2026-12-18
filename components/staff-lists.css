@@ -2,12 +2,10 @@
 .staff-list {
   @apply min-w-0 rounded-[22px] border border-slate-200/90 bg-white shadow-card;
 }
-.staff-list > .staff-list-heading,
 .staff-list-heading {
   @apply flex flex-wrap items-center justify-between gap-3 px-4 pb-5 pt-6 sm:px-6;
 }
-.staff-list-heading :is(h1, h2),
-.staff-list-title {
+.staff-list-heading :is(h1, h2) {
   @apply text-lg font-semibold leading-tight tracking-[-0.04em] text-clinic-ink sm:text-xl;
 }
 .staff-list-heading > button,
@@ -25,7 +23,7 @@
 .staff-search:focus-visible {
   @apply border-clinic-emerald outline-none ring-2 ring-clinic-emerald/20;
 }
-.staff-toolbar button:not([role='switch']),
+.staff-toolbar button:not([role='switch'], .absolute),
 .staff-tabs > button {
   @apply min-h-10 rounded-full text-xs font-semibold;
 }
@@ -119,7 +117,7 @@
 .staff-tile {
   @apply min-w-0 rounded-2xl bg-white shadow-none;
 }
-.staff-compact > .mx-4 {
+.staff-compact > .staff-progress {
   margin-inline: 0;
 }
 .staff-list > .staff-toolbar > div > div {
@@ -131,7 +129,11 @@
 section.staff-toolbar > div {
   flex: 1 1 8rem;
 }
-.staff-row:last-child {
-  border-bottom-left-radius: 21px;
-  border-bottom-right-radius: 21px;
+.staff-rows .staff-row {
+  border-radius: 0;
+}
+.staff-tools > a,
+.staff-tools > button,
+.staff-tools > div > button {
+  @apply inline-flex min-h-10 min-w-10 justify-center rounded-full;
 }

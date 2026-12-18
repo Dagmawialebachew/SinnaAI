@@ -1791,9 +1791,17 @@ export default function HomePage() {
         </div>
 
         {/* Filter Tabs Bar (All, In Chair, Waiting, Completed, Online) */}
-        <ListSummary kind="appointments" label="Completed visits" count={completedPatients.length} total={safeAppointments.length} detail="In clinic" value={inChairPatients.length + waitingPatients.length} />
+        <ListSummary
+          kind="appointments"
+          label="Completed visits"
+          count={completedPatients.length}
+          total={safeAppointments.length}
+          detail="Online bookings"
+          value={onlinePatients.length}
+        />
         <div className="staff-tabs border-b border-slate-100 px-4 pb-4 sm:px-6">
-          <button aria-pressed={filterTab === 'all'}
+          <button
+            aria-pressed={filterTab === 'all'}
             type="button"
             onClick={() => setFilterTab('all')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
@@ -1805,7 +1813,8 @@ export default function HomePage() {
             All ({safeAppointments.length})
           </button>
 
-          <button aria-pressed={filterTab === 'in_chair'}
+          <button
+            aria-pressed={filterTab === 'in_chair'}
             type="button"
             onClick={() => setFilterTab('in_chair')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
@@ -1818,7 +1827,8 @@ export default function HomePage() {
             <span>In Operatory ({inChairPatients.length})</span>
           </button>
 
-          <button aria-pressed={filterTab === 'waiting'}
+          <button
+            aria-pressed={filterTab === 'waiting'}
             type="button"
             onClick={() => setFilterTab('waiting')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
@@ -1831,7 +1841,8 @@ export default function HomePage() {
             <span>Waiting ({waitingPatients.length})</span>
           </button>
 
-          <button aria-pressed={filterTab === 'completed'}
+          <button
+            aria-pressed={filterTab === 'completed'}
             type="button"
             onClick={() => setFilterTab('completed')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
@@ -1844,7 +1855,8 @@ export default function HomePage() {
             <span>Completed ({completedPatients.length})</span>
           </button>
 
-          <button aria-pressed={filterTab === 'online'}
+          <button
+            aria-pressed={filterTab === 'online'}
             type="button"
             onClick={() => setFilterTab('online')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${

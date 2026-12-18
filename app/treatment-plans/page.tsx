@@ -201,9 +201,17 @@ export default function TreatmentPlansPage() {
           </div>
 
           {/* 2. Pipeline Status Filter Bar (Exact match to Screenshot 1) */}
-          <ListSummary kind="plans" label="Plans shown" count={filteredPlans.length} total={plans.length} detail="Completed procedures" value={filteredPlans.reduce((sum, plan) => sum + plan.procedures.filter(p => p.status === 'completed').length, 0)} />
+          <ListSummary
+            kind="plans"
+            label="Plans shown"
+            count={filteredPlans.length}
+            total={plans.length}
+            detail="Completed procedures"
+            value={filteredPlans.reduce((sum, plan) => sum + plan.procedures.filter((p) => p.status === 'completed').length, 0)}
+          />
           <div className="staff-tabs px-4 pb-4 sm:px-6">
-            <button aria-pressed={activeTab === 'to_quote'}
+            <button
+              aria-pressed={activeTab === 'to_quote'}
               type="button"
               onClick={() => setActiveTab('to_quote')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -218,7 +226,8 @@ export default function TreatmentPlansPage() {
               )}
             </button>
 
-            <button aria-pressed={activeTab === 'awaiting_patient'}
+            <button
+              aria-pressed={activeTab === 'awaiting_patient'}
               type="button"
               onClick={() => setActiveTab('awaiting_patient')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -233,7 +242,8 @@ export default function TreatmentPlansPage() {
               )}
             </button>
 
-            <button aria-pressed={activeTab === 'no_appointment'}
+            <button
+              aria-pressed={activeTab === 'no_appointment'}
               type="button"
               onClick={() => setActiveTab('no_appointment')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -248,7 +258,8 @@ export default function TreatmentPlansPage() {
               )}
             </button>
 
-            <button aria-pressed={activeTab === 'no_next_appointment'}
+            <button
+              aria-pressed={activeTab === 'no_next_appointment'}
               type="button"
               onClick={() => setActiveTab('no_next_appointment')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -263,7 +274,8 @@ export default function TreatmentPlansPage() {
               )}
             </button>
 
-            <button aria-pressed={activeTab === 'closed'}
+            <button
+              aria-pressed={activeTab === 'closed'}
               type="button"
               onClick={() => setActiveTab('closed')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -278,7 +290,8 @@ export default function TreatmentPlansPage() {
               )}
             </button>
 
-            <button aria-pressed={activeTab === 'list'}
+            <button
+              aria-pressed={activeTab === 'list'}
               type="button"
               onClick={() => setActiveTab('list')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -388,7 +401,7 @@ export default function TreatmentPlansPage() {
                           e.stopPropagation();
                           setSelectedPlanId(plan.id);
                         }}
-                        className="px-4 py-2 rounded-xl text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-all active:scale-98"
+                        className="staff-action px-4 py-2 rounded-xl text-xs font-semibold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-2xs transition-all active:scale-98"
                       >
                         Open
                       </button>

@@ -351,8 +351,9 @@ export default function DayCloseManagerPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-medium">
+          <div className="staff-tabs">
             <button
+              aria-pressed={methodFilter === 'all'}
               onClick={() => setMethodFilter('all')}
               className={`px-3 py-1 rounded-lg transition-colors ${
                 methodFilter === 'all'
@@ -363,6 +364,7 @@ export default function DayCloseManagerPage() {
               All ({ledger.length})
             </button>
             <button
+              aria-pressed={methodFilter === 'cash'}
               onClick={() => setMethodFilter('cash')}
               className={`px-3 py-1 rounded-lg transition-colors ${
                 methodFilter === 'cash'
@@ -373,6 +375,7 @@ export default function DayCloseManagerPage() {
               Cash
             </button>
             <button
+              aria-pressed={methodFilter === 'telebirr_manual'}
               onClick={() => setMethodFilter('telebirr_manual')}
               className={`px-3 py-1 rounded-lg transition-colors ${
                 methodFilter === 'telebirr_manual'
@@ -383,6 +386,7 @@ export default function DayCloseManagerPage() {
               Telebirr
             </button>
             <button
+              aria-pressed={methodFilter === 'cbe_manual'}
               onClick={() => setMethodFilter('cbe_manual')}
               className={`px-3 py-1 rounded-lg transition-colors ${
                 methodFilter === 'cbe_manual'
@@ -395,7 +399,14 @@ export default function DayCloseManagerPage() {
           </div>
         </div>
 
-        <ListSummary kind="ledger" label="Transactions shown" count={filteredLedger.length} total={ledger.length} detail="Transaction total" value={filteredLedger.reduce((sum, tx) => sum + tx.amountETB, 0).toLocaleString() + ' ETB'} />
+        <ListSummary
+          kind="ledger"
+          label="Transactions shown"
+          count={filteredLedger.length}
+          total={ledger.length}
+          detail="Transaction total"
+          value={filteredLedger.reduce((sum, tx) => sum + tx.amountETB, 0).toLocaleString() + ' ETB'}
+        />
         {/* Ledger Table */}
         <div className="overflow-x-auto">
           <table className="staff-table w-full text-left border-collapse text-xs sm:text-sm">

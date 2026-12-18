@@ -343,9 +343,16 @@ export default function InvoicesPage() {
       </header>
 
       {/* 2. Search & Filter Bar (DentalPin 1-line Grid Standard) */}
-      <ListSummary kind="invoices" label="Paid invoices" count={filteredInvoices.filter(i => i.status === 'Paid').length} total={filteredInvoices.length} detail="Overdue" value={filteredInvoices.filter(i => i.isOverdue).length} />
+      <ListSummary
+        kind="invoices"
+        label="Paid invoices"
+        count={filteredInvoices.filter((i) => i.status === 'Paid').length}
+        total={filteredInvoices.length}
+        detail="Overdue"
+        value={filteredInvoices.filter((i) => i.isOverdue).length}
+      />
       <div className="staff-toolbar">
-        <div className="flex items-center gap-2 w-full flex-wrap ">
+        <div className="flex items-center gap-2 w-full flex-wrap">
           {/* Search box */}
           <div className="shrink-0 w-full sm:max-w-xs">
             <div className="relative inline-flex items-center w-full">
@@ -439,7 +446,7 @@ export default function InvoicesPage() {
                     className="block focus-visible:outline-none rounded-lg group"
                   >
                     {/* Desktop Row */}
-                    <div className="staff-row hidden xl:flex items-center gap-3 px-3 py-2.5  rounded-lg transition-colors min-h-[44px] hover:bg-slate-50/80">
+                    <div className="staff-row hidden xl:flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors min-h-[44px] hover:bg-slate-50/80">
                       <div className="flex-1 min-w-0 flex items-center gap-3">
                         <div className="min-w-0 flex-1">
                           <div className="text-xs text-slate-900 flex items-center gap-2 flex-wrap">
@@ -534,9 +541,9 @@ export default function InvoicesPage() {
 
                     {/* Mobile Row */}
                     <div className="staff-row xl:hidden flex flex-col gap-2 px-3 py-3 rounded-lg transition-colors hover:bg-slate-50">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="min-w-0 flex-1">
-                          <div className="font-semibold text-slate-900 text-xs truncate flex items-center gap-2 flex-wrap">
+                      <div className="flex-wrap flex items-center justify-between gap-2">
+                        <div className="basis-48 min-w-0 flex-1">
+                          <div className="font-semibold text-slate-900 text-xs flex-wrap flex items-center gap-2">
                             <span className="font-mono text-clinic-forest">{invoice.invoiceNumber}</span>
                             <span className={`font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 staff-status ring-1 ring-inset ${statusBadgeClass}`}>
                               {invoice.status}
@@ -569,7 +576,7 @@ export default function InvoicesPage() {
                         <button
                           type="button"
                           onClick={() => printFiscalInvoice(invoice, clinic)}
-                          className="text-clinic-emerald font-semibold inline-flex items-center gap-1"
+                          className="min-h-10 text-clinic-emerald font-semibold inline-flex items-center gap-1"
                         >
                           <Download className="size-3" />
                           <span>Download Receipt</span>

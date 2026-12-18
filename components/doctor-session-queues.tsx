@@ -34,7 +34,7 @@ export function DoctorSwitcherPill({
   return (
     <div className={dashboard
       ? 'inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full border border-white/30 bg-clinic-forest px-4 text-xs text-white focus-within:ring-2 focus-within:ring-clinic-lime md:ml-auto md:w-[30%] md:max-w-sm'
-      : 'inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 text-xs shadow-2xs'
+      : 'inline-flex min-w-0 max-w-full items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 text-xs shadow-2xs'
     }>
       <Stethoscope className={dashboard ? "size-4 shrink-0 text-clinic-lime" : "w-3.5 h-3.5 text-clinic-emerald shrink-0"} />
       {!dashboard && <span className="text-[11px] text-slate-400 font-semibold hidden sm:inline">Clinician:</span>}
@@ -47,7 +47,7 @@ export function DoctorSwitcherPill({
         }}
         className={dashboard
           ? 'min-w-0 flex-1 cursor-pointer truncate bg-transparent font-semibold text-white focus:outline-none [&>option]:bg-white [&>option]:text-clinic-ink'
-          : 'font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer'
+          : 'min-w-0 truncate font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer'
         }
       >
         {doctors.map((d) => (

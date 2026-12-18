@@ -48,7 +48,7 @@ export function ListProgress({ label, count, total, children, percentage }: Prog
   const segments = Math.min(40, total);
   const ratio = total ? count / total : 0;
   return (
-    <div className="mx-4 mb-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-clinic-forest px-4 py-3 text-white sm:mx-6 sm:px-5">
+    <div className="staff-progress mx-4 mb-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-clinic-forest px-4 py-3 text-white sm:mx-6 sm:px-5">
       <div className="min-w-0 flex-1 basis-44">
         <div className="mb-2 flex justify-between gap-2 text-[11px] font-medium">
           <span>{label}</span>

@@ -865,7 +865,7 @@ export default function DoctorChairsidePage() {
         </div>
 
         {/* Doctor Switcher & Chair Indicator */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="min-w-0 max-w-full flex flex-wrap items-center gap-2.5">
           <DoctorSwitcherPill
             doctors={clinic.doctors}
             activeDoctorId={selectedDoctorId}
@@ -968,12 +968,12 @@ export default function DoctorChairsidePage() {
           <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-card space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3 border-b border-slate-100">
               {/* Patient Identity & MRN */}
-              <div className="flex items-start sm:items-center gap-3.5">
+              <div className="min-w-0 flex items-start sm:items-center gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-clinic-forest text-white font-extrabold text-lg flex items-center justify-center shadow-2xs shrink-0">
                   {currentApt.patientName.charAt(0)}
                 </div>
 
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-lg font-bold text-slate-900">
                       {currentApt.patientName}
@@ -998,7 +998,7 @@ export default function DoctorChairsidePage() {
                       {currentApt.patientChart?.age || 32} yrs · {currentApt.patientChart?.gender || 'Female'}
                     </span>
                     <span>·</span>
-                    <span className="text-slate-700 font-medium truncate max-w-xs">
+                    <span className="text-slate-700 font-medium break-words sm:max-w-xs">
                       {currentApt.patientChart?.subcityWoreda || 'Bole Subcity, Woreda 03 (Brass Hospital Area)'}
                     </span>
                   </div>

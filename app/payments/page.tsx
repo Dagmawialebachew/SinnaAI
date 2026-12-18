@@ -514,11 +514,18 @@ export default function PaymentsPage() {
       </header>
 
       {/* Filter and Search Bar (DentalPin Standard) */}
-      <ListSummary kind="payments" label="Non-refunded payments" count={filteredPayments.filter(p => !p.isRefunded).length} total={filteredPayments.length} detail="Collected" value={totalCollectedETB.toLocaleString() + ' ETB'} />
+      <ListSummary
+        kind="payments"
+        label="Non-refunded payments"
+        count={filteredPayments.filter((p) => !p.isRefunded).length}
+        total={filteredPayments.length}
+        detail="Refunded"
+        value={filteredPayments.filter((p) => p.isRefunded).length}
+      />
       <div className="staff-toolbar">
-        <div className="flex items-center gap-2 w-full flex-wrap ">
+        <div className="flex items-center gap-2 w-full flex-wrap">
           {/* Patient or Reference Input */}
-          <div className="shrink-0 w-full sm:w-auto sm:max-w-xs flex-1">
+          <div className="w-full lg:w-64">
             <div className="relative inline-flex items-center w-full">
               <input
                 type="text"
@@ -884,7 +891,7 @@ export default function PaymentsPage() {
                   className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinic-forest rounded-xl"
                 >
                   {/* Desktop Row (Matches DentalPin HTML hidden md:flex) */}
-                  <div className="staff-row hidden xl:flex items-center gap-3 px-2 py-2.5  rounded-xl transition-colors min-h-[48px] hover:bg-slate-50/80">
+                  <div className="staff-row hidden xl:flex items-center gap-3 px-2 py-2.5 rounded-xl transition-colors min-h-[48px] hover:bg-slate-50/80">
                     {/* Patient Initial Avatar */}
                     <div className="shrink-0">
                       <span className="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-slate-100 size-7 text-xs font-semibold text-slate-600">
@@ -971,9 +978,9 @@ export default function PaymentsPage() {
                   </div>
 
                   {/* Mobile Row (Matches DentalPin HTML md:hidden) */}
-                  <div className="staff-row xl:hidden flex flex-col gap-2 px-3 py-3  rounded-xl transition-colors min-h-[64px] hover:bg-slate-50 active:bg-slate-50">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="min-w-0 flex-1">
+                  <div className="staff-row xl:hidden flex flex-col gap-2 px-3 py-3 rounded-xl transition-colors min-h-[64px] hover:bg-slate-50 active:bg-slate-50">
+                    <div className="max-sm:flex-wrap flex items-center justify-between gap-2">
+                      <div className="max-sm:basis-44 min-w-0 flex-1">
                         <div className="font-medium text-slate-900 truncate flex items-center gap-1.5">
                           <button
                             type="button"
@@ -989,7 +996,7 @@ export default function PaymentsPage() {
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-slate-500 truncate flex items-center gap-1 font-mono">
+                        <div className="text-xs text-slate-500 break-words flex items-center gap-1 font-mono">
                           {renderMethodIcon(item.method)}
                           <span>{item.date} · {item.methodLabel} · {item.reference}</span>
                         </div>
@@ -1011,7 +1018,7 @@ export default function PaymentsPage() {
                       <button
                         type="button"
                         onClick={() => handlePrintThermalSlip(item)}
-                        className="rounded-lg font-medium inline-flex items-center px-2 py-1 text-xs gap-1 text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+                        className="staff-action rounded-lg font-medium inline-flex items-center px-2 py-1 text-xs gap-1 text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
                       >
                         <Printer className="w-3.5 h-3.5" />
                         <span>Print Slip</span>
@@ -1021,7 +1028,7 @@ export default function PaymentsPage() {
                         type="button"
                         onClick={() => handleInitiateRefund(item)}
                         disabled={item.isRefunded}
-                        className={`rounded-lg font-medium inline-flex items-center px-2 py-1 text-xs gap-1 transition-colors ${
+                        className={`staff-action rounded-lg font-medium inline-flex items-center px-2 py-1 text-xs gap-1 transition-colors ${
                           item.isRefunded
                             ? 'opacity-50 text-slate-400 bg-slate-50'
                             : 'text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/60'

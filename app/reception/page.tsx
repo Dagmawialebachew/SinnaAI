@@ -314,7 +314,8 @@ export default function ReceptionDeskPage() {
         <div className="staff-list-heading">
           {/* Tabs */}
           <div className="staff-tabs">
-            <button aria-pressed={filterTab === 'all'}
+            <button
+              aria-pressed={filterTab === 'all'}
               onClick={() => setFilterTab('all')}
               className={`px-3 py-1.5 rounded-lg transition-colors ${
                 filterTab === 'all'
@@ -324,7 +325,8 @@ export default function ReceptionDeskPage() {
             >
               All ({clinicAppointments.length})
             </button>
-            <button aria-pressed={filterTab === 'waiting'}
+            <button
+              aria-pressed={filterTab === 'waiting'}
               onClick={() => setFilterTab('waiting')}
               className={`px-3 py-1.5 rounded-lg transition-colors ${
                 filterTab === 'waiting'
@@ -334,7 +336,8 @@ export default function ReceptionDeskPage() {
             >
               Waiting ({waitingAppointments.length})
             </button>
-            <button aria-pressed={filterTab === 'in_chair'}
+            <button
+              aria-pressed={filterTab === 'in_chair'}
               onClick={() => setFilterTab('in_chair')}
               className={`px-3 py-1.5 rounded-lg transition-colors ${
                 filterTab === 'in_chair'
@@ -344,7 +347,8 @@ export default function ReceptionDeskPage() {
             >
               In Chair ({inChairAppointments.length})
             </button>
-            <button aria-pressed={filterTab === 'ready_checkout'}
+            <button
+              aria-pressed={filterTab === 'ready_checkout'}
               onClick={() => setFilterTab('ready_checkout')}
               className={`px-3 py-1.5 rounded-lg transition-colors ${
                 filterTab === 'ready_checkout'
@@ -354,7 +358,8 @@ export default function ReceptionDeskPage() {
             >
               Ready to Pay ({readyCheckoutAppointments.length})
             </button>
-            <button aria-pressed={filterTab === 'settled'}
+            <button
+              aria-pressed={filterTab === 'settled'}
               onClick={() => setFilterTab('settled')}
               className={`px-3 py-1.5 rounded-lg transition-colors ${
                 filterTab === 'settled'
@@ -379,7 +384,14 @@ export default function ReceptionDeskPage() {
           </div>
         </div>
 
-        <ListSummary kind="appointments" label="Appointments shown" count={filteredAppointments.length} total={clinicAppointments.length} detail="Waiting" value={filteredAppointments.filter(a => a.status === 'checked_in').length} />
+        <ListSummary
+          kind="appointments"
+          label="Appointments shown"
+          count={filteredAppointments.length}
+          total={clinicAppointments.length}
+          detail="Waiting"
+          value={filteredAppointments.filter(a => a.status === 'checked_in').length}
+        />
         {/* Table */}
         <div className="overflow-x-auto">
           <table className="staff-table w-full text-left border-collapse text-xs sm:text-sm">

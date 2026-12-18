@@ -389,8 +389,9 @@ export default function AdminPage() {
       )}
 
       {/* 2. TAB NAVIGATION */}
-      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-px">
+      <div className="staff-tabs">
         <button
+          aria-pressed={activeTab === 'clinic'}
           onClick={() => setActiveTab('clinic')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'clinic'
               ? 'border-clinic-forest text-clinic-emerald bg-white'
@@ -402,6 +403,7 @@ export default function AdminPage() {
         </button>
 
         <button
+          aria-pressed={activeTab === 'doctors'}
           onClick={() => setActiveTab('doctors')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'doctors'
               ? 'border-clinic-forest text-clinic-emerald bg-white'
@@ -413,6 +415,7 @@ export default function AdminPage() {
         </button>
 
         <button
+          aria-pressed={activeTab === 'services'}
           onClick={() => setActiveTab('services')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'services'
               ? 'border-clinic-forest text-clinic-emerald bg-white'
@@ -424,6 +427,7 @@ export default function AdminPage() {
         </button>
 
         <button
+          aria-pressed={activeTab === 'chairs'}
           onClick={() => setActiveTab('chairs')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'chairs'
               ? 'border-clinic-forest text-clinic-emerald bg-white'
@@ -435,6 +439,7 @@ export default function AdminPage() {
         </button>
 
         <button
+          aria-pressed={activeTab === 'ai'}
           onClick={() => setActiveTab('ai')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${activeTab === 'ai'
               ? 'border-clinic-forest text-clinic-emerald bg-white'
@@ -698,7 +703,7 @@ export default function AdminPage() {
       {/* TAB B: DENTISTS & SPECIALISTS */}
       {activeTab === 'doctors' && (
         <div className="staff-compact bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="flex-wrap gap-2 flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900">
                 Registered Dental Surgeons & Specialists
@@ -716,7 +721,14 @@ export default function AdminPage() {
             </button>
           </div>
 
-          <ListSummary kind="doctors" label="Clinicians with scheduled days" count={clinic.doctors.filter(d => d.availableDays.length).length} total={clinic.doctors.length} detail="Clinicians" value={clinic.doctors.length} />
+          <ListSummary
+            kind="doctors"
+            label="Clinicians with scheduled days"
+            count={clinic.doctors.filter((d) => d.availableDays.length).length}
+            total={clinic.doctors.length}
+            detail="Clinicians"
+            value={clinic.doctors.length}
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {clinic.doctors.map((doc) => (
               <div
@@ -775,7 +787,7 @@ export default function AdminPage() {
       {/* TAB C: FEE SCHEDULE & SERVICES */}
       {activeTab === 'services' && (
         <div className="staff-compact bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="flex-wrap gap-2 flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900">
                 Dental Service Catalog & Price Schedule (ETB)
@@ -793,7 +805,14 @@ export default function AdminPage() {
             </button>
           </div>
 
-          <ListSummary kind="services" label="Deposit required" count={clinic.services.filter(s => s.depositRequired).length} total={clinic.services.length} detail="Services" value={clinic.services.length} />
+          <ListSummary
+            kind="services"
+            label="Deposit required"
+            count={clinic.services.filter((s) => s.depositRequired).length}
+            total={clinic.services.length}
+            detail="Services"
+            value={clinic.services.length}
+          />
           <div className="overflow-x-auto">
             <table className="staff-table w-full text-left text-xs border-collapse">
               <thead>
@@ -860,7 +879,7 @@ export default function AdminPage() {
       {/* TAB D: OPERATORY CHAIRS */}
       {activeTab === 'chairs' && (
         <div className="staff-compact bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="flex-wrap gap-2 flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900">
                 Operatory Chairs & Suite Allocation
@@ -871,7 +890,14 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <ListSummary kind="chairs" label="Occupied chairs" count={store.chairs.filter(c => c.status === 'occupied').length} total={store.chairs.length} detail="Available" value={store.chairs.filter(c => c.status === 'available').length} />
+          <ListSummary
+            kind="chairs"
+            label="Occupied chairs"
+            count={store.chairs.filter((c) => c.status === 'occupied').length}
+            total={store.chairs.length}
+            detail="Available"
+            value={store.chairs.filter((c) => c.status === 'available').length}
+          />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {store.chairs.map((chair) => (
               <div

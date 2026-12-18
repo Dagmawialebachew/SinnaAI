@@ -388,7 +388,14 @@ export default function RecallsPage() {
 
       {/* 3. FILTER BAR (Exact DentalPin 5-slot grid: Month, Reason, Status, Priority, Show Overdue) */}
       <section className="staff-list pt-5">
-      <ListSummary kind="recalls" label="Calls shown" count={filteredRecalls.length} total={recalls.length} detail="Overdue" value={filteredRecalls.filter(r => r.isOverdue).length} />
+      <ListSummary
+        kind="recalls"
+        label="Calls shown"
+        count={filteredRecalls.length}
+        total={recalls.length}
+        detail="Overdue"
+        value={filteredRecalls.filter((r) => r.isOverdue).length}
+      />
       <section className="staff-toolbar">
         {/* Month Selector */}
         <div className="text-sm">
@@ -591,7 +598,7 @@ export default function RecallsPage() {
                     </div>
 
                     {/* Right: DentalPin Quick Action Buttons */}
-                    <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap self-end sm:self-auto relative">
+                    <div className="staff-tools flex items-center gap-1 sm:gap-1.5 flex-wrap self-end sm:self-auto relative">
                       {/* Direct Phone Call Button */}
                       <a
                         href={`tel:${patient.phone}`}
