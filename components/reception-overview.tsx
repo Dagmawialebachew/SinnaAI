@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import {
   Armchair,
   ArrowUpRight,
@@ -86,48 +86,74 @@ function Metric({
   icon: LucideIcon;
   label: string;
   value: number;
-  detail: ReactNode;
+  detail: string;
   currency?: boolean;
   warning?: boolean;
   href?: string;
   children?: ReactNode;
 }) {
+  const gradient = useId();
+  const dots = useId();
+  const accent = warning ? 'text-rose-500' : 'text-emerald-500';
   const content = (
     <>
-      <div className="flex items-center gap-1.5 text-[11px] min-[390px]:text-xs font-semibold text-clinic-muted">
-        <Icon
-          aria-hidden
-          className={warning ? 'size-4 shrink-0 text-rose-600' : 'size-4 shrink-0 text-clinic-emerald'}
-        />
+      {/* Decorative corner wash, independent of the metric and its history. */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 240 100"
+        preserveAspectRatio="none"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-4/5 w-full ${accent}`}
+      >
+        <defs>
+          <linearGradient id={gradient} x1="35%" y1="20%" x2="100%" y2="85%">
+            <stop stopColor="currentColor" stopOpacity="0" />
+            <stop offset="1" stopColor="currentColor" stopOpacity=".18" />
+          </linearGradient>
+          <pattern id={dots} width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r=".85" fill="white" fillOpacity=".8" />
+          </pattern>
+        </defs>
+        <path d="M0 98 C182 98 158 15 240 10 V100 H0Z" fill={`url(#${gradient})`} />
+        <path d="M0 98 C182 98 158 15 240 10 V100 H0Z" fill={`url(#${dots})`} />
+        <path d="M0 98 C182 98 158 15 240 10" stroke={`url(#${gradient})`} strokeWidth="1.5" fill="none" />
+      </svg>
+      <div className="flex items-center gap-1.5 text-[11px] font-semibold leading-tight text-clinic-ink sm:gap-2.5 sm:text-[13px]">
+        <span
+          className={`grid size-6 shrink-0 place-items-center rounded-lg border bg-white shadow-sm sm:size-8 sm:rounded-xl ${warning ? 'border-rose-100 text-rose-600' : 'border-slate-200/80 text-clinic-emerald'}`}
+        >
+          <Icon aria-hidden className="size-3.5 sm:size-4" />
+        </span>
         {label}
         {href && (
           <ArrowUpRight
             aria-hidden
-            className="ml-auto hidden size-4 text-clinic-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 xl:block"
+            className="ml-auto hidden size-4 shrink-0 text-clinic-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 xl:block"
           />
         )}
       </div>
-      <div className="my-2.5 flex items-baseline gap-1.5 flex-wrap">
-        <span
-          className={`font-mono text-[clamp(1.3rem,2vw,1.875rem)] leading-none font-bold tracking-[-0.06em] [overflow-wrap:anywhere] ${warning ? 'text-rose-800' : 'text-clinic-ink'}`}
-        >
+      <div className="my-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 sm:my-4">
+        <span className="text-[clamp(1.5rem,2.6vw,2.5rem)] font-semibold leading-none tracking-[-0.055em] text-clinic-ink tabular-nums [overflow-wrap:anywhere]">
           {value.toLocaleString('en-US')}
         </span>
-        {currency && <span className="text-[10px] font-bold tracking-wider text-clinic-muted">ETB</span>}
+        {currency && (
+          <span className="text-[10px] font-semibold tracking-wide text-clinic-muted sm:text-xs">ETB</span>
+        )}
         {children}
       </div>
       <div
-        className={`text-[11px] font-medium sm:text-xs ${warning ? 'text-rose-700' : 'text-clinic-muted'}`}
+        className={`mt-auto flex items-center gap-1.5 border-t border-black/[.06] pt-2.5 text-[11px] font-medium sm:text-xs ${warning ? 'text-rose-800' : 'text-clinic-muted'}`}
       >
+        <span aria-hidden className={`size-1.5 shrink-0 rounded-full bg-current ${accent}`} />
         {detail}
       </div>
     </>
   );
-  const cell = 'min-w-0 bg-white px-3 py-4 sm:px-4 sm:py-5 xl:px-6';
+  const cell =
+    'relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 shadow-card sm:p-4 xl:px-5';
   return href ? (
     <Link
       href={href}
-      className={`${cell} group transition-colors hover:bg-brand-surface focus-visible:-outline-offset-4`}
+      className={`${cell} group transition-colors hover:border-emerald-300 focus-visible:outline-clinic-forest`}
     >
       {content}
     </Link>
@@ -135,17 +161,12 @@ function Metric({
     <div className={cell}>{content}</div>
   );
 }
-
 export function ReceptionOverview(props: ReceptionOverviewProps) {
   const { scheduled, completed, online, seated, waiting, collected, transactions, outstanding, balances } =
     props;
-  const progress = scheduled ? Math.min(100, (completed / scheduled) * 100) : 0;
   return (
-    <section
-      aria-label="Reception overview"
-      className="overflow-hidden rounded-[22px] border border-slate-200/90 bg-white shadow-card"
-    >
-      <div className="relative isolate flex flex-col gap-5 overflow-hidden bg-clinic-forest px-5 py-6 text-white sm:px-7 sm:py-7 md:flex-row md:items-center md:justify-between">
+    <section aria-label="Reception overview" className="space-y-3 sm:space-y-4">
+      <div className="relative isolate flex flex-col gap-5 overflow-hidden rounded-[22px] bg-clinic-forest px-5 py-6 text-white sm:px-7 sm:py-7 md:flex-row md:items-center md:justify-between">
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-[60%] text-clinic-lime opacity-[0.18]"
@@ -172,7 +193,7 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
           <Plus className="size-[18px]" aria-hidden /> New Appointment
         </button>
       </div>
-      <div className="grid grid-cols-2 gap-px bg-slate-200/80 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-4">
         <Metric
           icon={CalendarRange}
           label="Scheduled"
@@ -186,24 +207,6 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
               {online} online
             </span>
           )}
-          <svg
-            viewBox="0 0 36 36"
-            aria-hidden="true"
-            className="ml-auto hidden size-7 self-center -rotate-90 xl:block"
-            fill="none"
-            strokeWidth="4"
-          >
-            <circle cx="18" cy="18" r="15" className="stroke-slate-100" />
-            <circle
-              cx="18"
-              cy="18"
-              r="15"
-              pathLength="100"
-              strokeDasharray={`${progress} 100`}
-              strokeLinecap={progress ? 'round' : 'butt'}
-              className="stroke-clinic-emerald"
-            />
-          </svg>
         </Metric>
         <Metric
           icon={Armchair}
