@@ -30,56 +30,8 @@ import {
 import { useSinnaStore, sinnaStore } from '@/lib/store';
 import { Appointment, OperatoryChair } from '@/lib/types';
 
-// Custom Medical Vector Illustration of Dental Operatory Chair
-function DentalChairIllustration({
-  status,
-  className = "w-20 h-20"
-}: {
-  status: 'occupied' | 'available' | 'sanitizing';
-  className?: string;
-}) {
-  const isOccupied = status === 'occupied';
-  const isAvailable = status === 'available';
-
-  const baseColor = isOccupied ? '#133622' : isAvailable ? '#16794B' : '#D97706';
-  const accentColor = isOccupied ? '#B2F12E' : isAvailable ? '#16794B' : '#FBBF24';
-  const fillColor = isOccupied ? '#EFFCD4' : isAvailable ? '#ECFDF5' : '#FFFBEB';
-
-  return (
-    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      {/* Hydraulic Floor Base */}
-      <ellipse cx="50" cy="88" rx="34" ry="7" fill="#CBD5E1" />
-      <rect x="45" y="70" width="10" height="18" rx="2" fill="#64748B" />
-      <rect x="42" y="68" width="16" height="4" rx="2" fill="#475569" />
-
-      {/* Chair Seat Base */}
-      <rect x="30" y="58" width="40" height="12" rx="4" fill={fillColor} stroke={baseColor} strokeWidth="2.5" />
-
-      {/* Reclined Ergonomic Backrest */}
-      <path
-        d="M32 60 L20 30 C19 27 21 24 24 24 L34 24 C37 24 39 26 40 29 L48 60 Z"
-        fill={fillColor}
-        stroke={baseColor}
-        strokeWidth="2.5"
-      />
-
-      {/* Headrest */}
-      <rect x="18" y="14" width="18" height="9" rx="3.5" fill={fillColor} stroke={baseColor} strokeWidth="2" />
-
-      {/* Patient Cushion Overlay */}
-      <path d="M26 30 L32 54" stroke={accentColor} strokeWidth="2" strokeLinecap="round" />
-      <line x1="36" y1="62" x2="64" y2="62" stroke={accentColor} strokeWidth="2" strokeLinecap="round" />
-
-      {/* Overhead Operating Light Stem */}
-      <path d="M72 70 L72 32 L62 26" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
-      <ellipse cx="58" cy="24" rx="7" ry="4" fill={accentColor} fillOpacity="0.4" stroke={baseColor} strokeWidth="1.5" />
-
-      {/* Instrument Tray */}
-      <rect x="68" y="44" width="18" height="6" rx="1.5" fill="#E2E8F0" stroke="#64748B" strokeWidth="1.5" />
-      <line x1="72" y1="50" x2="72" y2="70" stroke="#94A3B8" strokeWidth="2" />
-    </svg>
-  );
-}
+import { DentalChairIllustration } from './dental-chair-illustration';
+import { ReceptionFloor } from './reception-floor';
 
 export function VisualClinicFloor({
   onOpenPatientChart,
@@ -197,11 +149,8 @@ export function VisualClinicFloor({
     }
   };
 
-  const handleQuickPay = (
-    aptId: string,
-    method: 'telebirr_manual' | 'cbe_manual' | 'cash' | 'chapa_online'
-  ) => {
-    const apt = appointments.find((a) => a.id === aptId);
+  // Display exactly the amount used by the existing one-click settlement.
+  const checkoutDetails = (apt?: Appointment) => {
     const matchingPlan = store.treatmentPlans?.find(
       (p) =>
         (apt && (p.patientId === apt.id || p.id === apt.id)) ||
@@ -214,6 +163,19 @@ export function VisualClinicFloor({
       0;
     const totalDue = apt?.totalDueETB && apt.totalDueETB > 0 ? apt.totalDueETB : (planTotal > 0 ? planTotal : 1500);
     const balance = Math.max(0, totalDue - (apt?.depositPaidETB || 0));
+    return {
+      balance,
+      fallback: !(apt?.totalDueETB && apt.totalDueETB > 0) && !(planTotal > 0),
+      procedure: matchingPlan?.procedures?.map(p => p.name).join(', ') || apt?.serviceName,
+    };
+  };
+
+  const handleQuickPay = (
+    aptId: string,
+    method: 'telebirr_manual' | 'cbe_manual' | 'cash' | 'chapa_online'
+  ) => {
+    const apt = appointments.find((a) => a.id === aptId);
+    const { balance } = checkoutDetails(apt);
 
     sinnaStore.checkOutAndSettle(aptId, {
       method,
@@ -254,35 +216,21 @@ export function VisualClinicFloor({
   return (
     <div className="space-y-6">
       {!isDoctorRole && !isOwnerRole ? (
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:px-1">
-          <div className="flex items-center gap-3">
-            <h2 className="text-lg font-bold tracking-tight text-clinic-ink">Clinic Floor</h2>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-clinic-emerald">
-              <span className="size-1.5 rounded-full bg-clinic-emerald ring-[3px] ring-emerald-100" />Live
-            </span>
-          </div>
-          <div className="order-last flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-xs font-medium text-clinic-muted sm:px-4 md:order-none md:ml-auto md:mr-2 md:w-auto md:gap-3 xl:gap-5">
-            <span className="inline-flex items-center gap-1.5">
-              <Users className="hidden size-4 text-amber-600 sm:block" aria-hidden />Waiting
-              <strong className="font-mono text-clinic-ink">{waitingPatients.length}</strong>
-            </span>
-            <span className="h-4 w-px bg-slate-200" />
-            <span className="inline-flex items-center gap-1.5">
-              <Armchair className="hidden size-4 text-clinic-emerald sm:block" aria-hidden />Chairs
-              <strong className="font-mono text-clinic-ink">{[chair1Apt, chair2Apt].filter(Boolean).length}/2</strong>
-            </span>
-            <span className="h-4 w-px bg-slate-200" />
-            <span className="inline-flex items-center gap-1.5">
-              <CreditCard className="hidden size-4 text-clinic-emerald sm:block" aria-hidden />To pay
-              <strong className="font-mono text-clinic-ink">{cashierQueue.length}</strong>
-            </span>
-          </div>
-          <button type="button" onClick={() => setWalkInModalOpen(true)}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-clinic-forest px-3 text-[11px] sm:px-4 sm:text-xs font-bold text-white transition-colors hover:bg-clinic-forestHover">
-            <UserPlus className="size-4 text-clinic-lime" aria-hidden /> Check In<span className="sr-only min-[380px]:not-sr-only">Patient</span>
-          </button>
-        </div>
+        <ReceptionFloor
+          waiting={waitingPatients}
+          stations={[
+            { chair: chair1, patient: chair1Apt, request: pendingChair1Req, busy: isChair1Busy },
+            { chair: chair2, patient: chair2Apt, request: pendingChair2Req, busy: isChair2Busy },
+          ]}
+          cashier={cashierQueue}
+          onWalkIn={() => setWalkInModalOpen(true)}
+          onOpen={handleOpenPatient}
+          onSeat={handleSeatInChair}
+          checkoutDetails={checkoutDetails}
+          onPay={handleQuickPay}
+        />
       ) : (
+      <>
       <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -348,7 +296,6 @@ export function VisualClinicFloor({
         </div>
       </div>
 
-      )}
 
       {/* CLINIC FLOOR GRID (WAITING -> CHAIR 1 -> CHAIR 2 [-> CASHIER])      */}
       {/* ------------------------------------------------------------------- */}
@@ -1273,6 +1220,8 @@ export function VisualClinicFloor({
         )}
 
       </div>
+      </>
+      )}
 
       {/* ------------------------------------------------------------------- */}
       {/* QUICK WALK-IN CHECK-IN MODAL                                        */}

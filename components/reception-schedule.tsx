@@ -1,3 +1,4 @@
+import { OnlineBookingBadge } from '@/components/online-booking-badge';
 import Link from 'next/link';
 import { useState } from 'react';
 import {
@@ -6,7 +7,6 @@ import {
   Check,
   ChevronRight,
   Clock3,
-  Globe2,
   Search,
   SearchX,
   X,
@@ -180,12 +180,7 @@ function VisitRow({
         <div className="text-xs font-medium leading-relaxed text-clinic-ink">{a.serviceName}</div>
         <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] text-clinic-muted">
           {a.doctorName} {a.chairNumber && <span>· Chair {a.chairNumber}</span>}
-          {online && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-clinic-wash px-1.5 py-0.5 text-[10px] font-semibold text-clinic-forest">
-              <Globe2 className="size-3" aria-hidden />
-              Online
-            </span>
-          )}
+          {online && <OnlineBookingBadge />}
         </div>
       </div>
       <div className="col-span-2 mt-1 flex items-center justify-between gap-2 lg:col-span-1 lg:mt-0 lg:block">
@@ -331,7 +326,7 @@ export function ReceptionSchedule({ now, appointments, onlinePatients, plans, bu
                 (filter === name ? 'bg-clinic-forest text-white' : 'text-clinic-muted hover:bg-slate-100')
               }
             >
-              {name}
+              {name==='Online'?<OnlineBookingBadge filter/>:name}
               <span
                 className={
                   'font-mono text-[11px] ' + (filter === name ? 'text-clinic-lime' : 'text-clinic-muted')
