@@ -554,55 +554,80 @@ export default function HomePage() {
       {/* ------------------------------------------------------------------- */}
       {isDoctor ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Doctor KPI 1: Hero Forest Card — Today's Schedule */}
+          {/* Doctor KPI 1: Today's Schedule (Crisp White + Radial Schedule Arc Watermark) */}
           {(() => {
             const totalScheduled = safeAppointments.length;
             const doneCount = completedPatients.length;
             const remainingCount = Math.max(0, totalScheduled - doneCount);
             const progressPct = totalScheduled > 0 ? Math.round((doneCount / totalScheduled) * 100) : 0;
+            const arcCirc = 2 * Math.PI * 38;
+            const arcOffset = arcCirc - (progressPct / 100) * arcCirc;
             return (
               <button
                 type="button"
                 onClick={() => setFilterTab('all')}
-                className={`text-left rounded-2xl bg-[#133622] text-white p-5 relative overflow-clip shadow-sm hover:shadow-md transition-all group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
-                  filterTab === 'all' ? 'ring-2 ring-[#B2F12E] ring-offset-2 ring-offset-[#F7F8F7]' : ''
+                className={`text-left bg-white rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+                  filterTab === 'all'
+                    ? 'border-[#133622] ring-2 ring-[#133622]/15'
+                    : 'border-slate-200/90 hover:border-[#133622]/35'
                 }`}
               >
-                <div className="clinic-diagonal-stripes absolute inset-x-0 top-0 h-2.5 opacity-60 pointer-events-none" />
+                {/* Background Graphic: Radial Schedule Completion Gauge */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 110 110"
+                  className="absolute -right-3 -bottom-3 w-28 h-28 pointer-events-none opacity-[0.13] group-hover:opacity-[0.19] transition-opacity"
+                >
+                  <circle cx="55" cy="55" r="46" fill="none" stroke="#133622" strokeWidth="1.5" strokeDasharray="3 5" />
+                  <circle cx="55" cy="55" r="38" fill="none" stroke="#CBD5E1" strokeWidth="6" />
+                  <circle
+                    cx="55"
+                    cy="55"
+                    r="38"
+                    fill="none"
+                    stroke="#133622"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeDasharray={arcCirc}
+                    strokeDashoffset={arcOffset}
+                    transform="rotate(-90 55 55)"
+                  />
+                </svg>
+
                 <div className="relative z-10 flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-[#B2F12E] text-[#133622] flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
+                  <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
                     <Calendar className="w-5 h-5 stroke-[2.2]" />
                   </div>
                   <div className="flex items-center gap-1.5">
                     {onlinePatients.length > 0 && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1D4A31] text-[#B2F12E] border border-[#B2F12E]/25">
-                        <Globe className="w-2.5 h-2.5" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFFCD4] text-[#133622] border border-[#133622]/15">
+                        <Globe className="w-2.5 h-2.5 text-[#16794B]" />
                         <span>+{onlinePatients.length} Online</span>
                       </span>
                     )}
-                    <ArrowUpRight className="w-4 h-4 text-emerald-200/50 group-hover:text-[#B2F12E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#133622] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
                 </div>
 
                 <div className="relative z-10 mt-4">
                   <div className="flex items-baseline justify-between gap-2">
-                    <div className="text-3xl font-black font-mono tracking-tight text-white">
+                    <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
                       {totalScheduled}
                     </div>
-                    <span className="text-[11px] font-mono font-bold text-[#B2F12E]">
+                    <span className="text-[11px] font-mono font-bold text-[#16794B]">
                       {progressPct}% done
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-emerald-50 mt-1">
+                  <p className="text-xs font-bold text-[#0F291A] mt-1">
                     Scheduled Appointments
                   </p>
-                  <div className="mt-2.5 h-1.5 w-full rounded-full bg-[#1D4A31] overflow-hidden">
+                  <div className="mt-2.5 h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#B2F12E] transition-all duration-500"
+                      className="h-full rounded-full bg-[#133622] transition-all duration-500"
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-emerald-100/75 mt-1.5">
+                  <p className="text-[11px] text-[#526058] mt-1.5">
                     {doneCount} completed · {remainingCount} remaining
                   </p>
                 </div>
@@ -610,7 +635,7 @@ export default function HomePage() {
             );
           })()}
 
-          {/* Doctor KPI 2: Live Operatory Flow */}
+          {/* Doctor KPI 2: Live Operatory Flow (Pulse Waveform & Chair Flow Graphic) */}
           <button
             type="button"
             onClick={() => setFilterTab('in_chair')}
@@ -623,7 +648,24 @@ export default function HomePage() {
             {inChairPatients.length > 0 && (
               <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
             )}
-            <div className="flex items-center justify-between">
+            {/* Background Graphic: Live Clinical Pulse & Operatory Flow Rings */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 160 100"
+              className="absolute right-0 bottom-0 w-36 h-24 pointer-events-none opacity-[0.11] group-hover:opacity-[0.17] transition-opacity"
+            >
+              <circle cx="128" cy="72" r="36" fill="none" stroke="#16794B" strokeWidth="1.5" />
+              <circle cx="128" cy="72" r="22" fill="none" stroke="#133622" strokeWidth="1.5" strokeDasharray="4 4" />
+              <path
+                d="M12 68 H44 L54 44 L66 84 L78 32 L90 74 L100 60 H148"
+                fill="none"
+                stroke="#133622"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <div className="relative z-10 flex items-center justify-between">
               <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
                 <Armchair className="w-5 h-5" />
               </div>
@@ -636,7 +678,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-4">
+            <div className="relative z-10 mt-4">
               <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
                 {inClinicNowCount}{' '}
                 <span className="text-xs font-bold text-[#526058] font-sans uppercase">Active</span>
@@ -709,7 +751,7 @@ export default function HomePage() {
             );
           })()}
 
-          {/* Doctor KPI 4: Next Up in Waiting Lounge */}
+          {/* Doctor KPI 4: Next Up in Waiting Lounge (Queue Sequence Watermark) */}
           <button
             type="button"
             onClick={() => {
@@ -719,7 +761,7 @@ export default function HomePage() {
                 setFilterTab('all');
               }
             }}
-            className={`text-left rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+            className={`text-left rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
               filterTab === 'waiting'
                 ? 'border-amber-500 ring-2 ring-amber-400/25 bg-amber-50/40'
                 : waitingPatients.length > 0
@@ -727,7 +769,20 @@ export default function HomePage() {
                 : 'bg-white border-slate-200/90 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between">
+            {/* Background Graphic: Waiting Queue Step Sequence */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 130 100"
+              className="absolute right-0 bottom-0 w-32 h-24 pointer-events-none opacity-[0.11] group-hover:opacity-[0.18] transition-opacity"
+            >
+              <line x1="28" y1="78" x2="114" y2="30" stroke="#92400E" strokeWidth="2" strokeDasharray="4 4" />
+              <circle cx="32" cy="76" r="8" fill="#D97706" />
+              <circle cx="72" cy="54" r="10" fill="none" stroke="#92400E" strokeWidth="2.5" />
+              <circle cx="72" cy="54" r="4" fill="#D97706" />
+              <circle cx="108" cy="34" r="14" fill="none" stroke="#92400E" strokeWidth="2" />
+              <path d="M108 26 V34 L114 38" fill="none" stroke="#92400E" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+            <div className="relative z-10 flex items-center justify-between">
               <div
                 className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-transform group-hover:scale-105 ${
                   waitingPatients.length > 0
@@ -751,7 +806,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-4">
+            <div className="relative z-10 mt-4">
               {waitingPatients.length > 0 ? (
                 <>
                   <div className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F291A] truncate">
