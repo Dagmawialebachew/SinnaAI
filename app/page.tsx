@@ -38,6 +38,7 @@ import {
 import { useSinnaStore, sinnaStore, getClinicData } from '@/lib/store';
 import { BookingModal } from '@/components/booking-modal';
 import { DashboardHeader, useStationTime } from '@/components/dashboard-header';
+import { ReceptionSchedule } from '@/components/reception-schedule';
 import { ReceptionOverview } from '@/components/reception-overview';
 import { VisualClinicFloor } from '@/components/visual-clinic-floor';
 import { DoctorSessionQueues, DoctorSwitcherPill } from '@/components/doctor-session-queues';
@@ -1634,11 +1635,15 @@ export default function HomePage() {
       )}
 
       {/* ------------------------------------------------------------------- */}
-      {/* 4. TODAY'S PATIENT SCHEDULE (DentalPin / Linear Clinical Aesthetic) */}
-      {/* ------------------------------------------------------------------- */}
-      {/* ------------------------------------------------------------------- */}
-      {/* 4. TODAY'S PATIENT SCHEDULE (DentalPin / Linear Clinical Aesthetic) */}
-      {/* ------------------------------------------------------------------- */}
+      {!isDoctor && !isOwner ? (
+        <ReceptionSchedule
+          now={now}
+          appointments={safeAppointments}
+          onlinePatients={onlinePatients}
+          plans={store.treatmentPlans || []}
+          busyChairs={[isChair1Busy, isChair2Busy]}
+        />
+      ) : (
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
         {/* Table Header: TODAY + Search + Open Schedule */}
         <div className="p-4 sm:px-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-white">
@@ -2278,6 +2283,8 @@ export default function HomePage() {
           )}
         </div>
       </div>
+
+      )}
 
       {/* ------------------------------------------------------------------- */}
       {/* 5. LOWER DASHBOARD SECTION (DentalPin Standard & Ethiopian Rails)    */}
