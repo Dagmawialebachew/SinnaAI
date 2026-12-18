@@ -27,7 +27,6 @@ import {
   ArrowUpRight,
   ShieldCheck,
   Activity,
-  Building2,
   DollarSign,
   User,
   Package,
@@ -38,6 +37,7 @@ import {
 } from 'lucide-react';
 import { useSinnaStore, sinnaStore, getClinicData } from '@/lib/store';
 import { BookingModal } from '@/components/booking-modal';
+import { DashboardHeader, useStationTime } from '@/components/dashboard-header';
 import { ReceptionOverview } from '@/components/reception-overview';
 import { VisualClinicFloor } from '@/components/visual-clinic-floor';
 import { DoctorSessionQueues, DoctorSwitcherPill } from '@/components/doctor-session-queues';
@@ -139,8 +139,7 @@ export default function HomePage() {
     };
   }, [store.ledger, safeAppointments, store.treatmentPlans]);
 
-  const hour = new Date().getHours();
-  const greetingTime = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const now = useStationTime();
   const operatorName = isDoctor ? (activeDoctor?.name || 'Dr. Senait Tadesse') : (store.currentUser?.name || 'Helen Tadesse');
   const operatorFirst = isDoctor ? operatorName.split(' ').slice(0, 2).join(' ') : operatorName;
 
@@ -523,70 +522,32 @@ export default function HomePage() {
     { id: 'apt-006', name: 'Yonas Getachew', phone: '+251 91 555 7788', initials: 'YG', time: '3 days ago', status: 'Completed', service: 'Consultation & Scaling' },
   ];
 
+  const header = (
+    <DashboardHeader
+      clinic={clinic.name}
+      operator={operatorFirst}
+      now={now}
+      onNewAppointment={() => setBookingModalOpen(true)}
+    >
+      {isDoctor && (
+        <DoctorSwitcherPill
+          variant="dashboard"
+          doctors={clinic.doctors}
+          activeDoctorId={activeDoctor?.id || 'doc-senait'}
+        />
+      )}
+    </DashboardHeader>
+  );
+
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-16 font-sans">
-      {/* ------------------------------------------------------------------- */}
       {!isDoctor && !isOwner ? (
-        <ReceptionOverview
-          clinic={clinic.name}
-          operator={operatorName}
-          appointments={safeAppointments}
-          onlinePatients={onlinePatients}
-          onNewAppointment={() => setBookingModalOpen(true)}
-        />
+        <ReceptionOverview now={now} appointments={safeAppointments} onlinePatients={onlinePatients}>
+          {header}
+        </ReceptionOverview>
       ) : (
         <>
-      {/* ------------------------------------------------------------------- */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
-        <div className="flex items-center gap-4">
-          <div className="relative">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-clinic-forest to-clinic-forest text-white font-bold text-base flex items-center justify-center shadow-xs">
-              {isDoctor ? 'ST' : operatorName.split(' ').map((n) => n[0]).filter(Boolean).join('').slice(0, 2).toUpperCase() || 'HT'}
-            </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white" title="Active on Station" />
-          </div>
-
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
-                {greetingTime}, {operatorFirst}
-              </h1>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
-                <Building2 className="w-3 h-3 text-slate-500" />
-                {clinic.name}
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 mt-1">
-              {isDoctor
-                ? "Overview of today's clinical appointments, active chairs, and treatment pipeline."
-                : "Manage patient reception, chair assignments, and fiscal MoR cashier settlements."}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2.5 flex-wrap">
-          {isDoctor && (
-            <DoctorSwitcherPill
-              doctors={clinic.doctors}
-              activeDoctorId={activeDoctor?.id || 'doc-senait'}
-            />
-          )}
-
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 text-slate-600 border border-slate-200/80">
-            <Calendar className="w-3.5 h-3.5 text-slate-500" />
-            <span>{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setBookingModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-clinic-forest hover:bg-clinic-forestHover text-white shadow-xs hover:shadow-card transition-all active:scale-98"
-          >
-            <Plus className="w-4 h-4" />
-            <span>New Appointment</span>
-          </button>
-        </div>
-      </div>
+          {header}
 
       {/* ------------------------------------------------------------------- */}
       {/* 2. MINIMALIST & DAMN PREMIER KPI CARDS (SoftFire / Finexy Style)   */}

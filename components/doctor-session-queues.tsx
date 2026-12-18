@@ -16,22 +16,28 @@ import { Appointment, Doctor } from '@/lib/types';
 import { sinnaStore } from '@/lib/store';
 
 interface DoctorSwitcherPillProps {
+  variant?: 'default' | 'dashboard';
   doctors: Doctor[];
   activeDoctorId: string;
   onChange?: (doctorId: string) => void;
 }
 
 export function DoctorSwitcherPill({
+  variant,
   doctors,
   activeDoctorId,
   onChange,
 }: DoctorSwitcherPillProps) {
   if (!doctors || doctors.length === 0) return null;
+  const dashboard = variant === 'dashboard';
 
   return (
-    <div className="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 text-xs shadow-2xs">
-      <Stethoscope className="w-3.5 h-3.5 text-clinic-emerald shrink-0" />
-      <span className="text-[11px] text-slate-400 font-semibold hidden sm:inline">Clinician:</span>
+    <div className={dashboard
+      ? 'inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full border border-white/30 bg-clinic-forest px-4 text-xs text-white focus-within:ring-2 focus-within:ring-clinic-lime md:ml-auto md:w-[30%] md:max-w-sm'
+      : 'inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 text-xs shadow-2xs'
+    }>
+      <Stethoscope className={dashboard ? "size-4 shrink-0 text-clinic-lime" : "w-3.5 h-3.5 text-clinic-emerald shrink-0"} />
+      {!dashboard && <span className="text-[11px] text-slate-400 font-semibold hidden sm:inline">Clinician:</span>}
       <select
         aria-label="Active Doctor Profile"
         value={activeDoctorId}
@@ -39,7 +45,10 @@ export function DoctorSwitcherPill({
           sinnaStore.setActiveDoctor(e.target.value);
           if (onChange) onChange(e.target.value);
         }}
-        className="font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer"
+        className={dashboard
+          ? 'min-w-0 flex-1 cursor-pointer truncate bg-transparent font-semibold text-white focus:outline-none [&>option]:bg-white [&>option]:text-clinic-ink'
+          : 'font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer'
+        }
       >
         {doctors.map((d) => (
           <option key={d.id} value={d.id}>
