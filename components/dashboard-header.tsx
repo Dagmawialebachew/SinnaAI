@@ -60,7 +60,7 @@ function Greeting({ operator, clinic, now }: Pick<DashboardHeaderProps, 'operato
 
 export function DashboardHeader(props: DashboardHeaderProps) {
   return (
-    <div className="relative isolate flex flex-col gap-5 overflow-hidden rounded-[22px] bg-clinic-forest px-5 py-6 text-white sm:px-7 sm:py-7 md:flex-row md:items-center md:justify-between">
+    <div className="dashboard-banner relative isolate flex flex-col gap-5 overflow-hidden rounded-[22px] bg-clinic-forest px-5 py-6 text-white sm:px-7 sm:py-7 md:flex-row md:items-center md:justify-between">
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-[60%] text-clinic-lime opacity-[0.18]"

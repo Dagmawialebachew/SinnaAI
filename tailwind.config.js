@@ -1,3 +1,11 @@
+const { emerald } = require("tailwindcss/colors");
+
+// Keep the default hex palette as the fallback. RGB channels support Tailwind opacity modifiers.
+function staffColor(token, hex) {
+  const channels = hex.slice(1).match(/../g).map(value => parseInt(value, 16)).join(' ');
+  return `rgb(var(--staff-${token}, ${channels}) / <alpha-value>)`;
+}
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -10,24 +18,30 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Non-status accents on the floor and in the staff navigation.
+        trim: Object.fromEntries(
+          [50, 100, 200, 300, 400, 500, 800, 900].map(shade =>
+            [shade, staffColor(`trim-${shade}`, emerald[shade])]
+          )
+        ),
         brand: {
-          primary: "#133622",
-          accent: "#B2F12E",
-          surface: "#F2FCE2",
-          hover: "#1B4A2F",
-          subtle: "#F7F8F7",
+          primary: staffColor("primary", "#133622"),
+          accent: staffColor("accent", "#B2F12E"),
+          surface: staffColor("surface", "#F2FCE2"),
+          hover: staffColor("hover", "#1B4A2F"),
+          subtle: staffColor("canvas", "#F7F8F7"),
         },
         clinic: {
-          forest: "#133622",
-          forestHover: "#1B4A2F",
-          forestCard: "#1D4A31",
-          lime: "#B2F12E",
-          limeHover: "#C5F952",
-          wash: "#EFFCD4",
-          ink: "#0F291A",
-          muted: "#526058",
-          canvas: "#F7F8F7",
-          emerald: "#16794B",
+          forest: staffColor("primary", "#133622"),
+          forestHover: staffColor("hover", "#1B4A2F"),
+          forestCard: staffColor("card", "#1D4A31"),
+          lime: staffColor("accent", "#B2F12E"),
+          limeHover: staffColor("accent-hover", "#C5F952"),
+          wash: staffColor("wash", "#EFFCD4"),
+          ink: staffColor("ink", "#0F291A"),
+          muted: staffColor("muted", "#526058"),
+          canvas: staffColor("canvas", "#F7F8F7"),
+          emerald: staffColor("secondary", "#16794B"),
         },
         forest: {
           // Imperial Forest
@@ -50,23 +64,23 @@ module.exports = {
           platinum: "#EAECEF",
         },
         slate: {
-          950: "#0F291A",
-          900: "#0F291A",
-          800: "#193927",
-          700: "#344A3D",
-          600: "#47584F",
-          500: "#526058",
+          950: staffColor("950", "#0F291A"),
+          900: staffColor("ink", "#0F291A"),
+          800: staffColor("800", "#193927"),
+          700: staffColor("700", "#344A3D"),
+          600: staffColor("600", "#47584F"),
+          500: staffColor("500", "#526058"),
           400: "#94A3B8",
           300: "#CBD5E1",
           200: "#E2E8F0",
-          100: "#EFF3F0",
-          50: "#F7F8F7",
+          100: staffColor("100", "#EFF3F0"),
+          50: staffColor("canvas", "#F7F8F7"),
         },
         status: {
           confirmed: "#059669",
           confirmedBg: "#ECFDF5",
-          inProgress: "#133622",
-          inProgressBg: "#F0F9F4",
+          inProgress: staffColor("primary", "#133622"),
+          inProgressBg: staffColor("wash", "#F0F9F4"),
           pending: "#D97706",
           pendingBg: "#FFFBEB",
           cancelled: "#DC2626",

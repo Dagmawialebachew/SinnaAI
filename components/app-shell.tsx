@@ -262,7 +262,7 @@ export function AppShell({ children }: AppShellProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-clinic-lime selection:text-clinic-forest">
+    <div data-staff-theme={!isDoctor && !isOwner ? 'sapphire' : undefined} className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-clinic-lime selection:text-clinic-forest">
       <div className="flex-1 flex min-h-0">
         {/* 2. ORGANIZED LEFT SIDEBAR */}
         <aside className="hidden lg:flex lg:flex-col w-60 bg-white border-r border-slate-200/90 shrink-0 sticky top-0 h-screen z-30">
@@ -285,7 +285,7 @@ export function AppShell({ children }: AppShellProps) {
                 ? 'bg-clinic-wash text-clinic-forest border border-clinic-forest/20'
                 : isOwner
                 ? 'bg-clinic-forest text-white'
-                : 'bg-emerald-50 text-clinic-emerald border border-emerald-200'
+                : 'bg-trim-50 text-clinic-emerald border border-trim-200'
             }`}>
               {isDoctor ? 'Doctor' : isOwner ? 'Owner' : 'Reception'}
             </span>
@@ -343,7 +343,7 @@ export function AppShell({ children }: AppShellProps) {
                     ? 'bg-clinic-wash border-clinic-forest/20 text-clinic-forest'
                     : isOwner
                     ? 'bg-clinic-forest border-slate-700 text-white'
-                    : 'bg-emerald-50 border-emerald-200 text-clinic-emerald'
+                    : 'bg-trim-50 border-trim-200 text-clinic-emerald'
                 }`}>
                   {isDoctor ? 'SD' : isOwner ? 'DT' : 'HT'}
                 </div>
@@ -404,11 +404,11 @@ export function AppShell({ children }: AppShellProps) {
                 onClick={() => sinnaStore.switchRole('reception')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                   !isDoctor && !isOwner
-                    ? 'bg-white text-clinic-emerald shadow-2xs font-bold border border-emerald-200/80'
+                    ? 'bg-white text-clinic-emerald shadow-2xs font-bold border border-trim-200/80'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                 }`}
               >
-                <span className={`w-2 h-2 rounded-full shrink-0 ${!isDoctor && !isOwner ? 'bg-emerald-500' : 'bg-slate-300'}`} />
+                <span className={`w-2 h-2 rounded-full shrink-0 ${!isDoctor && !isOwner ? 'bg-trim-500' : 'bg-slate-300'}`} />
                 <span>Reception</span>
               </button>
 
@@ -529,7 +529,7 @@ export function AppShell({ children }: AppShellProps) {
                   }}
                   className={`py-1.5 px-2 rounded-lg text-xs font-semibold text-center border ${
                     !isDoctor && !isOwner
-                      ? 'bg-white text-clinic-emerald border-emerald-300 shadow-2xs font-bold'
+                      ? 'bg-white text-clinic-emerald border-trim-300 shadow-2xs font-bold'
                       : 'bg-white/60 text-slate-600 border-slate-200'
                   }`}
                 >

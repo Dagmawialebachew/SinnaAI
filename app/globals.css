@@ -21,6 +21,14 @@
     --staff-600: 71 85 105;
     --staff-500: 100 116 139;
     --staff-muted: 71 85 105;
+    --staff-trim-50: 239 246 255;
+    --staff-trim-100: 219 234 254;
+    --staff-trim-200: 191 219 254;
+    --staff-trim-300: 147 197 253;
+    --staff-trim-400: 96 165 250;
+    --staff-trim-500: 59 130 246;
+    --staff-trim-800: 30 64 175;
+    --staff-trim-900: 30 58 138;
     --chair-ready: #f0f7ff;
   }
 

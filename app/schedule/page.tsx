@@ -680,18 +680,18 @@ export default function SchedulePage() {
                             ? 'rgb(225, 29, 72)'
                             : isChair1
                             ? 'var(--clinic-forest)'
-                            : '#16794B';
+                            : 'var(--clinic-secondary)';
                           const chairBg = isCancelled
                             ? 'rgba(244, 63, 94, 0.16)'
                             : isChair1
-                            ? '#EFFCD4'
-                            : 'rgba(22, 121, 75, 0.10)';
+                            ? 'var(--clinic-wash)'
+                            : 'var(--clinic-secondary-wash)';
                           const doctorInitials = apt.doctorName.includes('Senait') ? 'ST' : 'DB';
                           const doctorBg = isCancelled
                             ? 'rgb(225, 29, 72)'
                             : doctorInitials === 'ST'
                             ? 'var(--clinic-forest)'
-                            : '#16794B';
+                            : 'var(--clinic-secondary)';
 
                           const cleanProcedureName = apt.serviceName || 'Clinical Consultation';
 

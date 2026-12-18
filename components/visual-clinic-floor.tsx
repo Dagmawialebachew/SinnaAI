@@ -1,5 +1,6 @@
 'use client';
 
+import { OnlineBookingBadge, isOnlineBooking } from './online-booking-badge';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -30,8 +31,56 @@ import {
 import { useSinnaStore, sinnaStore } from '@/lib/store';
 import { Appointment, OperatoryChair } from '@/lib/types';
 
-import { DentalChairIllustration } from './dental-chair-illustration';
-import { ReceptionFloor } from './reception-floor';
+// Custom Medical Vector Illustration of Dental Operatory Chair
+function DentalChairIllustration({
+  status,
+  className = "w-20 h-20"
+}: {
+  status: 'occupied' | 'available' | 'sanitizing';
+  className?: string;
+}) {
+  const isOccupied = status === 'occupied';
+  const isAvailable = status === 'available';
+
+  const baseColor = isOccupied ? 'var(--clinic-forest)' : isAvailable ? 'var(--clinic-secondary)' : '#D97706';
+  const accentColor = isOccupied ? 'var(--clinic-lime)' : isAvailable ? 'var(--clinic-secondary)' : '#FBBF24';
+  const fillColor = isOccupied ? 'var(--clinic-wash)' : isAvailable ? 'var(--chair-ready, #ECFDF5)' : '#FFFBEB';
+
+  return (
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      {/* Hydraulic Floor Base */}
+      <ellipse cx="50" cy="88" rx="34" ry="7" fill="#CBD5E1" />
+      <rect x="45" y="70" width="10" height="18" rx="2" fill="#64748B" />
+      <rect x="42" y="68" width="16" height="4" rx="2" fill="#475569" />
+
+      {/* Chair Seat Base */}
+      <rect x="30" y="58" width="40" height="12" rx="4" fill={fillColor} stroke={baseColor} strokeWidth="2.5" />
+
+      {/* Reclined Ergonomic Backrest */}
+      <path
+        d="M32 60 L20 30 C19 27 21 24 24 24 L34 24 C37 24 39 26 40 29 L48 60 Z"
+        fill={fillColor}
+        stroke={baseColor}
+        strokeWidth="2.5"
+      />
+
+      {/* Headrest */}
+      <rect x="18" y="14" width="18" height="9" rx="3.5" fill={fillColor} stroke={baseColor} strokeWidth="2" />
+
+      {/* Patient Cushion Overlay */}
+      <path d="M26 30 L32 54" stroke={accentColor} strokeWidth="2" strokeLinecap="round" />
+      <line x1="36" y1="62" x2="64" y2="62" stroke={accentColor} strokeWidth="2" strokeLinecap="round" />
+
+      {/* Overhead Operating Light Stem */}
+      <path d="M72 70 L72 32 L62 26" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
+      <ellipse cx="58" cy="24" rx="7" ry="4" fill={accentColor} fillOpacity="0.4" stroke={baseColor} strokeWidth="1.5" />
+
+      {/* Instrument Tray */}
+      <rect x="68" y="44" width="18" height="6" rx="1.5" fill="#E2E8F0" stroke="#64748B" strokeWidth="1.5" />
+      <line x1="72" y1="50" x2="72" y2="70" stroke="#94A3B8" strokeWidth="2" />
+    </svg>
+  );
+}
 
 export function VisualClinicFloor({
   onOpenPatientChart,
@@ -149,8 +198,11 @@ export function VisualClinicFloor({
     }
   };
 
-  // Display exactly the amount used by the existing one-click settlement.
-  const checkoutDetails = (apt?: Appointment) => {
+  const handleQuickPay = (
+    aptId: string,
+    method: 'telebirr_manual' | 'cbe_manual' | 'cash' | 'chapa_online'
+  ) => {
+    const apt = appointments.find((a) => a.id === aptId);
     const matchingPlan = store.treatmentPlans?.find(
       (p) =>
         (apt && (p.patientId === apt.id || p.id === apt.id)) ||
@@ -163,19 +215,6 @@ export function VisualClinicFloor({
       0;
     const totalDue = apt?.totalDueETB && apt.totalDueETB > 0 ? apt.totalDueETB : (planTotal > 0 ? planTotal : 1500);
     const balance = Math.max(0, totalDue - (apt?.depositPaidETB || 0));
-    return {
-      balance,
-      fallback: !(apt?.totalDueETB && apt.totalDueETB > 0) && !(planTotal > 0),
-      procedure: matchingPlan?.procedures?.map(p => p.name).join(', ') || apt?.serviceName,
-    };
-  };
-
-  const handleQuickPay = (
-    aptId: string,
-    method: 'telebirr_manual' | 'cbe_manual' | 'cash' | 'chapa_online'
-  ) => {
-    const apt = appointments.find((a) => a.id === aptId);
-    const { balance } = checkoutDetails(apt);
 
     sinnaStore.checkOutAndSettle(aptId, {
       method,
@@ -214,31 +253,45 @@ export function VisualClinicFloor({
   };
 
   return (
-    <div className="space-y-6">
+    <div id="clinic-floor" className="scroll-mt-20 space-y-6">
       {!isDoctorRole && !isOwnerRole ? (
-        <ReceptionFloor
-          waiting={waitingPatients}
-          stations={[
-            { chair: chair1, patient: chair1Apt, request: pendingChair1Req, busy: isChair1Busy },
-            { chair: chair2, patient: chair2Apt, request: pendingChair2Req, busy: isChair2Busy },
-          ]}
-          cashier={cashierQueue}
-          onWalkIn={() => setWalkInModalOpen(true)}
-          onOpen={handleOpenPatient}
-          onSeat={handleSeatInChair}
-          checkoutDetails={checkoutDetails}
-          onPay={handleQuickPay}
-        />
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:px-1">
+          <div className="flex items-center gap-3">
+            <h2 className="text-lg font-bold tracking-tight text-clinic-ink">Clinic Floor</h2>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-clinic-emerald">
+              <span className="size-1.5 rounded-full bg-clinic-emerald ring-[3px] ring-trim-100" />Live
+            </span>
+          </div>
+          <div className="order-last flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-xs font-medium text-clinic-muted sm:px-4 md:order-none md:ml-auto md:mr-2 md:w-auto md:gap-3 xl:gap-5">
+            <span className="inline-flex items-center gap-1.5">
+              <Users className="hidden size-4 text-amber-600 sm:block" aria-hidden />Waiting
+              <strong className="font-mono text-clinic-ink">{waitingPatients.length}</strong>
+            </span>
+            <span className="h-4 w-px bg-slate-200" />
+            <span className="inline-flex items-center gap-1.5">
+              <Armchair className="hidden size-4 text-clinic-emerald sm:block" aria-hidden />Chairs
+              <strong className="font-mono text-clinic-ink">{[chair1Apt, chair2Apt].filter(Boolean).length}/2</strong>
+            </span>
+            <span className="h-4 w-px bg-slate-200" />
+            <span className="inline-flex items-center gap-1.5">
+              <CreditCard className="hidden size-4 text-clinic-emerald sm:block" aria-hidden />To pay
+              <strong className="font-mono text-clinic-ink">{cashierQueue.length}</strong>
+            </span>
+          </div>
+          <button type="button" onClick={() => setWalkInModalOpen(true)}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-clinic-forest px-3 text-[11px] sm:px-4 sm:text-xs font-bold text-white transition-colors hover:bg-clinic-forestHover">
+            <UserPlus className="size-4 text-clinic-lime" aria-hidden /> Check In<span className="sr-only min-[380px]:not-sr-only">Patient</span>
+          </button>
+        </div>
       ) : (
-      <>
       <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-slate-900 tracking-tight">
               Clinic Floor
             </h2>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-clinic-emerald border border-emerald-200 whitespace-nowrap shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-trim-50 text-clinic-emerald border border-trim-200 whitespace-nowrap shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-trim-500 animate-pulse shrink-0" />
               Live
             </span>
           </div>
@@ -296,16 +349,17 @@ export function VisualClinicFloor({
         </div>
       </div>
 
+      )}
 
       {/* CLINIC FLOOR GRID (WAITING -> CHAIR 1 -> CHAIR 2 [-> CASHIER])      */}
       {/* ------------------------------------------------------------------- */}
-      <div className={`grid grid-cols-1 ${isDoctorRole ? 'lg:grid-cols-2 max-w-5xl mx-auto' : 'lg:grid-cols-4'} gap-4`}>
+      <div className={`grid grid-cols-1 ${isDoctorRole ? 'lg:grid-cols-2 max-w-5xl mx-auto' : isOwnerRole ? 'lg:grid-cols-4' : 'sm:grid-cols-2 xl:grid-cols-4'} gap-4`}>
 
         {/* ================================================================= */}
         {/* ZONE 1: WAITING ROOM (RECEPTION LOUNGE)                           */}
         {/* ================================================================= */}
         <div className="bg-white rounded-2xl border border-slate-200/90 flex flex-col shadow-xs overflow-hidden">
-          <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <div className="p-3.5 flex-wrap gap-y-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">
                 1
@@ -374,12 +428,7 @@ export function VisualClinicFloor({
                           >
                             {apt.patientName}
                           </h4>
-                          {Boolean(apt.isOnlineBooking || apt.source === 'online' || apt.source === 'copilot' || (apt.notes && apt.notes.includes('Online')) || (apt.notes && apt.notes.includes('Booked via'))) && (
-                            <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-clinic-forest bg-clinic-lime/25 px-1 py-0.2 rounded font-amharic" title="በኦንላይን የተያዘ ቀጠሮ">
-                              <Globe className="w-2.5 h-2.5 text-clinic-emerald" />
-                              <span>በኦንላይን</span>
-                            </span>
-                          )}
+                          {isOnlineBooking(apt) && <OnlineBookingBadge />}
                         </div>
                         <p className="text-[10px] text-slate-500 font-mono mt-0.5 whitespace-nowrap">
                           {apt.patientPhone || '+251 91 123 4567'}
@@ -533,10 +582,10 @@ export function VisualClinicFloor({
         {/* ZONE 2: CHAIR 1 — ROOM 1 (DR. SENAIT TADESSE)                     */}
         {/* ================================================================= */}
         <div className={`rounded-2xl border-2 flex flex-col shadow-xs overflow-hidden transition-all relative ${chair1Apt
-          ? 'bg-gradient-to-b from-clinic-wash via-brand-surface to-white border-emerald-400/80 ring-1 ring-emerald-500/20'
+          ? 'bg-gradient-to-b from-clinic-wash via-brand-surface to-white border-trim-400/80 ring-1 ring-trim-500/20'
           : isDoctorRole && pendingChair1Req
             ? 'bg-gradient-to-b from-amber-50/70 via-amber-50/30 to-white border-amber-400/80 ring-1 ring-amber-500/20'
-            : 'bg-gradient-to-b from-brand-surface via-white to-white border-emerald-300/60 ring-1 ring-emerald-400/10'
+            : 'bg-gradient-to-b from-brand-surface via-white to-white border-trim-300/60 ring-1 ring-trim-400/10'
           }`}>
           {/* Subtle Geometric Star Accent Watermark */}
           <div className="absolute -right-5 -top-5 w-32 h-32 pointer-events-none text-clinic-emerald/10 select-none">
@@ -545,7 +594,7 @@ export function VisualClinicFloor({
             </svg>
           </div>
 
-          <div className="p-3.5 bg-white/70 border-b border-emerald-200/60 flex items-center justify-between relative z-10 backdrop-blur-xs">
+          <div className="p-3.5 flex-wrap gap-y-2 bg-white/70 border-b border-trim-200/60 flex items-center justify-between relative z-10 backdrop-blur-xs">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-clinic-emerald text-white flex items-center justify-center font-bold text-xs shadow-xs">
                 C1
@@ -558,7 +607,7 @@ export function VisualClinicFloor({
 
             {chair1Apt ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-clinic-forest text-white whitespace-nowrap shrink-0 shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-trim-400 animate-pulse shrink-0" />
                 <span>IN TREATMENT</span>
               </span>
             ) : isDoctorRole && pendingChair1Req ? (
@@ -567,8 +616,8 @@ export function VisualClinicFloor({
                 <span>INCOMING REQUEST</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 whitespace-nowrap shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-trim-50 text-trim-800 border border-trim-300 whitespace-nowrap shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-trim-500" />
                 <span>READY FOR PATIENT</span>
               </span>
             )}
@@ -585,26 +634,21 @@ export function VisualClinicFloor({
               {chair1Apt ? (
                 <div
                   onClick={() => handleOpenPatient(chair1Apt.id)}
-                  className="w-full bg-white/95 p-3.5 rounded-2xl border border-emerald-300/80 hover:border-emerald-400 space-y-2 text-left shadow-2xs cursor-pointer transition-all"
+                  className="w-full bg-white/95 p-3.5 rounded-2xl border border-trim-300/80 hover:border-trim-400 space-y-2 text-left shadow-2xs cursor-pointer transition-all"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="flex flex-wrap items-start justify-between gap-y-1">
                     <div>
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-clinic-emerald whitespace-nowrap">
                           Current Patient
                         </span>
-                        {Boolean(chair1Apt.isOnlineBooking || chair1Apt.source === 'online' || chair1Apt.source === 'copilot' || (chair1Apt.notes && chair1Apt.notes.includes('Online')) || (chair1Apt.notes && chair1Apt.notes.includes('Booked via'))) && (
-                          <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-clinic-forest bg-clinic-lime/25 px-1 py-0.2 rounded font-amharic whitespace-nowrap shrink-0">
-                            <Globe className="w-2.5 h-2.5 text-clinic-emerald" />
-                            <span>በኦንላይን</span>
-                          </span>
-                        )}
+                        {isOnlineBooking(chair1Apt) && <OnlineBookingBadge />}
                       </div>
                       <h4 className="text-sm font-bold text-slate-950 leading-tight mt-0.5">
                         {chair1Apt.patientName}
                       </h4>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-semibold flex items-center gap-1 whitespace-nowrap shrink-0">
+                    <span className="text-[10px] font-mono text-trim-900 bg-trim-50 border border-trim-200 px-2 py-0.5 rounded-full font-semibold flex items-center gap-1 whitespace-nowrap shrink-0">
                       <Clock className="w-3 h-3 text-clinic-emerald shrink-0" />
                       Active
                     </span>
@@ -648,7 +692,7 @@ export function VisualClinicFloor({
             </div>
 
             {/* Bottom Actions for Chair 1 */}
-            <div className="pt-3 border-t border-emerald-200/80 flex flex-col gap-2">
+            <div className="pt-3 border-t border-trim-200/80 flex flex-col gap-2">
               {chair1Apt ? (
                 isDoctorRole ? (
                   <>
@@ -678,7 +722,7 @@ export function VisualClinicFloor({
                       }}
                       className={`w-full py-2 px-3 font-bold rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 shadow-2xs whitespace-nowrap ${isOwnerRole
                         ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                        : 'bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-300 active:scale-98'
+                        : 'bg-white hover:bg-trim-50 text-emerald-950 border border-trim-300 active:scale-98'
                         }`}
                     >
                       <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isOwnerRole ? 'text-slate-400' : 'text-clinic-emerald'}`} />
@@ -689,13 +733,13 @@ export function VisualClinicFloor({
                   /* Reception view */
                   <div
                     onClick={() => handleOpenPatient(chair1Apt.id)}
-                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/90 hover:bg-white border border-emerald-200 cursor-pointer transition-colors shadow-2xs"
+                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/90 hover:bg-white border border-trim-200 cursor-pointer transition-colors shadow-2xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="w-2 h-2 rounded-full bg-clinic-emerald animate-pulse shrink-0" />
                       <span className="text-[11px] font-semibold text-slate-800 whitespace-nowrap">In Treatment</span>
                     </div>
-                    <span className="text-[10px] text-emerald-800 font-mono font-bold bg-emerald-100/80 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
+                    <span className="text-[10px] text-trim-800 font-mono font-bold bg-trim-100/80 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
                       Dr. Senait
                     </span>
                   </div>
@@ -768,7 +812,7 @@ export function VisualClinicFloor({
                     : 'bg-clinic-forest hover:bg-clinic-forestHover text-white active:scale-98'
                     }`}
                 >
-                  <Armchair className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <Armchair className="w-3.5 h-3.5 text-trim-400 shrink-0" />
                   <span className="truncate">
                     {isOwnerRole
                       ? `Chair 1 Dispatch (Locked)`
@@ -801,7 +845,7 @@ export function VisualClinicFloor({
               </svg>
             </div>
 
-            <div className="p-3.5 bg-white/70 border-b border-clinic-forest/20 flex items-center justify-between relative z-10 backdrop-blur-xs">
+            <div className="p-3.5 flex-wrap gap-y-2 bg-white/70 border-b border-clinic-forest/20 flex items-center justify-between relative z-10 backdrop-blur-xs">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-clinic-forest text-white flex items-center justify-center font-bold text-xs shadow-xs">
                   C2
@@ -838,18 +882,13 @@ export function VisualClinicFloor({
                     onClick={() => handleOpenPatient(chair2Apt.id)}
                     className="w-full bg-white/95 p-3.5 rounded-2xl border border-clinic-emerald/30 hover:border-clinic-emerald/50 space-y-2 text-left shadow-2xs cursor-pointer transition-all"
                   >
-                    <div className="flex items-start justify-between">
+                    <div className="flex flex-wrap items-start justify-between gap-y-1">
                       <div>
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-clinic-forest whitespace-nowrap">
                             Current Patient
                           </span>
-                          {Boolean(chair2Apt.isOnlineBooking || chair2Apt.source === 'online' || chair2Apt.source === 'copilot' || (chair2Apt.notes && chair2Apt.notes.includes('Online')) || (chair2Apt.notes && chair2Apt.notes.includes('Booked via'))) && (
-                            <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-clinic-forest bg-clinic-lime/25 px-1 py-0.2 rounded font-amharic whitespace-nowrap shrink-0">
-                              <Globe className="w-2.5 h-2.5 text-clinic-emerald" />
-                              <span>በኦንላይን</span>
-                            </span>
-                          )}
+                          {isOnlineBooking(chair2Apt) && <OnlineBookingBadge />}
                         </div>
                         <h4 className="text-sm font-bold text-slate-950 leading-tight mt-0.5">
                           {chair2Apt.patientName}
@@ -975,7 +1014,7 @@ export function VisualClinicFloor({
                       : 'bg-clinic-forest hover:bg-clinic-forestHover text-white active:scale-98'
                       }`}
                   >
-                    <Armchair className="w-3.5 h-3.5 text-clinic-emerald shrink-0" />
+                    <Armchair className="w-3.5 h-3.5 text-clinic-lime shrink-0" />
                     <span className="truncate">
                       {isOwnerRole
                         ? `Chair 2 Dispatch (Locked)`
@@ -999,9 +1038,9 @@ export function VisualClinicFloor({
         {/* ================================================================= */}
         {!isDoctorRole && (
           <div className="bg-white rounded-2xl border border-slate-200/90 flex flex-col shadow-xs overflow-hidden">
-            <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div className="p-3.5 flex-wrap gap-y-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-800 flex items-center justify-center font-bold text-xs shadow-2xs">
+                <div className="w-8 h-8 rounded-xl bg-trim-100 border border-trim-200 text-trim-800 flex items-center justify-center font-bold text-xs shadow-2xs">
                   <Receipt className="w-4 h-4 text-clinic-emerald" />
                 </div>
                 <div>
@@ -1011,7 +1050,7 @@ export function VisualClinicFloor({
               </div>
               <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border shadow-2xs whitespace-nowrap shrink-0 ${cashierQueue.length > 0
                 ? 'bg-amber-50 text-amber-800 border-amber-200 animate-pulse'
-                : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                : 'bg-trim-50 text-trim-800 border-trim-200'
                 }`}>
                 {cashierQueue.length} To Pay
               </span>
@@ -1021,7 +1060,7 @@ export function VisualClinicFloor({
             <div className="p-3 flex-1 flex flex-col gap-2.5 min-h-[300px] overflow-y-auto">
               {cashierQueue.length === 0 ? (
                 <div className="flex-1 flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-clinic-emerald flex items-center justify-center mb-2 shadow-2xs">
+                  <div className="w-10 h-10 rounded-2xl bg-trim-100 text-clinic-emerald flex items-center justify-center mb-2 shadow-2xs">
                     <CheckCircle2 className="w-5 h-5 text-clinic-emerald" />
                   </div>
                   <p className="text-xs font-bold text-slate-800">All Settled</p>
@@ -1059,12 +1098,12 @@ export function VisualClinicFloor({
                     <div
                       key={apt.id}
                       onClick={() => handleOpenPatient(apt.id, 'billing')}
-                      className="group relative bg-white hover:bg-slate-50/90 border border-slate-200/90 hover:border-emerald-300 rounded-2xl p-3 shadow-2xs hover:shadow-card transition-all cursor-pointer flex flex-col gap-2 border-l-4 border-l-emerald-500"
+                      className="group relative bg-white hover:bg-slate-50/90 border border-slate-200/90 hover:border-trim-300 rounded-2xl p-3 shadow-2xs hover:shadow-card transition-all cursor-pointer flex flex-col gap-2 border-l-4 border-l-trim-500"
                     >
                       {/* Top Header: Monogram Avatar + Name/MRN + Dynamic DUE Pill */}
                       <div className="flex items-start justify-between gap-2.5">
                         <div className="flex items-start gap-2.5 min-w-0">
-                          <div className="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-emerald-400 group-hover:text-clinic-emerald transition-colors shadow-2xs">
+                          <div className="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 group-hover:border-trim-400 group-hover:text-clinic-emerald transition-colors shadow-2xs">
                             {initials}
                           </div>
                           <div className="min-w-0">
@@ -1072,12 +1111,7 @@ export function VisualClinicFloor({
                               <h4 className="text-xs font-bold text-slate-900 group-hover:text-clinic-emerald transition-colors leading-tight truncate">
                                 {apt.patientName}
                               </h4>
-                              {Boolean(apt.isOnlineBooking || apt.source === 'online' || apt.source === 'copilot' || (apt.notes && apt.notes.includes('Online')) || (apt.notes && apt.notes.includes('Booked via'))) && (
-                                <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-clinic-forest bg-clinic-wash px-1.5 py-0.2 rounded font-amharic border border-clinic-forest/20 shrink-0">
-                                  <Globe className="w-2.5 h-2.5 text-clinic-emerald" />
-                                  <span>በኦንላይን</span>
-                                </span>
-                              )}
+                              {isOnlineBooking(apt) && <OnlineBookingBadge />}
                             </div>
                             <div className="flex items-center gap-1.5 text-[10px] text-slate-500 font-mono mt-0.5 truncate">
                               <span className="font-semibold text-slate-600">{cardNo}</span>
@@ -1111,7 +1145,7 @@ export function VisualClinicFloor({
 
                       {/* Bottom 1-Click Fast Cashier Rails (Telebirr, CBE Birr, Cash, Chapa) */}
                       <div
-                        className="pt-1.5 border-t border-slate-100 flex items-center justify-between gap-1.5"
+                        className="pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5"
                         onClick={(e) => e.stopPropagation()}
                       >
 
@@ -1167,7 +1201,7 @@ export function VisualClinicFloor({
                             }}
                             className={`px-2 py-1 rounded-lg text-[10px] font-bold transition-all flex items-center gap-1 shadow-2xs ${isOwnerRole
                               ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                              : 'bg-emerald-50 text-emerald-800 hover:bg-clinic-emerald hover:text-white border border-emerald-200 active:scale-95'
+                              : 'bg-trim-50 text-trim-800 hover:bg-clinic-emerald hover:text-white border border-trim-200 active:scale-95'
                               }`}
                           >
                             <Banknote className="w-3 h-3" />
@@ -1220,8 +1254,6 @@ export function VisualClinicFloor({
         )}
 
       </div>
-      </>
-      )}
 
       {/* ------------------------------------------------------------------- */}
       {/* QUICK WALK-IN CHECK-IN MODAL                                        */}

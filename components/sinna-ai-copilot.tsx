@@ -65,17 +65,17 @@ function SinnaLogoIcon({ className = 'w-6 h-6' }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      <rect width="32" height="32" rx="8" fill="#133622" />
+      <rect width="32" height="32" rx="8" fill="var(--clinic-forest)" />
       <path
         d="M16 6C13.5 6 11 7.5 10 10C9 12.5 9.5 15 10 18C10.5 21 11.5 24 13 25C14.5 26 15 23 16 23C17 23 17.5 26 19 25C20.5 24 21.5 21 22 18C22.5 15 23 12.5 22 10C21 7.5 18.5 6 16 6Z"
-        fill="#B2F12E"
-        stroke="#B2F12E"
+        fill="var(--clinic-lime)"
+        stroke="var(--clinic-lime)"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
       <path
         d="M16 11V15M14 13H18"
-        stroke="#133622"
+        stroke="var(--clinic-forest)"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
