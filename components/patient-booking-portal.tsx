@@ -925,7 +925,7 @@ export function PatientBookingPortal({
                   .slice(0, 2);
                 const activePhotoUrl =
                   doc.id === 'doc-senait'
-                    ? 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&auto=format&fit=crop&q=80'
+                    ? '/images/doctors/doctor-senait.jpg'
                     : doc.photoUrl;
                 const inputId = `doc-radio-${doc.id}`;
 

@@ -46,7 +46,7 @@ interface ClinicLandingPageProps {
 }
 
 const FALLBACK_DENTAL_IMG =
-  'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&auto=format&fit=crop&q=80';
+  '/images/clinic/surgical-suite.jpg';
 
 function DoubleDotMark({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
   return (
@@ -226,14 +226,14 @@ const LANDING_I18N: Record<
         title: 'Ultrasonic Scaling & Care',
         desc: 'Gentle piezo-ultrasonic biofilm removal, periodontal polishing, and digital checkup with zero sensitivity.',
         fee: '1,500 ETB',
-        image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop&q=80',
+        image: '/images/clinic/specialist-consultation.jpg',
         serviceId: 'srv-cleaning',
       },
       {
         title: 'Titanium Implants & Crowns',
         desc: '3D-guided Swiss & German titanium dental implants with custom zirconia crowns and multi-year clinical assurance.',
         fee: '28,000 ETB',
-        image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop&q=80',
+        image: '/images/clinic/restorative-care.jpg',
         serviceId: 'srv-implant',
         featured: true,
       },
@@ -241,7 +241,7 @@ const LANDING_I18N: Record<
         title: 'Orthodontics & Braces',
         desc: 'Precision self-ligating braces and discreet clear aligners tailored by specialist orthodontists with staged ETB plans.',
         fee: '800 ETB Consult',
-        image: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&auto=format&fit=crop&q=80',
+        image: '/images/clinic/digital-diagnostics.jpg',
         serviceId: 'srv-braces',
       },
     ],
@@ -335,14 +335,14 @@ const LANDING_I18N: Record<
         title: 'የጥርስ ማጽዳት (Scaling)',
         desc: 'በዘመናዊ አልትራሶኒክ መሳሪያ ያለ ህመም እና ያለ መቆጥቆጥ የጥርስ ድንጋይና ቆሻሻ ማጽዳት።',
         fee: '1,500 ብር',
-        image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop&q=80',
+        image: '/images/clinic/specialist-consultation.jpg',
         serviceId: 'srv-cleaning',
       },
       {
         title: 'የጥርስ ተከላ (Dental Implant)',
         desc: 'በ3D እቅድ የሚታገዝ የታይታኒየም የጥርስ ተከላ እና ጠንካራ የሴራሚክ ሽፋን።',
         fee: '28,000 ብር',
-        image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop&q=80',
+        image: '/images/clinic/restorative-care.jpg',
         serviceId: 'srv-implant',
         featured: true,
       },
@@ -350,7 +350,7 @@ const LANDING_I18N: Record<
         title: 'የብሬስ ህክምና (Orthodontics)',
         desc: 'በስፔሻሊስት የሚታዘዝ ዘመናዊ የብሬስ ማስተካከያ እና ምቹ የክፍያ አማራጭ።',
         fee: '800 ብር ምርመራ',
-        image: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&auto=format&fit=crop&q=80',
+        image: '/images/clinic/digital-diagnostics.jpg',
         serviceId: 'srv-braces',
       },
     ],
@@ -444,14 +444,14 @@ const LANDING_I18N: Record<
         title: 'Qulqulleessa Ilkaanii',
         desc: 'Meeshaa ultrasonic ammayyaatiin dhukkubbii malee dhagaa fi xurii ilkaanii qulqulleessuu.',
         fee: '1,500 ETB',
-        image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop&q=80',
+        image: '/images/clinic/specialist-consultation.jpg',
         serviceId: 'srv-cleaning',
       },
       {
         title: 'Dhaabbii Ilkaanii (Implant)',
         desc: 'Dhaabbii ilkaanii titanium 3Dtiin deeggaramee fi uwwisa seraamikii cimaa.',
         fee: '28,000 ETB',
-        image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop&q=80',
+        image: '/images/clinic/restorative-care.jpg',
         serviceId: 'srv-implant',
         featured: true,
       },
@@ -459,7 +459,7 @@ const LANDING_I18N: Record<
         title: 'Yaala Breesii (Orthodontics)',
         desc: 'Qajeelchuu ilkaanii ogeessa addaatiin qophaa’ee fi haala kaffaltii mijataa.',
         fee: '800 ETB Qorannoo',
-        image: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=800&auto=format&fit=crop&q=80',
+        image: '/images/clinic/digital-diagnostics.jpg',
         serviceId: 'srv-braces',
       },
     ],
@@ -1395,7 +1395,7 @@ export function ClinicLandingPage({
                   <div className="col-span-6 pt-10 space-y-3.5">
                     <div className="hero-collage-panel relative aspect-[4/4.3] rounded-[28px] overflow-clip bg-white p-1.5 shadow-xl ring-1 ring-slate-200/80">
                       <img
-                        src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&auto=format&fit=crop&q=80"
+                        src="/images/clinic/surgical-suite.jpg"
                         alt={`${clinic.name} surgical dental suite`}
                         onError={(e) => {
                           e.currentTarget.src = FALLBACK_DENTAL_IMG;
@@ -1413,7 +1413,7 @@ export function ClinicLandingPage({
                   <div className="col-span-6 space-y-3.5">
                     <div className="hero-collage-panel relative aspect-[4/4.4] rounded-[28px] overflow-clip bg-white p-1.5 shadow-xl ring-1 ring-slate-200/80">
                       <img
-                        src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop&q=80"
+                        src="/images/clinic/specialist-consultation.jpg"
                         alt="Specialist dental consultation"
                         onError={(e) => {
                           e.currentTarget.src = FALLBACK_DENTAL_IMG;
@@ -1423,7 +1423,7 @@ export function ClinicLandingPage({
                     </div>
                     <div className="hero-collage-panel relative aspect-[16/10.5] rounded-[26px] overflow-clip bg-white p-1.5 shadow-lg ring-1 ring-slate-200/80">
                       <img
-                        src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop&q=80"
+                        src="/images/clinic/restorative-care.jpg"
                         alt="Modern restorative dental care"
                         onError={(e) => {
                           e.currentTarget.src = FALLBACK_DENTAL_IMG;
@@ -1500,7 +1500,7 @@ export function ClinicLandingPage({
               <div className="space-y-4">
                 <div className="about-photo-stagger w-11/12 aspect-[16/9] rounded-[24px] overflow-clip bg-slate-100 shadow-lg ring-1 ring-slate-200">
                   <img
-                    src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=900&auto=format&fit=crop&q=80"
+                    src="/images/clinic/clinical-team.jpg"
                     alt="Clinical specialists collaborating"
                     onError={(e) => {
                       e.currentTarget.src = FALLBACK_DENTAL_IMG;
@@ -1510,7 +1510,7 @@ export function ClinicLandingPage({
                 </div>
                 <div className="about-photo-stagger w-11/12 ml-auto aspect-[16/9] rounded-[24px] overflow-clip bg-slate-100 shadow-lg ring-1 ring-slate-200">
                   <img
-                    src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=900&auto=format&fit=crop&q=80"
+                    src="/images/clinic/digital-diagnostics.jpg"
                     alt="Digital dental diagnostic examination"
                     onError={(e) => {
                       e.currentTarget.src = FALLBACK_DENTAL_IMG;
@@ -1838,7 +1838,7 @@ export function ClinicLandingPage({
               >
                 {/* After (Base) */}
                 <img
-                  src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1000&auto=format&fit=crop&q=85"
+                  src="/images/clinic/restorative-care.jpg"
                   alt={copy.baAfter}
                   onError={(e) => {
                     e.currentTarget.src = FALLBACK_DENTAL_IMG;
@@ -1855,7 +1855,7 @@ export function ClinicLandingPage({
                   style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                 >
                   <img
-                    src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1000&auto=format&fit=crop&q=85"
+                    src="/images/clinic/digital-diagnostics.jpg"
                     alt={copy.baBefore}
                     onError={(e) => {
                       e.currentTarget.src = FALLBACK_DENTAL_IMG;

@@ -187,7 +187,7 @@ export default function AdminPage() {
         specialty: docSpecialty,
         titleEn: docTitleEn,
         titleAm: docTitleAm,
-        photoUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&auto=format&fit=crop&q=80',
+        photoUrl: '/images/doctors/doctor-5.jpg',
         availableDays: docDays,
       };
       sinnaStore.addDoctor(store.activeClinicSlug, newDoc);

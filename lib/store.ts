@@ -96,7 +96,7 @@ const getInitialState = (): SinnaState => {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        const restoredClinics =
+        const rawClinics =
           parsed.clinics && Object.keys(parsed.clinics).length > 0
             ? {
                 ...parsed.clinics,
@@ -111,6 +111,27 @@ const getInitialState = (): SinnaState => {
                   : {}),
               }
             : INITIAL_CLINICS;
+        const offlinePhotoMap: Array<[string, string]> = [
+          ['photo-1559839734-2b71ea197ec2', '/images/doctors/doctor-senait.jpg'],
+          ['photo-1594824476967-48c8b964273f', '/images/doctors/doctor-2.jpg'],
+          ['photo-1612349317150-e413f6a5b16d', '/images/doctors/doctor-3.jpg'],
+          ['photo-1537368910025-700350fe46c7', '/images/doctors/doctor-4.jpg'],
+          ['photo-1622253692010-333f2da6031d', '/images/doctors/doctor-5.jpg'],
+        ];
+        const restoredClinics = Object.fromEntries(
+          Object.entries(rawClinics).map(([slug, clinic]: [string, any]) => [
+            slug,
+            {
+              ...clinic,
+              doctors: Array.isArray(clinic?.doctors)
+                ? clinic.doctors.map((d: any) => {
+                    const matched = offlinePhotoMap.find(([id]) => d?.photoUrl?.includes(id));
+                    return matched ? { ...d, photoUrl: matched[1] } : d;
+                  })
+                : clinic?.doctors,
+            },
+          ])
+        );
         return {
           ...parsed,
           activeDoctorId: parsed.activeDoctorId || 'doc-senait',
