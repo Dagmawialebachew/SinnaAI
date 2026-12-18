@@ -648,22 +648,40 @@ export default function HomePage() {
             {inChairPatients.length > 0 && (
               <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
             )}
-            {/* Background Graphic: Live Clinical Pulse & Operatory Flow Rings */}
+            {/* Background Graphic: Rising Smooth Area Sparkline with Dotted Matrix Fill & Peak Dot */}
             <svg
               aria-hidden="true"
-              viewBox="0 0 160 100"
-              className="absolute right-0 bottom-0 w-36 h-24 pointer-events-none opacity-[0.11] group-hover:opacity-[0.17] transition-opacity"
+              viewBox="0 0 280 90"
+              preserveAspectRatio="none"
+              className="absolute inset-x-0 bottom-0 w-full h-24 pointer-events-none"
             >
-              <circle cx="128" cy="72" r="36" fill="none" stroke="#16794B" strokeWidth="1.5" />
-              <circle cx="128" cy="72" r="22" fill="none" stroke="#133622" strokeWidth="1.5" strokeDasharray="4 4" />
+              <defs>
+                <linearGradient id="kpi-flow-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#16794B" stopOpacity="0.18" />
+                  <stop offset="100%" stopColor="#B2F12E" stopOpacity="0.03" />
+                </linearGradient>
+                <pattern id="kpi-flow-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="2.5" cy="2.5" r="1.15" fill="#16794B" fillOpacity="0.22" />
+                </pattern>
+              </defs>
               <path
-                d="M12 68 H44 L54 44 L66 84 L78 32 L90 74 L100 60 H148"
-                fill="none"
-                stroke="#133622"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                d="M0 86 C 85 84, 145 72, 198 46 C 232 30, 254 24, 270 24 L 280 24 L 280 90 L 0 90 Z"
+                fill="url(#kpi-flow-grad)"
               />
+              <path
+                d="M0 86 C 85 84, 145 72, 198 46 C 232 30, 254 24, 270 24 L 280 24 L 280 90 L 0 90 Z"
+                fill="url(#kpi-flow-dots)"
+              />
+              <path
+                d="M0 86 C 85 84, 145 72, 198 46 C 232 30, 254 24, 270 24"
+                fill="none"
+                stroke="#16794B"
+                strokeOpacity="0.65"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <circle cx="270" cy="24" r="5.5" fill="#FFFFFF" />
+              <circle cx="270" cy="24" r="3.6" fill="#16794B" />
             </svg>
             <div className="relative z-10 flex items-center justify-between">
               <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
