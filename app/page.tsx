@@ -591,6 +591,235 @@ export default function HomePage() {
       {/* ------------------------------------------------------------------- */}
       {/* 2. MINIMALIST & DAMN PREMIER KPI CARDS (SoftFire / Finexy Style)   */}
       {/* ------------------------------------------------------------------- */}
+      {isDoctor ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Doctor KPI 1: Hero Forest Card — Today's Schedule */}
+          {(() => {
+            const totalScheduled = safeAppointments.length;
+            const doneCount = completedPatients.length;
+            const remainingCount = Math.max(0, totalScheduled - doneCount);
+            const progressPct = totalScheduled > 0 ? Math.round((doneCount / totalScheduled) * 100) : 0;
+            return (
+              <button
+                type="button"
+                onClick={() => setFilterTab('all')}
+                className={`text-left rounded-2xl bg-[#133622] text-white p-5 relative overflow-clip shadow-sm hover:shadow-md transition-all group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+                  filterTab === 'all' ? 'ring-2 ring-[#B2F12E] ring-offset-2 ring-offset-[#F7F8F7]' : ''
+                }`}
+              >
+                <div className="clinic-diagonal-stripes absolute inset-x-0 top-0 h-2.5 opacity-60 pointer-events-none" />
+                <div className="relative z-10 flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-[#B2F12E] text-[#133622] flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
+                    <Calendar className="w-5 h-5 stroke-[2.2]" />
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {onlinePatients.length > 0 && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1D4A31] text-[#B2F12E] border border-[#B2F12E]/25">
+                        <Globe className="w-2.5 h-2.5" />
+                        <span>+{onlinePatients.length} Online</span>
+                      </span>
+                    )}
+                    <ArrowUpRight className="w-4 h-4 text-emerald-200/50 group-hover:text-[#B2F12E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+                </div>
+
+                <div className="relative z-10 mt-4">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <div className="text-3xl font-black font-mono tracking-tight text-white">
+                      {totalScheduled}
+                    </div>
+                    <span className="text-[11px] font-mono font-bold text-[#B2F12E]">
+                      {progressPct}% done
+                    </span>
+                  </div>
+                  <p className="text-xs font-bold text-emerald-50 mt-1">
+                    Scheduled Appointments
+                  </p>
+                  <div className="mt-2.5 h-1.5 w-full rounded-full bg-[#1D4A31] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-[#B2F12E] transition-all duration-500"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                  <p className="text-[11px] text-emerald-100/75 mt-1.5">
+                    {doneCount} completed · {remainingCount} remaining
+                  </p>
+                </div>
+              </button>
+            );
+          })()}
+
+          {/* Doctor KPI 2: Live Operatory Flow */}
+          <button
+            type="button"
+            onClick={() => setFilterTab('in_chair')}
+            className={`text-left bg-white rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+              filterTab === 'in_chair'
+                ? 'border-[#133622] ring-2 ring-[#133622]/15'
+                : 'border-slate-200/90 hover:border-[#133622]/35'
+            }`}
+          >
+            {inChairPatients.length > 0 && (
+              <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
+            )}
+            <div className="flex items-center justify-between">
+              <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
+                <Armchair className="w-5 h-5" />
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F7F8F7] text-[#16794B] border border-[#16794B]/20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#16794B] animate-pulse" />
+                  <span>Live Flow</span>
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#133622] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+                {inClinicNowCount}{' '}
+                <span className="text-xs font-bold text-[#526058] font-sans uppercase">Active</span>
+              </div>
+              <p className="text-xs font-bold text-[#0F291A] mt-1">
+                Patients Inside Clinic
+              </p>
+              <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold">
+                <span className="px-2 py-0.5 rounded-md bg-[#133622] text-[#B2F12E] font-mono">
+                  {inChairPatients.length} In Chair
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-[#F7F8F7] text-[#526058] border border-slate-200 font-mono">
+                  {waitingPatients.length} Lounge
+                </span>
+              </div>
+            </div>
+          </button>
+
+          {/* Doctor KPI 3: Completed Visits & Segmented Throughput */}
+          {(() => {
+            const totalSlots = Math.max(safeAppointments.length, 1);
+            const segmentCount = Math.min(8, Math.max(4, totalSlots));
+            const filledSegments = Math.round((completedPatients.length / totalSlots) * segmentCount);
+            return (
+              <button
+                type="button"
+                onClick={() => setFilterTab('completed')}
+                className={`text-left bg-white rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+                  filterTab === 'completed'
+                    ? 'border-[#133622] ring-2 ring-[#133622]/15'
+                    : 'border-slate-200/90 hover:border-[#133622]/35'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#16794B] flex items-center justify-center border border-[#16794B]/15 transition-transform group-hover:scale-105">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFFCD4] text-[#133622] border border-[#133622]/15">
+                      <ShieldCheck className="w-3 h-3 text-[#16794B]" />
+                      <span>On Schedule</span>
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#133622] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+                    {completedPatients.length}{' '}
+                    <span className="text-xs font-bold text-[#526058] font-sans uppercase">Done</span>
+                  </div>
+                  <p className="text-xs font-bold text-[#0F291A] mt-1">
+                    Completed Today
+                  </p>
+                  <div className="mt-2.5 flex items-center gap-1" aria-hidden="true">
+                    {Array.from({ length: segmentCount }).map((_, idx) => (
+                      <span
+                        key={idx}
+                        className={`h-1.5 flex-1 rounded-full transition-colors ${
+                          idx < filledSegments ? 'bg-[#133622]' : 'bg-slate-200'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <p className="text-[11px] text-[#526058] mt-1.5">
+                    Treated &amp; sent to cashier
+                  </p>
+                </div>
+              </button>
+            );
+          })()}
+
+          {/* Doctor KPI 4: Next Up in Waiting Lounge */}
+          <button
+            type="button"
+            onClick={() => {
+              if (waitingPatients.length > 0) {
+                setFilterTab('waiting');
+              } else {
+                setFilterTab('all');
+              }
+            }}
+            className={`text-left rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+              filterTab === 'waiting'
+                ? 'border-amber-500 ring-2 ring-amber-400/25 bg-amber-50/40'
+                : waitingPatients.length > 0
+                ? 'bg-gradient-to-br from-white to-amber-50/45 border-amber-200/90 hover:border-amber-300'
+                : 'bg-white border-slate-200/90 hover:border-slate-300'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-transform group-hover:scale-105 ${
+                  waitingPatients.length > 0
+                    ? 'bg-amber-100/80 text-amber-800 border-amber-200'
+                    : 'bg-[#F7F8F7] text-[#526058] border-slate-200'
+                }`}
+              >
+                <Clock className="w-5 h-5" />
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                    waitingPatients.length > 0
+                      ? 'bg-amber-100 text-amber-900 border-amber-300'
+                      : 'bg-[#F7F8F7] text-[#526058] border-slate-200'
+                  }`}
+                >
+                  <span>{waitingPatients.length > 0 ? `${waitingPatients.length} Waiting` : 'Clear'}</span>
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-amber-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              </div>
+            </div>
+
+            <div className="mt-4">
+              {waitingPatients.length > 0 ? (
+                <>
+                  <div className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F291A] truncate">
+                    {waitingPatients[0].patientName}
+                  </div>
+                  <p className="text-xs font-bold text-amber-900 mt-1 truncate">
+                    Next Up · {waitingPatients[0].serviceName}
+                  </p>
+                  <p className="text-[11px] text-[#526058] mt-1.5">
+                    {waitingPatients.length} patient{waitingPatients.length === 1 ? '' : 's'} checked in lounge
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+                    0 <span className="text-xs font-bold text-[#526058] font-sans uppercase">In Lounge</span>
+                  </div>
+                  <p className="text-xs font-bold text-[#0F291A] mt-1">
+                    Next Up for Doctor
+                  </p>
+                  <p className="text-[11px] text-[#526058] mt-1.5">
+                    No patients currently waiting
+                  </p>
+                </>
+              )}
+            </div>
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Scheduled Today */}
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:shadow-card transition-all group relative">
@@ -761,6 +990,7 @@ export default function HomePage() {
           </>
         )}
       </div>
+      )}
 
         </>
       )}
