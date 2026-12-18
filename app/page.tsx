@@ -560,38 +560,29 @@ export default function HomePage() {
             const doneCount = completedPatients.length;
             const remainingCount = Math.max(0, totalScheduled - doneCount);
             const progressPct = totalScheduled > 0 ? Math.round((doneCount / totalScheduled) * 100) : 0;
-            const arcCirc = 2 * Math.PI * 38;
-            const arcOffset = arcCirc - (progressPct / 100) * arcCirc;
             return (
               <button
                 type="button"
                 onClick={() => setFilterTab('all')}
-                className={`text-left bg-white rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+                style={{ '--kpi-idx': 0 } as React.CSSProperties}
+                className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
                   filterTab === 'all'
                     ? 'border-[#133622] ring-2 ring-[#133622]/15'
                     : 'border-slate-200/90 hover:border-[#133622]/35'
                 }`}
               >
-                {/* Background Graphic: Radial Schedule Completion Gauge */}
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#133622]" aria-hidden="true" />
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 110 110"
-                  className="absolute -right-3 -bottom-3 w-28 h-28 pointer-events-none opacity-[0.13] group-hover:opacity-[0.19] transition-opacity"
+                  viewBox="0 0 120 72"
+                  className="absolute right-2 bottom-1 w-28 h-16 pointer-events-none opacity-[0.075] group-hover:opacity-[0.13] transition-opacity"
                 >
-                  <circle cx="55" cy="55" r="46" fill="none" stroke="#133622" strokeWidth="1.5" strokeDasharray="3 5" />
-                  <circle cx="55" cy="55" r="38" fill="none" stroke="#CBD5E1" strokeWidth="6" />
-                  <circle
-                    cx="55"
-                    cy="55"
-                    r="38"
-                    fill="none"
-                    stroke="#133622"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    strokeDasharray={arcCirc}
-                    strokeDashoffset={arcOffset}
-                    transform="rotate(-90 55 55)"
-                  />
+                  <rect x="14" y="42" width="10" height="24" rx="3" fill="#133622" />
+                  <rect x="32" y="30" width="10" height="36" rx="3" fill="#133622" />
+                  <rect x="50" y="18" width="10" height="48" rx="3" fill="#133622" />
+                  <rect x="68" y="26" width="10" height="40" rx="3" fill="#133622" />
+                  <rect x="86" y="12" width="10" height="54" rx="3" fill="#16794B" />
+                  <rect x="104" y="34" width="10" height="32" rx="3" fill="#133622" />
                 </svg>
 
                 <div className="relative z-10 flex items-center justify-between">
@@ -639,15 +630,14 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => setFilterTab('in_chair')}
-            className={`text-left bg-white rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+            style={{ '--kpi-idx': 1 } as React.CSSProperties}
+            className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
               filterTab === 'in_chair'
                 ? 'border-[#133622] ring-2 ring-[#133622]/15'
                 : 'border-slate-200/90 hover:border-[#133622]/35'
             }`}
           >
-            {inChairPatients.length > 0 && (
-              <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
-            )}
+            <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
             {/* Background Graphic: Rising Smooth Area Sparkline with Dotted Matrix Fill & Peak Dot */}
             <svg
               aria-hidden="true"
@@ -724,12 +714,14 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setFilterTab('completed')}
-                className={`text-left bg-white rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+                style={{ '--kpi-idx': 2 } as React.CSSProperties}
+                className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
                   filterTab === 'completed'
                     ? 'border-[#133622] ring-2 ring-[#133622]/15'
                     : 'border-slate-200/90 hover:border-[#133622]/35'
                 }`}
               >
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#16794B]" aria-hidden="true" />
                 <div className="flex items-center justify-between">
                   <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#16794B] flex items-center justify-center border border-[#16794B]/15 transition-transform group-hover:scale-105">
                     <CheckCircle2 className="w-5 h-5" />
@@ -779,7 +771,8 @@ export default function HomePage() {
                 setFilterTab('all');
               }
             }}
-            className={`text-left rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+            style={{ '--kpi-idx': 3 } as React.CSSProperties}
+            className={`kpi-card-animate text-left rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
               filterTab === 'waiting'
                 ? 'border-amber-500 ring-2 ring-amber-400/25 bg-amber-50/40'
                 : waitingPatients.length > 0
@@ -787,6 +780,10 @@ export default function HomePage() {
                 : 'bg-white border-slate-200/90 hover:border-slate-300'
             }`}
           >
+            <div
+              className={`absolute inset-x-0 top-0 h-1 ${waitingPatients.length > 0 ? 'bg-amber-400' : 'bg-slate-200'}`}
+              aria-hidden="true"
+            />
             {/* Background Graphic: Waiting Queue Step Sequence */}
             <svg
               aria-hidden="true"
@@ -861,37 +858,29 @@ export default function HomePage() {
             const doneCount = completedPatients.length;
             const remainingCount = Math.max(0, totalScheduled - doneCount);
             const progressPct = totalScheduled > 0 ? Math.round((doneCount / totalScheduled) * 100) : 0;
-            const arcCirc = 2 * Math.PI * 38;
-            const arcOffset = arcCirc - (progressPct / 100) * arcCirc;
             return (
               <button
                 type="button"
                 onClick={() => setFilterTab('all')}
-                className={`text-left bg-white rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+                style={{ '--kpi-idx': 0 } as React.CSSProperties}
+                className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
                   filterTab === 'all'
                     ? 'border-[#133622] ring-2 ring-[#133622]/15'
                     : 'border-slate-200/90 hover:border-[#133622]/35'
                 }`}
               >
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#133622]" aria-hidden="true" />
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 110 110"
-                  className="absolute -right-3 -bottom-3 w-28 h-28 pointer-events-none opacity-[0.13] group-hover:opacity-[0.19] transition-opacity"
+                  viewBox="0 0 120 72"
+                  className="absolute right-2 bottom-1 w-28 h-16 pointer-events-none opacity-[0.075] group-hover:opacity-[0.13] transition-opacity"
                 >
-                  <circle cx="55" cy="55" r="46" fill="none" stroke="#133622" strokeWidth="1.5" strokeDasharray="3 5" />
-                  <circle cx="55" cy="55" r="38" fill="none" stroke="#CBD5E1" strokeWidth="6" />
-                  <circle
-                    cx="55"
-                    cy="55"
-                    r="38"
-                    fill="none"
-                    stroke="#133622"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    strokeDasharray={arcCirc}
-                    strokeDashoffset={arcOffset}
-                    transform="rotate(-90 55 55)"
-                  />
+                  <rect x="14" y="42" width="10" height="24" rx="3" fill="#133622" />
+                  <rect x="32" y="30" width="10" height="36" rx="3" fill="#133622" />
+                  <rect x="50" y="18" width="10" height="48" rx="3" fill="#133622" />
+                  <rect x="68" y="26" width="10" height="40" rx="3" fill="#133622" />
+                  <rect x="86" y="12" width="10" height="54" rx="3" fill="#16794B" />
+                  <rect x="104" y="34" width="10" height="32" rx="3" fill="#133622" />
                 </svg>
 
                 <div className="relative z-10 flex items-center justify-between">
@@ -939,15 +928,14 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => setFilterTab('in_chair')}
-            className={`text-left bg-white rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+            style={{ '--kpi-idx': 1 } as React.CSSProperties}
+            className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
               filterTab === 'in_chair'
                 ? 'border-[#133622] ring-2 ring-[#133622]/15'
                 : 'border-slate-200/90 hover:border-[#133622]/35'
             }`}
           >
-            {inChairPatients.length > 0 && (
-              <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
-            )}
+            <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
             <svg
               aria-hidden="true"
               viewBox="0 0 280 90"
@@ -1022,8 +1010,10 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => router.push('/payments')}
-                className="text-left bg-white rounded-2xl border border-slate-200/90 hover:border-[#133622]/35 p-5 shadow-xs hover:shadow-card transition-all group relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
+                style={{ '--kpi-idx': 2 } as React.CSSProperties}
+                className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/90 hover:border-[#133622]/35 p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
               >
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#16794B]" aria-hidden="true" />
                 <div className="flex items-center justify-between">
                   <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#16794B] flex items-center justify-center border border-[#16794B]/15 transition-transform group-hover:scale-105">
                     <CreditCard className="w-5 h-5" />
@@ -1067,12 +1057,17 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => router.push('/invoices')}
-            className={`text-left rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+            style={{ '--kpi-idx': 3 } as React.CSSProperties}
+            className={`kpi-card-animate text-left rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
               overdueCount > 0
                 ? 'bg-gradient-to-br from-white to-rose-50/40 border-rose-200/90 hover:border-rose-300'
                 : 'bg-white border-slate-200/90 hover:border-[#133622]/35'
             }`}
           >
+            <div
+              className={`absolute inset-x-0 top-0 h-1 ${overdueCount > 0 ? 'bg-rose-500' : 'bg-[#16794B]'}`}
+              aria-hidden="true"
+            />
             <svg
               aria-hidden="true"
               viewBox="0 0 130 100"

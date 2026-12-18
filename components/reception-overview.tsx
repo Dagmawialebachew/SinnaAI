@@ -1,6 +1,6 @@
 import type { Appointment } from '@/lib/types';
 import Link from 'next/link';
-import { useId, type ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 import {
   Armchair,
   ArrowUpRight,
@@ -57,9 +57,6 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
       (a.status === 'confirmed' && new Date(a.endsAt).getTime() < (now?.getTime() ?? 0))
   );
 
-  const arcCirc = 2 * Math.PI * 38;
-  const arcOffset = arcCirc - (progressPct / 100) * arcCirc;
-
   const totalSlots = Math.max(scheduled, 1);
   const segmentCount = Math.min(8, Math.max(4, totalSlots));
   const filledSegments = Math.round((completed / totalSlots) * segmentCount);
@@ -68,34 +65,29 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
     <section aria-label="Reception overview" className="space-y-4">
       {props.children}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Reception KPI 1: Scheduled Appointments (White + Radial Schedule Gauge) */}
+        {/* Reception KPI 1: Scheduled Appointments (Sleek Forest Top Accent + Minimal Slot Bars) */}
         <Link
           href="/schedule"
-          className="text-left bg-white rounded-2xl border border-slate-200/90 hover:border-[#133622]/35 p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
+          style={{ '--kpi-idx': 0 } as CSSProperties}
+          className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/85 hover:border-[#133622]/40 p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
         >
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#133622]" aria-hidden="true" />
+          {/* Minimalist Schedule Slot Bars (no circles) */}
           <svg
             aria-hidden="true"
-            viewBox="0 0 110 110"
-            className="absolute -right-3 -bottom-3 w-28 h-28 pointer-events-none opacity-[0.13] group-hover:opacity-[0.19] transition-opacity"
+            viewBox="0 0 120 72"
+            className="absolute right-2 bottom-1 w-28 h-16 pointer-events-none opacity-[0.075] group-hover:opacity-[0.13] transition-opacity"
           >
-            <circle cx="55" cy="55" r="46" fill="none" stroke="#133622" strokeWidth="1.5" strokeDasharray="3 5" />
-            <circle cx="55" cy="55" r="38" fill="none" stroke="#CBD5E1" strokeWidth="6" />
-            <circle
-              cx="55"
-              cy="55"
-              r="38"
-              fill="none"
-              stroke="#133622"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeDasharray={arcCirc}
-              strokeDashoffset={arcOffset}
-              transform="rotate(-90 55 55)"
-            />
+            <rect x="14" y="42" width="10" height="24" rx="3" fill="#133622" />
+            <rect x="32" y="30" width="10" height="36" rx="3" fill="#133622" />
+            <rect x="50" y="18" width="10" height="48" rx="3" fill="#133622" />
+            <rect x="68" y="26" width="10" height="40" rx="3" fill="#133622" />
+            <rect x="86" y="12" width="10" height="54" rx="3" fill="#16794B" />
+            <rect x="104" y="34" width="10" height="32" rx="3" fill="#133622" />
           </svg>
 
           <div className="relative z-10 flex items-center justify-between">
-            <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
+            <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform duration-200 group-hover:scale-105">
               <Calendar className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div className="flex items-center gap-1.5">
@@ -111,17 +103,17 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
 
           <div className="relative z-10 mt-4">
             <div className="flex items-baseline justify-between gap-2">
-              <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+              <div className="text-[2rem] leading-none font-black font-mono tracking-[-0.04em] text-[#0F291A]">
                 {scheduled}
               </div>
               <span className="text-[11px] font-mono font-bold text-[#16794B]">
                 {progressPct}% done
               </span>
             </div>
-            <p className="text-xs font-bold text-[#0F291A] mt-1">Scheduled Appointments</p>
-            <div className="mt-2.5 h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+            <p className="text-xs font-bold text-[#0F291A] mt-2">Scheduled Appointments</p>
+            <div className="mt-2.5 h-1.5 w-full rounded-full bg-slate-200/90 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#133622] transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-[#133622] to-[#16794B] transition-all duration-500"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -131,14 +123,13 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
           </div>
         </Link>
 
-        {/* Reception KPI 2: Patients Inside Clinic (Rising Dotted-Area Sparkline) */}
+        {/* Reception KPI 2: Patients Inside Clinic (Electric Lime Top Border + Rising Dotted-Area Sparkline) */}
         <Link
           href="/schedule"
-          className="text-left bg-white rounded-2xl border border-slate-200/90 hover:border-[#133622]/35 p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
+          style={{ '--kpi-idx': 1 } as CSSProperties}
+          className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/85 hover:border-[#133622]/40 p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
         >
-          {seated > 0 && (
-            <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
-          )}
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
           <svg
             aria-hidden="true"
             viewBox="0 0 280 90"
@@ -175,7 +166,7 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
           </svg>
 
           <div className="relative z-10 flex items-center justify-between">
-            <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
+            <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform duration-200 group-hover:scale-105">
               <Armchair className="w-5 h-5" />
             </div>
             <div className="flex items-center gap-1.5">
@@ -188,11 +179,11 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
           </div>
 
           <div className="relative z-10 mt-4">
-            <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+            <div className="text-[2rem] leading-none font-black font-mono tracking-[-0.04em] text-[#0F291A]">
               {active}{' '}
               <span className="text-xs font-bold text-[#526058] font-sans uppercase">Active</span>
             </div>
-            <p className="text-xs font-bold text-[#0F291A] mt-1">Patients Inside Clinic</p>
+            <p className="text-xs font-bold text-[#0F291A] mt-2">Patients Inside Clinic</p>
             <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold">
               <span className="px-2 py-0.5 rounded-md bg-[#133622] text-[#B2F12E] font-mono">
                 {seated} In Chair
@@ -204,13 +195,15 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
           </div>
         </Link>
 
-        {/* Reception KPI 3: Completed Today (Segmented Throughput Meter) */}
+        {/* Reception KPI 3: Completed Today (Emerald Top Accent Border + Segmented Meter) */}
         <Link
           href="/payments"
-          className="text-left bg-white rounded-2xl border border-slate-200/90 hover:border-[#133622]/35 p-5 shadow-xs hover:shadow-card transition-all group relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
+          style={{ '--kpi-idx': 2 } as CSSProperties}
+          className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/85 hover:border-[#133622]/40 p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
         >
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#16794B]" aria-hidden="true" />
           <div className="flex items-center justify-between">
-            <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#16794B] flex items-center justify-center border border-[#16794B]/15 transition-transform group-hover:scale-105">
+            <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#16794B] flex items-center justify-center border border-[#16794B]/15 transition-transform duration-200 group-hover:scale-105">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div className="flex items-center gap-1.5">
@@ -223,11 +216,11 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
           </div>
 
           <div className="mt-4">
-            <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+            <div className="text-[2rem] leading-none font-black font-mono tracking-[-0.04em] text-[#0F291A]">
               {completed}{' '}
               <span className="text-xs font-bold text-[#526058] font-sans uppercase">Done</span>
             </div>
-            <p className="text-xs font-bold text-[#0F291A] mt-1">Completed Today</p>
+            <p className="text-xs font-bold text-[#0F291A] mt-2">Completed Today</p>
             <div className="mt-2.5 flex items-center gap-1" aria-hidden="true">
               {Array.from({ length: segmentCount }).map((_, idx) => (
                 <span
@@ -248,15 +241,20 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
           </div>
         </Link>
 
-        {/* Reception KPI 4: Next Up for Doctor (Waiting Queue Sequence Watermark) */}
+        {/* Reception KPI 4: Next Up for Doctor (Amber Top Accent + Queue Sequence) */}
         <Link
           href="/schedule"
-          className={`text-left rounded-2xl border p-5 shadow-xs hover:shadow-card transition-all group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+          style={{ '--kpi-idx': 3 } as CSSProperties}
+          className={`kpi-card-animate text-left rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
             waiting > 0
               ? 'bg-gradient-to-br from-white to-amber-50/45 border-amber-200/90 hover:border-amber-300'
-              : 'bg-white border-slate-200/90 hover:border-slate-300'
+              : 'bg-white border-slate-200/85 hover:border-slate-300'
           }`}
         >
+          <div
+            className={`absolute inset-x-0 top-0 h-1 ${waiting > 0 ? 'bg-amber-400' : 'bg-slate-200'}`}
+            aria-hidden="true"
+          />
           <svg
             aria-hidden="true"
             viewBox="0 0 130 100"
@@ -272,7 +270,7 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
 
           <div className="relative z-10 flex items-center justify-between">
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-transform group-hover:scale-105 ${
+              className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-transform duration-200 group-hover:scale-105 ${
                 waiting > 0
                   ? 'bg-amber-100/80 text-amber-800 border-amber-200'
                   : 'bg-[#F7F8F7] text-[#526058] border-slate-200'
@@ -297,10 +295,10 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
           <div className="relative z-10 mt-4">
             {waiting > 0 ? (
               <>
-                <div className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F291A] truncate">
+                <div className="text-lg sm:text-xl leading-tight font-extrabold tracking-tight text-[#0F291A] truncate">
                   {waitingList[0].patientName}
                 </div>
-                <p className="text-xs font-bold text-amber-900 mt-1 truncate">
+                <p className="text-xs font-bold text-amber-900 mt-2 truncate">
                   Next Up · {waitingList[0].serviceName}
                 </p>
                 <p className="text-[11px] text-[#526058] mt-1.5">
@@ -309,10 +307,10 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
               </>
             ) : (
               <>
-                <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+                <div className="text-[2rem] leading-none font-black font-mono tracking-[-0.04em] text-[#0F291A]">
                   0 <span className="text-xs font-bold text-[#526058] font-sans uppercase">In Lounge</span>
                 </div>
-                <p className="text-xs font-bold text-[#0F291A] mt-1">Next Up for Doctor</p>
+                <p className="text-xs font-bold text-[#0F291A] mt-2">Next Up for Doctor</p>
                 <p className="text-[11px] text-[#526058] mt-1.5">No patients currently waiting</p>
               </>
             )}

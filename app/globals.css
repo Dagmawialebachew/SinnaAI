@@ -3,11 +3,35 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  /* Clinical Sapphire is local to the Reception shell. */
+  [data-staff-theme="sapphire"] {
+    --staff-primary: 26 79 158;
+    --staff-hover: 20 62 125;
+    --staff-card: 16 51 109;
+    --staff-secondary: 29 78 216;
+    --staff-accent: 0 191 255;
+    --staff-accent-hover: 104 217 255;
+    --staff-wash: 239 246 255;
+    --staff-surface: 240 247 255;
+    --staff-canvas: 248 250 252;
+    --staff-950: 10 15 29;
+    --staff-ink: 15 23 42;
+    --staff-800: 30 41 59;
+    --staff-700: 51 65 85;
+    --staff-600: 71 85 105;
+    --staff-500: 100 116 139;
+    --staff-muted: 71 85 105;
+    --chair-ready: #f0f7ff;
+  }
+
+  :root, [data-staff-theme="sapphire"] {
     --clinic-forest: theme('colors.clinic.forest');
     --clinic-lime: theme('colors.clinic.lime');
     --clinic-ink: theme('colors.clinic.ink');
     --clinic-canvas: theme('colors.clinic.canvas');
+    --clinic-secondary: theme('colors.clinic.emerald');
+    --clinic-secondary-wash: theme('colors.clinic.emerald / 10%');
+    --clinic-wash: theme('colors.clinic.wash');
   }
 
   html, body {
@@ -343,6 +367,37 @@ dialog.clinic-modal::backdrop {
   display: none;
 }
 
+/* KPI Command Card Staggered Entrance & Tactile Hover */
+@keyframes kpi-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kpi-card-animate {
+    animation: kpi-enter 440ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--kpi-idx, 0) * 65ms);
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms ease, border-color 200ms ease;
+  }
+
+  .kpi-card-animate:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px -10px rgba(19, 54, 34, 0.14), 0 4px 10px -4px rgba(19, 54, 34, 0.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi-card-animate {
+    transition: border-color 200ms ease;
+  }
+}
+
 /* ========================================================================= */
 /* TOP 0.001% LUXURY CLINICAL GLASSMORPHISM UTILITIES                        */
 /* ========================================================================= */
@@ -453,4 +508,22 @@ dialog.clinic-modal::backdrop {
     margin: 12mm 15mm;
     size: auto;
   }
+}
+
+/* Light text and icons need more contrast than the cyan used for fills. */
+[data-staff-theme="sapphire"] .text-clinic-lime {
+  color: #b9f2ff;
+}
+
+[data-staff-theme="sapphire"] .bg-clinic-lime.text-clinic-forest {
+  color: #081b37;
+}
+
+[data-staff-theme="sapphire"] .dashboard-banner {
+  background-color: #10336d;
+}
+
+[data-staff-theme="sapphire"] ::selection {
+  background-color: #bae6fd;
+  color: #0f172a;
 }
