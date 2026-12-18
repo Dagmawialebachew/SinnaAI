@@ -525,6 +525,13 @@ export function ClinicLandingPage({
   const menuListRef = useRef<HTMLUListElement>(null);
   const langDialogRef = useRef<HTMLDialogElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const collageRef = useRef<HTMLDivElement>(null);
+  const cursorDotRef = useRef<HTMLDivElement>(null);
+  const cursorHaloRef = useRef<HTMLDivElement>(null);
+  const heroToothRef = useRef<HTMLDivElement>(null);
+  const scrollProgressRef = useRef<HTMLDivElement>(null);
+  const [isFinePointer, setIsFinePointer] = useState(false);
 
   const copy = LANDING_I18N[lang] || LANDING_I18N.en;
 
@@ -591,7 +598,24 @@ export function ClinicLandingPage({
     };
   }, [lang]);
 
-  // Subtle GPU-composited GSAP entrance motion, skipped under prefers-reduced-motion
+  // Detect fine pointer vs touch device (for Hero custom tooth cursor safety)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const pointerQuery = window.matchMedia('(pointer: fine)');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPointerState = () => {
+      setIsFinePointer(pointerQuery.matches && !motionQuery.matches);
+    };
+    syncPointerState();
+    pointerQuery.addEventListener('change', syncPointerState);
+    motionQuery.addEventListener('change', syncPointerState);
+    return () => {
+      pointerQuery.removeEventListener('change', syncPointerState);
+      motionQuery.removeEventListener('change', syncPointerState);
+    };
+  }, []);
+
+  // GPU-composited GSAP ScrollTrigger choreography + Hero 3D tilt, skipped under prefers-reduced-motion
   useEffect(() => {
     if (isBookingOpen || !hasChosenLang) return;
     const prefersReduced =
@@ -601,13 +625,37 @@ export function ClinicLandingPage({
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-reveal', {
-        y: 20,
+        y: 22,
         opacity: 0,
         duration: 0.65,
         stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
+
+      gsap.from('.hero-collage-panel', {
+        y: 36,
+        opacity: 0,
+        scale: 0.94,
+        duration: 0.75,
+        stagger: 0.14,
+        delay: 0.15,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      if (scrollProgressRef.current && rootRef.current) {
+        gsap.to(scrollProgressRef.current, {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.25,
+          },
+        });
+      }
 
       gsap.utils.toArray<HTMLElement>('.section-reveal').forEach((el) => {
         gsap.from(el, {
@@ -623,9 +671,236 @@ export function ClinicLandingPage({
           },
         });
       });
+
+      const staggerGroups: Array<{
+        selector: string;
+        from: gsap.TweenVars;
+        start?: string;
+      }> = [
+        {
+          selector: '.about-photo-stagger',
+          from: { x: -28, opacity: 0, scale: 0.96, duration: 0.65, stagger: 0.18, ease: 'power3.out' },
+        },
+        {
+          selector: '.about-bar-fill',
+          from: { scaleX: 0, duration: 0.95, stagger: 0.16, ease: 'power3.out' },
+          start: 'top 88%',
+        },
+        {
+          selector: '.about-stat-stagger',
+          from: { y: 24, opacity: 0, duration: 0.55, stagger: 0.12, ease: 'power3.out' },
+          start: 'top 88%',
+        },
+        {
+          selector: '.clinic-service-card',
+          from: { y: 40, opacity: 0, scale: 0.95, duration: 0.65, stagger: 0.16, ease: 'power3.out' },
+          start: 'top 84%',
+        },
+        {
+          selector: '.doctor-card-stagger',
+          from: { y: 32, opacity: 0, scale: 0.96, duration: 0.6, stagger: 0.15, ease: 'power3.out' },
+          start: 'top 85%',
+        },
+        {
+          selector: '.faq-item-stagger',
+          from: { y: 20, opacity: 0, duration: 0.5, stagger: 0.09, ease: 'power2.out' },
+          start: 'top 86%',
+        },
+      ];
+
+      staggerGroups.forEach(({ selector, from, start }) => {
+        const els = gsap.utils.toArray<HTMLElement>(selector);
+        if (!els.length) return;
+        gsap.from(els, {
+          ...from,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: els[0].parentElement ?? els[0],
+            start: start ?? 'top 85%',
+            once: true,
+          },
+        });
+      });
     }, rootRef);
 
     return () => ctx.revert();
+  }, [isBookingOpen, hasChosenLang]);
+
+  // One-by-one reveal when "View All Services" fee matrix is expanded
+  useEffect(() => {
+    if (!showAllServices || isBookingOpen || !hasChosenLang) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.expanded-service-card', {
+        y: 22,
+        opacity: 0,
+        scale: 0.97,
+        duration: 0.45,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [showAllServices, isBookingOpen, hasChosenLang]);
+
+  // Global Mouse + Touch tracking halo/dot, Hero Tooth Cursor, and 3D Collage tilt
+  useEffect(() => {
+    if (isBookingOpen || !hasChosenLang || typeof window === 'undefined') return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const dotEl = cursorDotRef.current;
+    const haloEl = cursorHaloRef.current;
+    const toothEl = heroToothRef.current;
+    const heroEl = heroRef.current;
+    const collageEl = collageRef.current;
+    if (!dotEl || !haloEl) return;
+
+    gsap.set([dotEl, haloEl], { xPercent: -50, yPercent: -50, opacity: 0 });
+    if (toothEl) {
+      gsap.set(toothEl, { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.6 });
+    }
+
+    const dotX = gsap.quickTo(dotEl, 'x', { duration: 0.12, ease: 'power3.out' });
+    const dotY = gsap.quickTo(dotEl, 'y', { duration: 0.12, ease: 'power3.out' });
+    const haloX = gsap.quickTo(haloEl, 'x', { duration: 0.32, ease: 'power3.out' });
+    const haloY = gsap.quickTo(haloEl, 'y', { duration: 0.32, ease: 'power3.out' });
+    const toothX = toothEl ? gsap.quickTo(toothEl, 'x', { duration: 0.14, ease: 'power3.out' }) : null;
+    const toothY = toothEl ? gsap.quickTo(toothEl, 'y', { duration: 0.14, ease: 'power3.out' }) : null;
+    const toothRot = toothEl ? gsap.quickTo(toothEl, 'rotation', { duration: 0.28, ease: 'power2.out' }) : null;
+    const collageRotX = collageEl ? gsap.quickTo(collageEl, 'rotationX', { duration: 0.45, ease: 'power2.out' }) : null;
+    const collageRotY = collageEl ? gsap.quickTo(collageEl, 'rotationY', { duration: 0.45, ease: 'power2.out' }) : null;
+
+    let lastX = 0;
+    let inHero = false;
+    let touchHideTimer: number | null = null;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    const updateTrackers = (clientX: number, clientY: number, isTouch: boolean) => {
+      dotX(clientX);
+      dotY(clientY);
+      haloX(clientX);
+      haloY(clientY);
+
+      const targetEl = document.elementFromPoint(clientX, clientY) as HTMLElement | null;
+      const isInteractive = Boolean(
+        targetEl?.closest('a, button, summary, .clinic-service-card, .doctor-card-stagger')
+      );
+      const insideHero = Boolean(heroEl && targetEl && heroEl.contains(targetEl));
+
+      if (finePointer && toothEl && toothX && toothY && toothRot) {
+        toothX(clientX);
+        toothY(clientY);
+        const dx = Math.max(-18, Math.min(18, clientX - lastX));
+        toothRot(dx * 0.9);
+        if (insideHero !== inHero) {
+          inHero = insideHero;
+          gsap.to(toothEl, {
+            opacity: insideHero ? 1 : 0,
+            scale: insideHero ? (isInteractive ? 1.15 : 1) : 0.6,
+            duration: 0.2,
+            ease: 'power2.out',
+          });
+          gsap.to(dotEl, {
+            opacity: insideHero ? 0 : 1,
+            duration: 0.18,
+          });
+        } else if (insideHero) {
+          gsap.to(toothEl, { scale: isInteractive ? 1.15 : 1, duration: 0.18 });
+        }
+      } else {
+        gsap.to(dotEl, { opacity: 1, duration: 0.18 });
+      }
+
+      gsap.to(haloEl, {
+        opacity: 1,
+        scale: isTouch ? 1.35 : isInteractive ? 1.55 : 1,
+        duration: 0.22,
+        ease: 'power2.out',
+      });
+
+      if (heroEl && collageEl && collageRotX && collageRotY && (insideHero || isTouch)) {
+        const rect = heroEl.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const normX = (clientX - rect.left) / rect.width - 0.5;
+          const normY = (clientY - rect.top) / rect.height - 0.5;
+          collageRotY(normX * 8);
+          collageRotX(-normY * 6);
+        }
+      } else if (collageRotX && collageRotY && !insideHero) {
+        collageRotX(0);
+        collageRotY(0);
+      }
+
+      lastX = clientX;
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      updateTrackers(e.clientX, e.clientY, false);
+    };
+
+    const onMouseDown = () => {
+      gsap.to(haloEl, { scale: 0.82, duration: 0.12 });
+      if (toothEl && inHero) gsap.to(toothEl, { scale: 0.85, duration: 0.12 });
+    };
+
+    const onMouseUp = () => {
+      gsap.to(haloEl, { scale: 1, duration: 0.2 });
+      if (toothEl && inHero) gsap.to(toothEl, { scale: 1, duration: 0.2 });
+    };
+
+    const onMouseLeaveWindow = () => {
+      inHero = false;
+      gsap.to([dotEl, haloEl], { opacity: 0, duration: 0.25 });
+      if (toothEl) gsap.to(toothEl, { opacity: 0, scale: 0.6, duration: 0.2 });
+      if (collageRotX && collageRotY) {
+        collageRotX(0);
+        collageRotY(0);
+      }
+    };
+
+    const onTouch = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      if (touchHideTimer) window.clearTimeout(touchHideTimer);
+      updateTrackers(touch.clientX, touch.clientY, true);
+    };
+
+    const onTouchEnd = () => {
+      if (touchHideTimer) window.clearTimeout(touchHideTimer);
+      touchHideTimer = window.setTimeout(() => {
+        gsap.to([dotEl, haloEl], { opacity: 0, scale: 0.7, duration: 0.35 });
+        if (collageRotX && collageRotY) {
+          collageRotX(0);
+          collageRotY(0);
+        }
+      }, 650);
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('mousedown', onMouseDown, { passive: true });
+    window.addEventListener('mouseup', onMouseUp, { passive: true });
+    document.addEventListener('mouseleave', onMouseLeaveWindow);
+    window.addEventListener('touchstart', onTouch, { passive: true });
+    window.addEventListener('touchmove', onTouch, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+
+    return () => {
+      if (touchHideTimer) window.clearTimeout(touchHideTimer);
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mousedown', onMouseDown);
+      window.removeEventListener('mouseup', onMouseUp);
+      document.removeEventListener('mouseleave', onMouseLeaveWindow);
+      window.removeEventListener('touchstart', onTouch);
+      window.removeEventListener('touchmove', onTouch);
+      window.removeEventListener('touchend', onTouchEnd);
+    };
   }, [isBookingOpen, hasChosenLang]);
 
   // Interactive Before/After comparison drag
@@ -710,6 +985,47 @@ export function ClinicLandingPage({
       ref={rootRef}
       className="min-h-dvh bg-[#F7F8F7] text-[#0F291A] font-sans selection:bg-[#B2F12E] selection:text-[#133622] pb-20 md:pb-0"
     >
+      {/* Interactive Cursor & Touch Tracking Overlay (Desktop Mouse + Mobile Touch + Hero SVG Tooth) */}
+      <div
+        className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
+        aria-hidden="true"
+      >
+        <div
+          ref={cursorHaloRef}
+          className="fixed top-0 left-0 w-9 h-9 rounded-full border border-[#B2F12E]/85 bg-[#B2F12E]/20 shadow-[0_0_20px_rgba(178,241,46,0.45)] will-change-transform"
+        />
+        <div
+          ref={cursorDotRef}
+          className="fixed top-0 left-0 w-2.5 h-2.5 rounded-full bg-[#133622] ring-2 ring-[#B2F12E] will-change-transform"
+        />
+        <div
+          ref={heroToothRef}
+          className="fixed top-0 left-0 w-10 h-10 will-change-transform drop-shadow-[0_6px_14px_rgba(19,54,34,0.28)]"
+        >
+          <svg
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-full"
+          >
+            <path
+              d="M12.5 8.5C9.4 8.5 7 11.1 7 14.7C7 19.2 9.2 22.7 10.6 26.8C11.6 29.8 12.1 33 14.3 33C16.2 33 16.9 28.9 20 28.9C23.1 28.9 23.8 33 25.7 33C27.9 33 28.4 29.8 29.4 26.8C30.8 22.7 33 19.2 33 14.7C33 11.1 30.6 8.5 27.5 8.5C24.9 8.5 22.6 10.2 20 10.2C17.4 10.2 15.1 8.5 12.5 8.5Z"
+              fill="#FFFFFF"
+              stroke="#133622"
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M13.5 13.5C15.2 12.4 17.5 13.4 20 13.4"
+              stroke="#B2F12E"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <circle cx="30" cy="9" r="3" fill="#B2F12E" stroke="#133622" strokeWidth="1.4" />
+          </svg>
+        </div>
+      </div>
+
       <SmsToast />
 
       {/* Native <dialog> Language Gate (Modal, Top Layer, Esc dismissible -> defaults to EN) */}
@@ -987,10 +1303,21 @@ export function ClinicLandingPage({
             </button>
           </nav>
         </div>
+        <div
+          ref={scrollProgressRef}
+          className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#133622] via-[#B2F12E] to-[#133622] origin-left scale-x-0 pointer-events-none"
+          aria-hidden="true"
+        />
       </header>
 
       {/* 3. HERO SECTION (#F7F8F7 with Micro-Dot Clinical Clusters & 3-Panel Staggered Photo Collage) */}
-      <section id="hero" className="relative bg-[#F7F8F7] pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-clip">
+      <section
+        id="hero"
+        ref={heroRef}
+        className={`relative bg-[#F7F8F7] pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-clip ${
+          isFinePointer ? 'cursor-none [&_a]:cursor-none [&_button]:cursor-none' : ''
+        }`}
+      >
         {/* Subtle decorative dot clusters matching the reference */}
         <div
           className="clinic-dot-grid absolute top-6 left-1/2 -translate-x-1/2 w-56 h-24 opacity-60 pointer-events-none"
@@ -1058,15 +1385,15 @@ export function ClinicLandingPage({
             </div>
 
             {/* Right 3-Panel Staggered Capsule Photo Collage */}
-            <div className="hero-reveal lg:col-span-6 relative">
-              <div className="relative max-w-lg mx-auto">
+            <div className="hero-reveal lg:col-span-6 relative [perspective:1100px]">
+              <div ref={collageRef} className="relative max-w-lg mx-auto will-change-transform">
                 {/* Lime corner sparkle */}
                 <SparkleAccent className="w-8 h-8 text-[#B2F12E] absolute -bottom-3 -right-2 z-20 drop-shadow-sm" />
 
                 <div className="grid grid-cols-12 gap-3.5 items-center">
                   {/* Left Panel (offset lower) */}
                   <div className="col-span-6 pt-10 space-y-3.5">
-                    <div className="relative aspect-[4/4.3] rounded-[28px] overflow-clip bg-white p-1.5 shadow-xl ring-1 ring-slate-200/80">
+                    <div className="hero-collage-panel relative aspect-[4/4.3] rounded-[28px] overflow-clip bg-white p-1.5 shadow-xl ring-1 ring-slate-200/80">
                       <img
                         src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&auto=format&fit=crop&q=80"
                         alt={`${clinic.name} surgical dental suite`}
@@ -1084,7 +1411,7 @@ export function ClinicLandingPage({
 
                   {/* Right Stacked Two Panels */}
                   <div className="col-span-6 space-y-3.5">
-                    <div className="relative aspect-[4/4.4] rounded-[28px] overflow-clip bg-white p-1.5 shadow-xl ring-1 ring-slate-200/80">
+                    <div className="hero-collage-panel relative aspect-[4/4.4] rounded-[28px] overflow-clip bg-white p-1.5 shadow-xl ring-1 ring-slate-200/80">
                       <img
                         src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&auto=format&fit=crop&q=80"
                         alt="Specialist dental consultation"
@@ -1094,7 +1421,7 @@ export function ClinicLandingPage({
                         className="w-full h-full object-cover rounded-[22px]"
                       />
                     </div>
-                    <div className="relative aspect-[16/10.5] rounded-[26px] overflow-clip bg-white p-1.5 shadow-lg ring-1 ring-slate-200/80">
+                    <div className="hero-collage-panel relative aspect-[16/10.5] rounded-[26px] overflow-clip bg-white p-1.5 shadow-lg ring-1 ring-slate-200/80">
                       <img
                         src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&auto=format&fit=crop&q=80"
                         alt="Modern restorative dental care"
@@ -1171,7 +1498,7 @@ export function ClinicLandingPage({
             {/* Left Dual Stacked Landscape Collage + Circular Certification Seal */}
             <div className="lg:col-span-6 relative">
               <div className="space-y-4">
-                <div className="w-11/12 aspect-[16/9] rounded-[24px] overflow-clip bg-slate-100 shadow-lg ring-1 ring-slate-200">
+                <div className="about-photo-stagger w-11/12 aspect-[16/9] rounded-[24px] overflow-clip bg-slate-100 shadow-lg ring-1 ring-slate-200">
                   <img
                     src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=900&auto=format&fit=crop&q=80"
                     alt="Clinical specialists collaborating"
@@ -1181,7 +1508,7 @@ export function ClinicLandingPage({
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="w-11/12 ml-auto aspect-[16/9] rounded-[24px] overflow-clip bg-slate-100 shadow-lg ring-1 ring-slate-200">
+                <div className="about-photo-stagger w-11/12 ml-auto aspect-[16/9] rounded-[24px] overflow-clip bg-slate-100 shadow-lg ring-1 ring-slate-200">
                   <img
                     src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=900&auto=format&fit=crop&q=80"
                     alt="Digital dental diagnostic examination"
@@ -1211,7 +1538,7 @@ export function ClinicLandingPage({
                     </div>
                     <div className="relative h-2 w-full rounded-full bg-[#E5EAE7]">
                       <div
-                        className="h-full rounded-full bg-[#133622] relative"
+                        className="about-bar-fill origin-left h-full rounded-full bg-[#133622] relative"
                         style={{ width: `${bar.pct}%` }}
                       >
                         <span
@@ -1245,7 +1572,7 @@ export function ClinicLandingPage({
             {copy.stats.map((stat, idx) => (
               <div
                 key={stat.label}
-                className="relative flex items-center justify-between pr-4 py-2"
+                className="about-stat-stagger relative flex items-center justify-between pr-4 py-2"
               >
                 <div>
                   <p className="text-3xl sm:text-4xl font-extrabold tracking-tight font-mono text-[#0F291A]">
@@ -1388,7 +1715,7 @@ export function ClinicLandingPage({
               {clinic.services.map((srv) => (
                 <div
                   key={srv.id}
-                  className="rounded-2xl bg-[#1A442D] border border-white/10 p-5 flex flex-col justify-between gap-3 hover:border-[#B2F12E]/50 transition-colors"
+                  className="expanded-service-card rounded-2xl bg-[#1A442D] border border-white/10 p-5 flex flex-col justify-between gap-3 hover:border-[#B2F12E]/50 transition-colors"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -1450,7 +1777,7 @@ export function ClinicLandingPage({
               {clinic.doctors.map((doc) => (
                 <article
                   key={doc.id}
-                  className="rounded-[24px] bg-white border border-slate-200/90 p-6 shadow-sm flex flex-col sm:flex-row md:flex-col xl:flex-row items-start sm:items-center md:items-start xl:items-center justify-between gap-5"
+                  className="doctor-card-stagger rounded-[24px] bg-white border border-slate-200/90 p-6 shadow-sm flex flex-col sm:flex-row md:flex-col xl:flex-row items-start sm:items-center md:items-start xl:items-center justify-between gap-5"
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-14 h-14 rounded-2xl bg-[#133622] text-[#B2F12E] font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm">
@@ -1634,7 +1961,7 @@ export function ClinicLandingPage({
             {copy.faqs.map((faq) => (
               <details
                 key={faq.q}
-                className="group rounded-2xl border border-slate-200/90 bg-[#F7F8F7] open:bg-white open:border-[#133622]/30 open:shadow-sm transition-colors"
+                className="faq-item-stagger group rounded-2xl border border-slate-200/90 bg-[#F7F8F7] open:bg-white open:border-[#133622]/30 open:shadow-sm transition-colors"
               >
                 <summary className="px-5 py-4 text-sm sm:text-base font-bold text-[#0F291A] select-none focus-visible:outline-2 focus-visible:outline-[#133622] rounded-2xl">
                   <span>{faq.q}</span>
