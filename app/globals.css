@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  /* Clinical Sapphire is local to the Reception shell. */
+  /* Clinical Sapphire stays inside the staff shell and sign-in page. */
   [data-staff-theme="sapphire"] {
     --staff-primary: 26 79 158;
     --staff-hover: 20 62 125;
@@ -40,6 +40,7 @@
     --clinic-secondary: theme('colors.clinic.emerald');
     --clinic-secondary-wash: theme('colors.clinic.emerald / 10%');
     --clinic-wash: theme('colors.clinic.wash');
+    --clinic-muted: theme('colors.clinic.muted');
   }
 
   html, body {
@@ -396,7 +397,7 @@ dialog.clinic-modal::backdrop {
 
   .kpi-card-animate:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px -10px rgba(19, 54, 34, 0.14), 0 4px 10px -4px rgba(19, 54, 34, 0.06);
+    box-shadow: 0 14px 30px -10px rgb(var(--staff-primary) / 0.14), 0 4px 10px -4px rgb(var(--staff-primary) / 0.06);
   }
 }
 

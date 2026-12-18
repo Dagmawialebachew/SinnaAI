@@ -389,7 +389,7 @@ export default function HomePage() {
             service: 'Crown Fitting & Occlusal Exam',
             chair: 'Chair 1',
             status: 'Confirmed',
-            statusClass: 'bg-emerald-50 text-clinic-emerald border-emerald-200',
+            statusClass: 'bg-clinic-wash text-clinic-emerald border-trim-200',
             phone: '+251 91 144 5566',
           },
           {
@@ -413,7 +413,7 @@ export default function HomePage() {
             service: 'Periodontal Scaling & Root Planing',
             chair: 'Chair 1',
             status: 'Confirmed',
-            statusClass: 'bg-emerald-50 text-clinic-emerald border-emerald-200',
+            statusClass: 'bg-clinic-wash text-clinic-emerald border-trim-200',
             phone: '+251 92 333 4455',
           },
         ],
@@ -432,7 +432,7 @@ export default function HomePage() {
             service: 'Hygiene Post-Op Prophylaxis',
             chair: 'Chair 1',
             status: 'Confirmed',
-            statusClass: 'bg-emerald-50 text-clinic-emerald border-emerald-200',
+            statusClass: 'bg-clinic-wash text-clinic-emerald border-trim-200',
             phone: '+251 91 122 3344',
           },
           {
@@ -444,7 +444,7 @@ export default function HomePage() {
             service: 'Endodontic Obturation #21',
             chair: 'Chair 1',
             status: 'Confirmed',
-            statusClass: 'bg-emerald-50 text-clinic-emerald border-emerald-200',
+            statusClass: 'bg-clinic-wash text-clinic-emerald border-trim-200',
             phone: '+251 91 888 2233',
           },
           {
@@ -487,7 +487,7 @@ export default function HomePage() {
             service: 'Full-Mouth Ultrasonic Scaling',
             chair: 'Chair 1',
             status: 'Confirmed',
-            statusClass: 'bg-emerald-50 text-clinic-emerald border-emerald-200',
+            statusClass: 'bg-clinic-wash text-clinic-emerald border-trim-200',
             phone: '+251 91 222 9900',
           },
           {
@@ -499,7 +499,7 @@ export default function HomePage() {
             service: 'Anterior Aesthetic Diagnostic Exam',
             chair: 'Chair 1',
             status: 'Confirmed',
-            statusClass: 'bg-emerald-50 text-clinic-emerald border-emerald-200',
+            statusClass: 'bg-clinic-wash text-clinic-emerald border-trim-200',
             phone: '+251 94 333 8811',
           },
         ],
@@ -565,60 +565,60 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setFilterTab('all')}
                 style={{ '--kpi-idx': 0 } as React.CSSProperties}
-                className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+                className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest ${
                   filterTab === 'all'
-                    ? 'border-[#133622] ring-2 ring-[#133622]/15'
-                    : 'border-slate-200/90 hover:border-[#133622]/35'
+                    ? 'border-clinic-forest ring-2 ring-clinic-forest/15'
+                    : 'border-slate-200/90 hover:border-clinic-forest/35'
                 }`}
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#133622]" aria-hidden="true" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-clinic-forest" aria-hidden="true" />
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 120 72"
                   className="absolute right-2 bottom-1 w-28 h-16 pointer-events-none opacity-[0.075] group-hover:opacity-[0.13] transition-opacity"
                 >
-                  <rect x="14" y="42" width="10" height="24" rx="3" fill="#133622" />
-                  <rect x="32" y="30" width="10" height="36" rx="3" fill="#133622" />
-                  <rect x="50" y="18" width="10" height="48" rx="3" fill="#133622" />
-                  <rect x="68" y="26" width="10" height="40" rx="3" fill="#133622" />
-                  <rect x="86" y="12" width="10" height="54" rx="3" fill="#16794B" />
-                  <rect x="104" y="34" width="10" height="32" rx="3" fill="#133622" />
+                  <rect x="14" y="42" width="10" height="24" rx="3" fill="var(--clinic-forest)" />
+                  <rect x="32" y="30" width="10" height="36" rx="3" fill="var(--clinic-forest)" />
+                  <rect x="50" y="18" width="10" height="48" rx="3" fill="var(--clinic-forest)" />
+                  <rect x="68" y="26" width="10" height="40" rx="3" fill="var(--clinic-forest)" />
+                  <rect x="86" y="12" width="10" height="54" rx="3" fill="var(--clinic-secondary)" />
+                  <rect x="104" y="34" width="10" height="32" rx="3" fill="var(--clinic-forest)" />
                 </svg>
 
                 <div className="relative z-10 flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
+                  <div className="w-10 h-10 rounded-xl bg-clinic-wash text-clinic-forest flex items-center justify-center border border-clinic-forest/10 transition-transform group-hover:scale-105">
                     <Calendar className="w-5 h-5 stroke-[2.2]" />
                   </div>
                   <div className="flex items-center gap-1.5">
                     {onlinePatients.length > 0 && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFFCD4] text-[#133622] border border-[#133622]/15">
-                        <Globe className="w-2.5 h-2.5 text-[#16794B]" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-clinic-wash text-clinic-forest border border-clinic-forest/15">
+                        <Globe className="w-2.5 h-2.5 text-clinic-emerald" />
                         <span>+{onlinePatients.length} Online</span>
                       </span>
                     )}
-                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#133622] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-clinic-forest group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
                 </div>
 
                 <div className="relative z-10 mt-4">
                   <div className="flex items-baseline justify-between gap-2">
-                    <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+                    <div className="text-3xl font-black font-mono tracking-tight text-clinic-ink">
                       {totalScheduled}
                     </div>
-                    <span className="text-[11px] font-mono font-bold text-[#16794B]">
+                    <span className="text-[11px] font-mono font-bold text-clinic-emerald">
                       {progressPct}% done
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-[#0F291A] mt-1">
+                  <p className="text-xs font-bold text-clinic-ink mt-1">
                     Scheduled Appointments
                   </p>
                   <div className="mt-2.5 h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#133622] transition-all duration-500"
+                      className="h-full rounded-full bg-clinic-forest transition-all duration-500"
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-[#526058] mt-1.5">
+                  <p className="text-[11px] text-clinic-muted mt-1.5">
                     {doneCount} completed · {remainingCount} remaining
                   </p>
                 </div>
@@ -631,13 +631,13 @@ export default function HomePage() {
             type="button"
             onClick={() => setFilterTab('in_chair')}
             style={{ '--kpi-idx': 1 } as React.CSSProperties}
-            className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+            className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest ${
               filterTab === 'in_chair'
-                ? 'border-[#133622] ring-2 ring-[#133622]/15'
-                : 'border-slate-200/90 hover:border-[#133622]/35'
+                ? 'border-clinic-forest ring-2 ring-clinic-forest/15'
+                : 'border-slate-200/90 hover:border-clinic-forest/35'
             }`}
           >
-            <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
+            <div className="absolute inset-x-0 top-0 h-1 bg-clinic-lime" aria-hidden="true" />
             {/* Background Graphic: Rising Smooth Area Sparkline with Dotted Matrix Fill & Peak Dot */}
             <svg
               aria-hidden="true"
@@ -647,11 +647,11 @@ export default function HomePage() {
             >
               <defs>
                 <linearGradient id="kpi-flow-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#16794B" stopOpacity="0.18" />
-                  <stop offset="100%" stopColor="#B2F12E" stopOpacity="0.03" />
+                  <stop offset="0%" stopColor="var(--clinic-secondary)" stopOpacity="0.18" />
+                  <stop offset="100%" stopColor="var(--clinic-lime)" stopOpacity="0.03" />
                 </linearGradient>
                 <pattern id="kpi-flow-dots" width="8" height="8" patternUnits="userSpaceOnUse">
-                  <circle cx="2.5" cy="2.5" r="1.15" fill="#16794B" fillOpacity="0.22" />
+                  <circle cx="2.5" cy="2.5" r="1.15" fill="var(--clinic-secondary)" fillOpacity="0.22" />
                 </pattern>
               </defs>
               <path
@@ -665,40 +665,40 @@ export default function HomePage() {
               <path
                 d="M0 86 C 85 84, 145 72, 198 46 C 232 30, 254 24, 270 24"
                 fill="none"
-                stroke="#16794B"
+                stroke="var(--clinic-secondary)"
                 strokeOpacity="0.65"
                 strokeWidth="2.2"
                 strokeLinecap="round"
               />
               <circle cx="270" cy="24" r="5.5" fill="#FFFFFF" />
-              <circle cx="270" cy="24" r="3.6" fill="#16794B" />
+              <circle cx="270" cy="24" r="3.6" fill="var(--clinic-secondary)" />
             </svg>
             <div className="relative z-10 flex items-center justify-between">
-              <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
+              <div className="w-10 h-10 rounded-xl bg-clinic-wash text-clinic-forest flex items-center justify-center border border-clinic-forest/10 transition-transform group-hover:scale-105">
                 <Armchair className="w-5 h-5" />
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F7F8F7] text-[#16794B] border border-[#16794B]/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#16794B] animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-clinic-canvas text-clinic-emerald border border-clinic-emerald/20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-clinic-emerald animate-pulse" />
                   <span>Live Flow</span>
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#133622] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-clinic-forest group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
             </div>
 
             <div className="relative z-10 mt-4">
-              <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+              <div className="text-3xl font-black font-mono tracking-tight text-clinic-ink">
                 {inClinicNowCount}{' '}
-                <span className="text-xs font-bold text-[#526058] font-sans uppercase">Active</span>
+                <span className="text-xs font-bold text-clinic-muted font-sans uppercase">Active</span>
               </div>
-              <p className="text-xs font-bold text-[#0F291A] mt-1">
+              <p className="text-xs font-bold text-clinic-ink mt-1">
                 Patients Inside Clinic
               </p>
               <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold">
-                <span className="px-2 py-0.5 rounded-md bg-[#133622] text-[#B2F12E] font-mono">
+                <span className="px-2 py-0.5 rounded-md bg-clinic-forest text-clinic-lime font-mono">
                   {inChairPatients.length} In Chair
                 </span>
-                <span className="px-2 py-0.5 rounded-md bg-[#F7F8F7] text-[#526058] border border-slate-200 font-mono">
+                <span className="px-2 py-0.5 rounded-md bg-clinic-canvas text-clinic-muted border border-slate-200 font-mono">
                   {waitingPatients.length} Lounge
                 </span>
               </div>
@@ -715,32 +715,32 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setFilterTab('completed')}
                 style={{ '--kpi-idx': 2 } as React.CSSProperties}
-                className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+                className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest ${
                   filterTab === 'completed'
-                    ? 'border-[#133622] ring-2 ring-[#133622]/15'
-                    : 'border-slate-200/90 hover:border-[#133622]/35'
+                    ? 'border-clinic-forest ring-2 ring-clinic-forest/15'
+                    : 'border-slate-200/90 hover:border-clinic-forest/35'
                 }`}
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#16794B]" aria-hidden="true" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-clinic-emerald" aria-hidden="true" />
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#16794B] flex items-center justify-center border border-[#16794B]/15 transition-transform group-hover:scale-105">
+                  <div className="w-10 h-10 rounded-xl bg-clinic-wash text-clinic-emerald flex items-center justify-center border border-clinic-emerald/15 transition-transform group-hover:scale-105">
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFFCD4] text-[#133622] border border-[#133622]/15">
-                      <ShieldCheck className="w-3 h-3 text-[#16794B]" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-clinic-wash text-clinic-forest border border-clinic-forest/15">
+                      <ShieldCheck className="w-3 h-3 text-clinic-emerald" />
                       <span>On Schedule</span>
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#133622] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-clinic-forest group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
                 </div>
 
                 <div className="mt-4">
-                  <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+                  <div className="text-3xl font-black font-mono tracking-tight text-clinic-ink">
                     {completedPatients.length}{' '}
-                    <span className="text-xs font-bold text-[#526058] font-sans uppercase">Done</span>
+                    <span className="text-xs font-bold text-clinic-muted font-sans uppercase">Done</span>
                   </div>
-                  <p className="text-xs font-bold text-[#0F291A] mt-1">
+                  <p className="text-xs font-bold text-clinic-ink mt-1">
                     Completed Today
                   </p>
                   <div className="mt-2.5 flex items-center gap-1" aria-hidden="true">
@@ -748,12 +748,12 @@ export default function HomePage() {
                       <span
                         key={idx}
                         className={`h-1.5 flex-1 rounded-full transition-colors ${
-                          idx < filledSegments ? 'bg-[#133622]' : 'bg-slate-200'
+                          idx < filledSegments ? 'bg-clinic-forest' : 'bg-slate-200'
                         }`}
                       />
                     ))}
                   </div>
-                  <p className="text-[11px] text-[#526058] mt-1.5">
+                  <p className="text-[11px] text-clinic-muted mt-1.5">
                     Treated &amp; sent to cashier
                   </p>
                 </div>
@@ -772,7 +772,7 @@ export default function HomePage() {
               }
             }}
             style={{ '--kpi-idx': 3 } as React.CSSProperties}
-            className={`kpi-card-animate text-left rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+            className={`kpi-card-animate text-left rounded-2xl border p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest ${
               filterTab === 'waiting'
                 ? 'border-amber-500 ring-2 ring-amber-400/25 bg-amber-50/40'
                 : waitingPatients.length > 0
@@ -802,7 +802,7 @@ export default function HomePage() {
                 className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-transform group-hover:scale-105 ${
                   waitingPatients.length > 0
                     ? 'bg-amber-100/80 text-amber-800 border-amber-200'
-                    : 'bg-[#F7F8F7] text-[#526058] border-slate-200'
+                    : 'bg-clinic-canvas text-clinic-muted border-slate-200'
                 }`}
               >
                 <Clock className="w-5 h-5" />
@@ -812,7 +812,7 @@ export default function HomePage() {
                   className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                     waitingPatients.length > 0
                       ? 'bg-amber-100 text-amber-900 border-amber-300'
-                      : 'bg-[#F7F8F7] text-[#526058] border-slate-200'
+                      : 'bg-clinic-canvas text-clinic-muted border-slate-200'
                   }`}
                 >
                   <span>{waitingPatients.length > 0 ? `${waitingPatients.length} Waiting` : 'Clear'}</span>
@@ -824,25 +824,25 @@ export default function HomePage() {
             <div className="relative z-10 mt-4">
               {waitingPatients.length > 0 ? (
                 <>
-                  <div className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F291A] truncate">
+                  <div className="text-lg sm:text-xl font-extrabold tracking-tight text-clinic-ink truncate">
                     {waitingPatients[0].patientName}
                   </div>
                   <p className="text-xs font-bold text-amber-900 mt-1 truncate">
                     Next Up · {waitingPatients[0].serviceName}
                   </p>
-                  <p className="text-[11px] text-[#526058] mt-1.5">
+                  <p className="text-[11px] text-clinic-muted mt-1.5">
                     {waitingPatients.length} patient{waitingPatients.length === 1 ? '' : 's'} checked in lounge
                   </p>
                 </>
               ) : (
                 <>
-                  <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
-                    0 <span className="text-xs font-bold text-[#526058] font-sans uppercase">In Lounge</span>
+                  <div className="text-3xl font-black font-mono tracking-tight text-clinic-ink">
+                    0 <span className="text-xs font-bold text-clinic-muted font-sans uppercase">In Lounge</span>
                   </div>
-                  <p className="text-xs font-bold text-[#0F291A] mt-1">
+                  <p className="text-xs font-bold text-clinic-ink mt-1">
                     Next Up for Doctor
                   </p>
-                  <p className="text-[11px] text-[#526058] mt-1.5">
+                  <p className="text-[11px] text-clinic-muted mt-1.5">
                     No patients currently waiting
                   </p>
                 </>
@@ -863,60 +863,60 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setFilterTab('all')}
                 style={{ '--kpi-idx': 0 } as React.CSSProperties}
-                className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+                className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest ${
                   filterTab === 'all'
-                    ? 'border-[#133622] ring-2 ring-[#133622]/15'
-                    : 'border-slate-200/90 hover:border-[#133622]/35'
+                    ? 'border-clinic-forest ring-2 ring-clinic-forest/15'
+                    : 'border-slate-200/90 hover:border-clinic-forest/35'
                 }`}
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#133622]" aria-hidden="true" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-clinic-forest" aria-hidden="true" />
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 120 72"
                   className="absolute right-2 bottom-1 w-28 h-16 pointer-events-none opacity-[0.075] group-hover:opacity-[0.13] transition-opacity"
                 >
-                  <rect x="14" y="42" width="10" height="24" rx="3" fill="#133622" />
-                  <rect x="32" y="30" width="10" height="36" rx="3" fill="#133622" />
-                  <rect x="50" y="18" width="10" height="48" rx="3" fill="#133622" />
-                  <rect x="68" y="26" width="10" height="40" rx="3" fill="#133622" />
-                  <rect x="86" y="12" width="10" height="54" rx="3" fill="#16794B" />
-                  <rect x="104" y="34" width="10" height="32" rx="3" fill="#133622" />
+                  <rect x="14" y="42" width="10" height="24" rx="3" fill="var(--clinic-forest)" />
+                  <rect x="32" y="30" width="10" height="36" rx="3" fill="var(--clinic-forest)" />
+                  <rect x="50" y="18" width="10" height="48" rx="3" fill="var(--clinic-forest)" />
+                  <rect x="68" y="26" width="10" height="40" rx="3" fill="var(--clinic-forest)" />
+                  <rect x="86" y="12" width="10" height="54" rx="3" fill="var(--clinic-secondary)" />
+                  <rect x="104" y="34" width="10" height="32" rx="3" fill="var(--clinic-forest)" />
                 </svg>
 
                 <div className="relative z-10 flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
+                  <div className="w-10 h-10 rounded-xl bg-clinic-wash text-clinic-forest flex items-center justify-center border border-clinic-forest/10 transition-transform group-hover:scale-105">
                     <Calendar className="w-5 h-5 stroke-[2.2]" />
                   </div>
                   <div className="flex items-center gap-1.5">
                     {onlinePatients.length > 0 && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFFCD4] text-[#133622] border border-[#133622]/15">
-                        <Globe className="w-2.5 h-2.5 text-[#16794B]" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-clinic-wash text-clinic-forest border border-clinic-forest/15">
+                        <Globe className="w-2.5 h-2.5 text-clinic-emerald" />
                         <span>+{onlinePatients.length} Online</span>
                       </span>
                     )}
-                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#133622] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-clinic-forest group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
                 </div>
 
                 <div className="relative z-10 mt-4">
                   <div className="flex items-baseline justify-between gap-2">
-                    <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+                    <div className="text-3xl font-black font-mono tracking-tight text-clinic-ink">
                       {totalScheduled}
                     </div>
-                    <span className="text-[11px] font-mono font-bold text-[#16794B]">
+                    <span className="text-[11px] font-mono font-bold text-clinic-emerald">
                       {progressPct}% done
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-[#0F291A] mt-1">
+                  <p className="text-xs font-bold text-clinic-ink mt-1">
                     Scheduled Appointments
                   </p>
                   <div className="mt-2.5 h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#133622] transition-all duration-500"
+                      className="h-full rounded-full bg-clinic-forest transition-all duration-500"
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-[#526058] mt-1.5">
+                  <p className="text-[11px] text-clinic-muted mt-1.5">
                     {doneCount} completed · {remainingCount} remaining
                   </p>
                 </div>
@@ -929,13 +929,13 @@ export default function HomePage() {
             type="button"
             onClick={() => setFilterTab('in_chair')}
             style={{ '--kpi-idx': 1 } as React.CSSProperties}
-            className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+            className={`kpi-card-animate text-left bg-white rounded-2xl border p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest ${
               filterTab === 'in_chair'
-                ? 'border-[#133622] ring-2 ring-[#133622]/15'
-                : 'border-slate-200/90 hover:border-[#133622]/35'
+                ? 'border-clinic-forest ring-2 ring-clinic-forest/15'
+                : 'border-slate-200/90 hover:border-clinic-forest/35'
             }`}
           >
-            <div className="absolute inset-x-0 top-0 h-1 bg-[#B2F12E]" aria-hidden="true" />
+            <div className="absolute inset-x-0 top-0 h-1 bg-clinic-lime" aria-hidden="true" />
             <svg
               aria-hidden="true"
               viewBox="0 0 280 90"
@@ -944,11 +944,11 @@ export default function HomePage() {
             >
               <defs>
                 <linearGradient id="kpi-rec-flow-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#16794B" stopOpacity="0.18" />
-                  <stop offset="100%" stopColor="#B2F12E" stopOpacity="0.03" />
+                  <stop offset="0%" stopColor="var(--clinic-secondary)" stopOpacity="0.18" />
+                  <stop offset="100%" stopColor="var(--clinic-lime)" stopOpacity="0.03" />
                 </linearGradient>
                 <pattern id="kpi-rec-flow-dots" width="8" height="8" patternUnits="userSpaceOnUse">
-                  <circle cx="2.5" cy="2.5" r="1.15" fill="#16794B" fillOpacity="0.22" />
+                  <circle cx="2.5" cy="2.5" r="1.15" fill="var(--clinic-secondary)" fillOpacity="0.22" />
                 </pattern>
               </defs>
               <path
@@ -962,40 +962,40 @@ export default function HomePage() {
               <path
                 d="M0 86 C 85 84, 145 72, 198 46 C 232 30, 254 24, 270 24"
                 fill="none"
-                stroke="#16794B"
+                stroke="var(--clinic-secondary)"
                 strokeOpacity="0.65"
                 strokeWidth="2.2"
                 strokeLinecap="round"
               />
               <circle cx="270" cy="24" r="5.5" fill="#FFFFFF" />
-              <circle cx="270" cy="24" r="3.6" fill="#16794B" />
+              <circle cx="270" cy="24" r="3.6" fill="var(--clinic-secondary)" />
             </svg>
             <div className="relative z-10 flex items-center justify-between">
-              <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#133622] flex items-center justify-center border border-[#133622]/10 transition-transform group-hover:scale-105">
+              <div className="w-10 h-10 rounded-xl bg-clinic-wash text-clinic-forest flex items-center justify-center border border-clinic-forest/10 transition-transform group-hover:scale-105">
                 <Armchair className="w-5 h-5" />
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F7F8F7] text-[#16794B] border border-[#16794B]/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#16794B] animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-clinic-canvas text-clinic-emerald border border-clinic-emerald/20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-clinic-emerald animate-pulse" />
                   <span>Live Flow</span>
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#133622] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-clinic-forest group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
             </div>
 
             <div className="relative z-10 mt-4">
-              <div className="text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+              <div className="text-3xl font-black font-mono tracking-tight text-clinic-ink">
                 {inClinicNowCount}{' '}
-                <span className="text-xs font-bold text-[#526058] font-sans uppercase">Active</span>
+                <span className="text-xs font-bold text-clinic-muted font-sans uppercase">Active</span>
               </div>
-              <p className="text-xs font-bold text-[#0F291A] mt-1">
+              <p className="text-xs font-bold text-clinic-ink mt-1">
                 Patients Inside Clinic
               </p>
               <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold">
-                <span className="px-2 py-0.5 rounded-md bg-[#133622] text-[#B2F12E] font-mono">
+                <span className="px-2 py-0.5 rounded-md bg-clinic-forest text-clinic-lime font-mono">
                   {inChairPatients.length} In Chair
                 </span>
-                <span className="px-2 py-0.5 rounded-md bg-[#F7F8F7] text-[#526058] border border-slate-200 font-mono">
+                <span className="px-2 py-0.5 rounded-md bg-clinic-canvas text-clinic-muted border border-slate-200 font-mono">
                   {waitingPatients.length} Lounge
                 </span>
               </div>
@@ -1011,28 +1011,28 @@ export default function HomePage() {
                 type="button"
                 onClick={() => router.push('/payments')}
                 style={{ '--kpi-idx': 2 } as React.CSSProperties}
-                className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/90 hover:border-[#133622]/35 p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622]"
+                className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/90 hover:border-clinic-forest/35 p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest"
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#16794B]" aria-hidden="true" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-clinic-emerald" aria-hidden="true" />
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-[#EFFCD4] text-[#16794B] flex items-center justify-center border border-[#16794B]/15 transition-transform group-hover:scale-105">
+                  <div className="w-10 h-10 rounded-xl bg-clinic-wash text-clinic-emerald flex items-center justify-center border border-clinic-emerald/15 transition-transform group-hover:scale-105">
                     <CreditCard className="w-5 h-5" />
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFFCD4] text-[#133622] border border-[#133622]/15">
-                      <ShieldCheck className="w-3 h-3 text-[#16794B]" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-clinic-wash text-clinic-forest border border-clinic-forest/15">
+                      <ShieldCheck className="w-3 h-3 text-clinic-emerald" />
                       <span>Reconciled</span>
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#133622] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-clinic-forest group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
                 </div>
 
                 <div className="mt-4">
-                  <div className="text-2xl sm:text-3xl font-black font-mono tracking-tight text-[#0F291A]">
+                  <div className="text-2xl sm:text-3xl font-black font-mono tracking-tight text-clinic-ink">
                     {todayCollectedETB.toLocaleString()}{' '}
-                    <span className="text-xs font-bold text-[#526058] font-sans">ETB</span>
+                    <span className="text-xs font-bold text-clinic-muted font-sans">ETB</span>
                   </div>
-                  <p className="text-xs font-bold text-[#0F291A] mt-1">
+                  <p className="text-xs font-bold text-clinic-ink mt-1">
                     Collected Today
                   </p>
                   <div className="mt-2.5 flex items-center gap-1" aria-hidden="true">
@@ -1040,12 +1040,12 @@ export default function HomePage() {
                       <span
                         key={idx}
                         className={`h-1.5 flex-1 rounded-full transition-colors ${
-                          idx < filledSegs ? 'bg-[#133622]' : 'bg-slate-200'
+                          idx < filledSegs ? 'bg-clinic-forest' : 'bg-slate-200'
                         }`}
                       />
                     ))}
                   </div>
-                  <p className="text-[11px] text-[#526058] mt-1.5">
+                  <p className="text-[11px] text-clinic-muted mt-1.5">
                     {txCount} MoR transactions recorded
                   </p>
                 </div>
@@ -1058,14 +1058,14 @@ export default function HomePage() {
             type="button"
             onClick={() => router.push('/invoices')}
             style={{ '--kpi-idx': 3 } as React.CSSProperties}
-            className={`kpi-card-animate text-left rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133622] ${
+            className={`kpi-card-animate text-left rounded-2xl border p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest ${
               overdueCount > 0
                 ? 'bg-gradient-to-br from-white to-rose-50/40 border-rose-200/90 hover:border-rose-300'
-                : 'bg-white border-slate-200/90 hover:border-[#133622]/35'
+                : 'bg-white border-slate-200/90 hover:border-clinic-forest/35'
             }`}
           >
             <div
-              className={`absolute inset-x-0 top-0 h-1 ${overdueCount > 0 ? 'bg-rose-500' : 'bg-[#16794B]'}`}
+              className={`absolute inset-x-0 top-0 h-1 ${overdueCount > 0 ? 'bg-rose-500' : 'bg-clinic-emerald'}`}
               aria-hidden="true"
             />
             <svg
@@ -1073,11 +1073,11 @@ export default function HomePage() {
               viewBox="0 0 130 100"
               className="absolute right-0 bottom-0 w-32 h-24 pointer-events-none opacity-[0.11] group-hover:opacity-[0.17] transition-opacity"
             >
-              <rect x="34" y="56" width="12" height="32" rx="3" fill={overdueCount > 0 ? '#E11D48' : '#16794B'} />
-              <rect x="54" y="42" width="12" height="46" rx="3" fill={overdueCount > 0 ? '#E11D48' : '#16794B'} />
-              <rect x="74" y="28" width="12" height="60" rx="3" fill={overdueCount > 0 ? '#BE123C' : '#133622'} />
-              <circle cx="104" cy="36" r="13" fill="none" stroke={overdueCount > 0 ? '#BE123C' : '#16794B'} strokeWidth="2.5" />
-              <path d="M104 29 V37 M104 41 V42" stroke={overdueCount > 0 ? '#BE123C' : '#16794B'} strokeWidth="2.5" strokeLinecap="round" />
+              <rect x="34" y="56" width="12" height="32" rx="3" fill={overdueCount > 0 ? '#E11D48' : 'var(--clinic-secondary)'} />
+              <rect x="54" y="42" width="12" height="46" rx="3" fill={overdueCount > 0 ? '#E11D48' : 'var(--clinic-secondary)'} />
+              <rect x="74" y="28" width="12" height="60" rx="3" fill={overdueCount > 0 ? '#BE123C' : 'var(--clinic-forest)'} />
+              <circle cx="104" cy="36" r="13" fill="none" stroke={overdueCount > 0 ? '#BE123C' : 'var(--clinic-secondary)'} strokeWidth="2.5" />
+              <path d="M104 29 V37 M104 41 V42" stroke={overdueCount > 0 ? '#BE123C' : 'var(--clinic-secondary)'} strokeWidth="2.5" strokeLinecap="round" />
             </svg>
 
             <div className="relative z-10 flex items-center justify-between">
@@ -1085,7 +1085,7 @@ export default function HomePage() {
                 className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-transform group-hover:scale-105 ${
                   overdueCount > 0
                     ? 'bg-rose-50 text-rose-600 border-rose-200'
-                    : 'bg-[#EFFCD4] text-[#16794B] border-[#16794B]/15'
+                    : 'bg-clinic-wash text-clinic-emerald border-clinic-emerald/15'
                 }`}
               >
                 <AlertTriangle className="w-5 h-5" />
@@ -1095,7 +1095,7 @@ export default function HomePage() {
                   className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                     overdueCount > 0
                       ? 'bg-rose-100 text-rose-800 border-rose-300'
-                      : 'bg-[#EFFCD4] text-[#133622] border-[#133622]/15'
+                      : 'bg-clinic-wash text-clinic-forest border-clinic-forest/15'
                   }`}
                 >
                   <span>{overdueCount > 0 ? 'Action Due' : 'Settled'}</span>
@@ -1105,14 +1105,14 @@ export default function HomePage() {
             </div>
 
             <div className="relative z-10 mt-4">
-              <div className={`text-2xl sm:text-3xl font-black font-mono tracking-tight ${overdueCount > 0 ? 'text-rose-950' : 'text-[#0F291A]'}`}>
+              <div className={`text-2xl sm:text-3xl font-black font-mono tracking-tight ${overdueCount > 0 ? 'text-rose-950' : 'text-clinic-ink'}`}>
                 {overdueBalanceETB.toLocaleString()}{' '}
-                <span className={`text-xs font-bold font-sans ${overdueCount > 0 ? 'text-rose-700' : 'text-[#526058]'}`}>ETB</span>
+                <span className={`text-xs font-bold font-sans ${overdueCount > 0 ? 'text-rose-700' : 'text-clinic-muted'}`}>ETB</span>
               </div>
-              <p className={`text-xs font-bold mt-1 ${overdueCount > 0 ? 'text-rose-900' : 'text-[#0F291A]'}`}>
+              <p className={`text-xs font-bold mt-1 ${overdueCount > 0 ? 'text-rose-900' : 'text-clinic-ink'}`}>
                 Overdue Balances ({overdueCount})
               </p>
-              <p className={`text-[11px] mt-1.5 ${overdueCount > 0 ? 'text-rose-600' : 'text-[#526058]'}`}>
+              <p className={`text-[11px] mt-1.5 ${overdueCount > 0 ? 'text-rose-600' : 'text-clinic-muted'}`}>
                 {overdueCount > 0 ? `${overdueCount} patient(s) pending invoice settlement` : 'All patient balances settled'}
               </p>
             </div>
@@ -1357,7 +1357,7 @@ export default function HomePage() {
           </div>
 
           {/* Right (5 Cols): Active Patient In Chair (Mint/Sage clinical card with distinct double borders & dynamic states) */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-clinic-wash via-brand-surface to-clinic-wash text-slate-900 rounded-3xl p-6 shadow-xs border-2 border-emerald-400/80 ring-1 ring-emerald-500/20 flex flex-col justify-between relative overflow-hidden group">
+          <div className="lg:col-span-5 bg-gradient-to-br from-clinic-wash via-brand-surface to-clinic-wash text-slate-900 rounded-3xl p-6 shadow-xs border-2 border-trim-400/80 ring-1 ring-trim-500/20 flex flex-col justify-between relative overflow-hidden group">
             {/* Geometric Star Motif Watermark (Matching reference image) */}
             <div className="absolute -right-6 -top-6 w-44 h-44 pointer-events-none text-clinic-emerald/15 select-none">
               <svg viewBox="0 0 200 200" fill="currentColor" className="w-full h-full">
@@ -1371,7 +1371,7 @@ export default function HomePage() {
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-mono font-bold bg-clinic-forest text-white shadow-2xs">
                   {chair1Apt ? (
                     <>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-trim-400 animate-pulse" />
                       <span>IN TREATMENT</span>
                     </>
                   ) : pendingChair1Req ? (
@@ -1381,14 +1381,14 @@ export default function HomePage() {
                     </>
                   ) : (
                     <>
-                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <span className="w-2 h-2 rounded-full bg-trim-500" />
                       <span>READY FOR PATIENT</span>
                     </>
                   )}
                 </span>
 
                 {chair1Apt ? (
-                  <span className="text-[11px] font-mono text-emerald-900 bg-white/90 border border-emerald-300/80 px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1 shadow-2xs">
+                  <span className="text-[11px] font-mono text-trim-900 bg-white/90 border border-trim-300/80 px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1 shadow-2xs">
                     <Clock className="w-3 h-3 text-clinic-emerald" />
                     <span>20m in chair</span>
                   </span>
@@ -1397,7 +1397,7 @@ export default function HomePage() {
                     Action Needed
                   </span>
                 ) : (
-                  <span className="text-[11px] font-mono text-emerald-900 bg-white/90 border border-emerald-300/80 px-2.5 py-0.5 rounded-full font-semibold shadow-2xs">
+                  <span className="text-[11px] font-mono text-trim-900 bg-white/90 border border-trim-300/80 px-2.5 py-0.5 rounded-full font-semibold shadow-2xs">
                     {waitingPatients.length > 0 ? `${waitingPatients.length} in Lounge` : 'Lounge Clear'}
                   </span>
                 )}
@@ -1407,13 +1407,13 @@ export default function HomePage() {
               {chair1Apt ? (
                 <div className="mt-4 space-y-3 relative z-10">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-trim-800">
                       Current Operatory Patient
                     </p>
                     <h4 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-0.5">
                       {chair1Apt.patientName}
                     </h4>
-                    <span className="inline-flex items-center gap-1 mt-1.5 text-xs font-bold text-emerald-900 bg-emerald-200/60 px-2.5 py-0.5 rounded-full border border-emerald-300 max-w-full truncate">
+                    <span className="inline-flex items-center gap-1 mt-1.5 text-xs font-bold text-trim-900 bg-trim-200/60 px-2.5 py-0.5 rounded-full border border-trim-300 max-w-full truncate">
                       {(() => {
                         const raw = chair1Apt.serviceName || '';
                         const parts = raw.split(' · ').map((s) => s.trim()).filter(Boolean);
@@ -1424,7 +1424,7 @@ export default function HomePage() {
 
                   {/* Two Rounded Sub-Cards (Dalibox Points & Voucher Style from Reference) */}
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
-                    <div className="bg-white/90 border border-emerald-300/80 rounded-2xl p-3 shadow-2xs">
+                    <div className="bg-white/90 border border-trim-300/80 rounded-2xl p-3 shadow-2xs">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                         MRN / Card No
                       </span>
@@ -1432,7 +1432,7 @@ export default function HomePage() {
                         {chair1Apt.patientChart?.cardNo || chair1Apt.patientChart?.medicalRecordNumber || 'BDS-00041'}
                       </span>
                     </div>
-                    <div className="bg-white/90 border border-emerald-300/80 rounded-2xl p-3 shadow-2xs">
+                    <div className="bg-white/90 border border-trim-300/80 rounded-2xl p-3 shadow-2xs">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                         Phone / Contact
                       </span>
@@ -1458,7 +1458,7 @@ export default function HomePage() {
 
                   {/* Two Rounded Sub-Cards */}
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
-                    <div className="bg-white/90 border border-emerald-300/80 rounded-2xl p-3 shadow-2xs">
+                    <div className="bg-white/90 border border-trim-300/80 rounded-2xl p-3 shadow-2xs">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                         Dispatched By
                       </span>
@@ -1466,7 +1466,7 @@ export default function HomePage() {
                         {pendingChair1Req.requestedBy || 'Helen (Reception)'}
                       </span>
                     </div>
-                    <div className="bg-white/90 border border-emerald-300/80 rounded-2xl p-3 shadow-2xs">
+                    <div className="bg-white/90 border border-trim-300/80 rounded-2xl p-3 shadow-2xs">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                         Status
                       </span>
@@ -1479,7 +1479,7 @@ export default function HomePage() {
               ) : (
                 <div className="mt-4 space-y-3 relative z-10">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-trim-800">
                       Operatory 1 Status
                     </p>
                     <h4 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-0.5">
@@ -1494,7 +1494,7 @@ export default function HomePage() {
 
                   {/* Two Rounded Sub-Cards (Reference Style) */}
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
-                    <div className="bg-white/90 border border-emerald-300/80 rounded-2xl p-3 shadow-2xs">
+                    <div className="bg-white/90 border border-trim-300/80 rounded-2xl p-3 shadow-2xs">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                         Next in Lounge
                       </span>
@@ -1502,11 +1502,11 @@ export default function HomePage() {
                         {waitingPatients.length > 0 ? waitingPatients[0].patientName : 'None Waiting'}
                       </span>
                     </div>
-                    <div className="bg-white/90 border border-emerald-300/80 rounded-2xl p-3 shadow-2xs">
+                    <div className="bg-white/90 border border-trim-300/80 rounded-2xl p-3 shadow-2xs">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                         Lounge Queue
                       </span>
-                      <span className="text-xs font-mono font-bold text-emerald-800 mt-0.5 block">
+                      <span className="text-xs font-mono font-bold text-trim-800 mt-0.5 block">
                         {waitingPatients.length > 0 ? `${waitingPatients.length} Waiting` : 'Empty'}
                       </span>
                     </div>
@@ -1516,7 +1516,7 @@ export default function HomePage() {
             </div>
 
             {/* Actions for Chair 1 */}
-            <div className="mt-5 pt-4 border-t border-emerald-300/80 flex flex-col gap-2.5 relative z-10">
+            <div className="mt-5 pt-4 border-t border-trim-300/80 flex flex-col gap-2.5 relative z-10">
               {chair1Apt ? (
                 <>
                   <button
@@ -1605,7 +1605,7 @@ export default function HomePage() {
                     className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-colors text-center flex items-center justify-center gap-2 shadow-2xs whitespace-nowrap ${
                       isOwner
                         ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                        : 'text-emerald-950 hover:bg-emerald-100 bg-white border border-emerald-300 active:scale-98'
+                        : 'text-clinic-ink hover:bg-trim-100 bg-white border border-trim-300 active:scale-98'
                     }`}
                   >
                     <CheckCircle2 className={`w-4 h-4 shrink-0 ${isOwner ? 'text-slate-400' : 'text-clinic-emerald'}`} />
@@ -1663,7 +1663,7 @@ export default function HomePage() {
                       : 'text-white bg-clinic-forest hover:bg-clinic-forestHover active:scale-98'
                   }`}
                 >
-                  <Armchair className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <Armchair className="w-3.5 h-3.5 text-trim-400 shrink-0" />
                   <span className="truncate">
                     {isOwner
                       ? 'Chair 1 Seating (Locked)'
@@ -1681,7 +1681,7 @@ export default function HomePage() {
               )}
 
               {/* Upcoming in Queue (Monetra / Quixotic Avatar Stack) */}
-              <div className="pt-2 border-t border-emerald-300/60 flex items-center justify-between">
+              <div className="pt-2 border-t border-trim-300/60 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block">
                     Next in Lounge
@@ -1703,7 +1703,7 @@ export default function HomePage() {
                           sinnaStore.openPatientDrawer(wp.id);
                         }
                       }}
-                      className="w-7 h-7 rounded-full bg-white border-2 border-emerald-300 text-[10px] font-bold text-slate-700 flex items-center justify-center hover:scale-110 hover:border-emerald-600 hover:z-10 transition-all shadow-xs cursor-pointer"
+                      className="w-7 h-7 rounded-full bg-white border-2 border-trim-300 text-[10px] font-bold text-slate-700 flex items-center justify-center hover:scale-110 hover:border-clinic-emerald hover:z-10 transition-all shadow-xs cursor-pointer"
                       title={`Open profile: ${wp.patientName}`}
                     >
                       {wp.patientName.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase()}
@@ -1836,7 +1836,7 @@ export default function HomePage() {
             onClick={() => setFilterTab('completed')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
               filterTab === 'completed'
-                ? 'bg-emerald-700 text-white shadow-2xs font-bold'
+                ? 'bg-clinic-forest text-white shadow-2xs font-bold'
                 : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/80'
             }`}
           >
@@ -2060,13 +2060,13 @@ export default function HomePage() {
                       ) : (
                         <div className="flex flex-col gap-0.5">
                           {isSettled ? (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 whitespace-nowrap shrink-0">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-clinic-emerald bg-clinic-wash px-2 py-0.5 rounded border border-trim-200 whitespace-nowrap shrink-0">
                               <CheckCircle2 className="w-2.5 h-2.5 text-clinic-emerald shrink-0" />
                               <span>Settled · Paid {depositPaid.toLocaleString()} ETB</span>
                             </span>
                           ) : depositPaid > 0 ? (
                             <div className="flex items-center gap-1.5 flex-wrap text-[10px] font-mono">
-                              <span className="font-bold text-clinic-emerald bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 whitespace-nowrap shrink-0">
+                              <span className="font-bold text-clinic-emerald bg-clinic-wash px-1.5 py-0.5 rounded border border-trim-200 whitespace-nowrap shrink-0">
                                 Paid {depositPaid.toLocaleString()}
                               </span>
                               <span className="font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200 whitespace-nowrap shrink-0">
@@ -2400,7 +2400,7 @@ export default function HomePage() {
                     item: 'Zirconia Crown #14',
                     lab: 'EthioDental CAD/CAM Lab',
                     status: 'Arrived',
-                    statusClass: 'bg-emerald-50 text-clinic-emerald border-emerald-200',
+                    statusClass: 'bg-clinic-wash text-clinic-emerald border-trim-200',
                   },
                   {
                     patient: 'Tigist Alemu',

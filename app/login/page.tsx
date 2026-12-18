@@ -116,7 +116,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between selection:bg-clinic-lime selection:text-clinic-forest">
+    <div data-staff-theme="sapphire" className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between selection:bg-clinic-lime selection:text-clinic-forest">
       {/* 1. TOP MINIMALIST HEADER */}
       <header className="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5">

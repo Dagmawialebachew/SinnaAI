@@ -69,7 +69,7 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
         <Link
           href="/schedule"
           style={{ '--kpi-idx': 0 } as CSSProperties}
-          className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/85 hover:border-clinic-forest/40 p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest"
+          className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/85 hover:border-clinic-forest/40 p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest"
         >
           <div className="absolute inset-x-0 top-0 h-1 bg-clinic-forest" aria-hidden="true" />
           {/* Minimalist Schedule Slot Bars (no circles) */}
@@ -126,7 +126,7 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
         <Link
           href="/schedule"
           style={{ '--kpi-idx': 1 } as CSSProperties}
-          className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/85 hover:border-clinic-forest/40 p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest"
+          className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/85 hover:border-clinic-forest/40 p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest"
         >
           <div className="absolute inset-x-0 top-0 h-1 bg-clinic-lime" aria-hidden="true" />
           <svg
@@ -198,7 +198,7 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
         <Link
           href="/payments"
           style={{ '--kpi-idx': 2 } as CSSProperties}
-          className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/85 hover:border-clinic-forest/40 p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest"
+          className="kpi-card-animate text-left bg-white rounded-2xl border border-slate-200/85 hover:border-clinic-forest/40 p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest"
         >
           <div className="absolute inset-x-0 top-0 h-1 bg-clinic-emerald" aria-hidden="true" />
           <div className="flex items-center justify-between">
@@ -244,7 +244,7 @@ export function ReceptionOverview(props: ReceptionOverviewProps) {
         <Link
           href="/schedule"
           style={{ '--kpi-idx': 3 } as CSSProperties}
-          className={`kpi-card-animate text-left rounded-2xl border p-5 shadow-[0_1px_2px_rgba(19,54,34,0.04),0_8px_20px_-8px_rgba(19,54,34,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest ${
+          className={`kpi-card-animate text-left rounded-2xl border p-5 shadow-[0_1px_2px_rgba(26,79,158,0.04),0_8px_20px_-8px_rgba(26,79,158,0.06)] group relative overflow-clip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinic-forest ${
             waiting > 0
               ? 'bg-gradient-to-br from-white to-amber-50/45 border-amber-200/90 hover:border-amber-300'
               : 'bg-white border-slate-200/85 hover:border-slate-300'

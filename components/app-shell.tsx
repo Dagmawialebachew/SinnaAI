@@ -262,7 +262,7 @@ export function AppShell({ children }: AppShellProps) {
   }
 
   return (
-    <div data-staff-theme={!isDoctor && !isOwner ? 'sapphire' : undefined} className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-clinic-lime selection:text-clinic-forest">
+    <div data-staff-theme="sapphire" className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-clinic-lime selection:text-clinic-forest">
       <div className="flex-1 flex min-h-0">
         {/* 2. ORGANIZED LEFT SIDEBAR */}
         <aside className="hidden lg:flex lg:flex-col w-60 bg-white border-r border-slate-200/90 shrink-0 sticky top-0 h-screen z-30">

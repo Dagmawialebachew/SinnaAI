@@ -415,7 +415,7 @@ export default function ReportsPage() {
               <h2 className="text-sm font-bold text-slate-900 truncate">
                 {currentStats.label} Practice Summary
               </h2>
-              <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-clinic-emerald bg-clinic-wash px-2 py-0.5 rounded-full border border-trim-200 uppercase tracking-wider">
                 Audited
               </span>
             </div>
@@ -467,12 +467,12 @@ export default function ReportsPage() {
                 >
                   <path
                     d="M0.00,30.00 L50.00,22.40 L100.00,2.00 L100,32 L0,32 Z"
-                    fill="#16794B"
+                    fill="var(--clinic-secondary)"
                     fillOpacity="0.14"
                   />
                   <path
                     d="M0.00,30.00 L50.00,22.40 L100.00,2.00"
-                    stroke="#16794B"
+                    stroke="var(--clinic-secondary)"
                     strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -548,12 +548,12 @@ export default function ReportsPage() {
                 >
                   <path
                     d="M0.00,28.00 L50.00,16.00 L100.00,4.00 L100,32 L0,32 Z"
-                    fill="#133622"
+                    fill="var(--clinic-forest)"
                     fillOpacity="0.12"
                   />
                   <path
                     d="M0.00,28.00 L50.00,16.00 L100.00,4.00"
-                    stroke="#133622"
+                    stroke="var(--clinic-forest)"
                     strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -612,7 +612,7 @@ export default function ReportsPage() {
                 Earnings Over Time ({currentStats.label})
               </span>
             </div>
-            <span className="text-xs font-mono font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+            <span className="text-xs font-mono font-bold text-clinic-emerald bg-clinic-wash px-2 py-0.5 rounded border border-trim-200">
               {currentStats.trendPeakLabel}
             </span>
           </header>
@@ -627,7 +627,7 @@ export default function ReportsPage() {
                 >
                   <path
                     d="M8.00,190.26 L400.00,140.81 L792.00,8.00 L792.00,200 L8.00,200 Z"
-                    fill="#16794B"
+                    fill="var(--clinic-secondary)"
                     fillOpacity="0.12"
                   />
                   <path
@@ -640,15 +640,15 @@ export default function ReportsPage() {
                   />
                   <path
                     d="M8.00,190.26 L400.00,140.81 L792.00,8.00"
-                    stroke="#16794B"
+                    stroke="var(--clinic-secondary)"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     fill="none"
                   />
-                  <circle cx="8" cy="190.26" r="4.5" fill="#16794B" />
-                  <circle cx="400" cy="140.81" r="4.5" fill="#16794B" />
-                  <circle cx="792" cy="8.00" r="5" fill="#16794B" />
+                  <circle cx="8" cy="190.26" r="4.5" fill="var(--clinic-secondary)" />
+                  <circle cx="400" cy="140.81" r="4.5" fill="var(--clinic-secondary)" />
+                  <circle cx="792" cy="8.00" r="5" fill="var(--clinic-secondary)" />
                 </svg>
 
                 {/* Date Axis Badges */}
@@ -696,22 +696,22 @@ export default function ReportsPage() {
                 >
                   <path
                     d="M 74.000 0.000 A 74 74 0 0 1 104.860 141.258 L 98.188 126.716 A 58 58 0 0 0 74.000 16.000 Z"
-                    fill="#133622"
+                    fill="var(--clinic-forest)"
                     className="cursor-pointer transition-opacity hover:opacity-80"
                   />
                   <path
                     d="M 104.860 141.258 A 74 74 0 0 1 0.017 75.575 L 16.013 75.235 A 58 58 0 0 0 98.188 126.716 Z"
-                    fill="#526058"
+                    fill="var(--clinic-muted)"
                     className="cursor-pointer transition-opacity hover:opacity-80"
                   />
                   <path
                     d="M 0.017 75.575 A 74 74 0 0 1 61.710 1.028 L 64.367 16.806 A 58 58 0 0 0 16.013 75.235 Z"
-                    fill="#B2F12E"
+                    fill="var(--clinic-lime)"
                     className="cursor-pointer transition-opacity hover:opacity-80"
                   />
                   <path
                     d="M 61.710 1.028 A 74 74 0 0 1 74.000 0.000 L 74.000 16.000 A 58 58 0 0 0 64.367 16.806 Z"
-                    fill="#16794B"
+                    fill="var(--clinic-secondary)"
                     className="cursor-pointer transition-opacity hover:opacity-80"
                   />
                 </svg>
@@ -810,7 +810,7 @@ export default function ReportsPage() {
                 <td className="py-2.5 text-right font-mono font-bold text-clinic-forest">+{cbeTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-right font-mono font-bold text-slate-900">{currentStats.cbeTotalETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-center">
-                  <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Reconciled</span>
+                  <span className="text-[10px] font-bold text-clinic-emerald bg-clinic-wash px-2 py-0.5 rounded border border-trim-200">Reconciled</span>
                 </td>
               </tr>
               <tr>
@@ -822,7 +822,7 @@ export default function ReportsPage() {
                 <td className="py-2.5 text-right font-mono font-bold text-clinic-forest">+{telebirrTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-right font-mono font-bold text-slate-900">{currentStats.telebirrTotalETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-center">
-                  <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Reconciled</span>
+                  <span className="text-[10px] font-bold text-clinic-emerald bg-clinic-wash px-2 py-0.5 rounded border border-trim-200">Reconciled</span>
                 </td>
               </tr>
               <tr>
@@ -834,7 +834,7 @@ export default function ReportsPage() {
                 <td className="py-2.5 text-right font-mono font-bold text-clinic-forest">+{transferTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-right font-mono font-bold text-slate-900">{currentStats.transferTotalETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-center">
-                  <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Reconciled</span>
+                  <span className="text-[10px] font-bold text-clinic-emerald bg-clinic-wash px-2 py-0.5 rounded border border-trim-200">Reconciled</span>
                 </td>
               </tr>
               <tr>
@@ -846,7 +846,7 @@ export default function ReportsPage() {
                 <td className="py-2.5 text-right font-mono font-bold text-clinic-forest">+{cashTax.vatETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-right font-mono font-bold text-slate-900">{currentStats.cashTotalETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</td>
                 <td className="py-2.5 text-center">
-                  <span className="text-[10px] font-bold text-clinic-emerald bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Audited</span>
+                  <span className="text-[10px] font-bold text-clinic-emerald bg-clinic-wash px-2 py-0.5 rounded border border-trim-200">Audited</span>
                 </td>
               </tr>
             </tbody>
@@ -918,7 +918,7 @@ export default function ReportsPage() {
                     <div className="text-sm font-semibold text-slate-900 truncate flex items-center gap-2">
                       <span>Dr. Dawit Bekele</span>
                       <span className="text-xs text-clinic-muted font-normal font-amharic">ዶ/ር ዳዊት በቀለ</span>
-                      <span className="text-[10px] bg-emerald-50 text-clinic-emerald font-semibold px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="text-[10px] bg-clinic-wash text-clinic-emerald font-semibold px-2 py-0.5 rounded border border-trim-200">
                         Oral Surgeon · Chair 2
                       </span>
                     </div>
