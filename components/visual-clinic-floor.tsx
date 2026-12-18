@@ -1037,7 +1037,7 @@ export function VisualClinicFloor({
         {/* ZONE 4: CASHIER DESK (BILL PAYMENT & MOR FISCAL RECEIPT)          */}
         {/* ================================================================= */}
         {!isDoctorRole && (
-          <div className="bg-white rounded-2xl border border-slate-200/90 flex flex-col shadow-xs overflow-hidden">
+          <div className="bg-white rounded-2xl border border-slate-200/90 flex flex-col shadow-xs overflow-hidden max-h-[480px]">
             <div className="p-3.5 flex-wrap gap-y-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-trim-100 border border-trim-200 text-trim-800 flex items-center justify-center font-bold text-xs shadow-2xs">
@@ -1056,8 +1056,8 @@ export function VisualClinicFloor({
               </span>
             </div>
 
-            {/* Cashier Patients List */}
-            <div className="p-3 flex-1 flex flex-col gap-2.5 min-h-[300px] overflow-y-auto">
+            {/* Cashier Patients List (independently scrollable without stretching the floor grid) */}
+            <div className="p-3 flex-1 min-h-0 flex flex-col gap-2.5 overflow-y-auto overscroll-contain">
               {cashierQueue.length === 0 ? (
                 <div className="flex-1 flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                   <div className="w-10 h-10 rounded-2xl bg-trim-100 text-clinic-emerald flex items-center justify-center mb-2 shadow-2xs">
