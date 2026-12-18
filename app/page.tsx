@@ -38,6 +38,7 @@ import {
 } from 'lucide-react';
 import { useSinnaStore, sinnaStore, getClinicData } from '@/lib/store';
 import { BookingModal } from '@/components/booking-modal';
+import { ReceptionOverview } from '@/components/reception-overview';
 import { VisualClinicFloor } from '@/components/visual-clinic-floor';
 import { DoctorSessionQueues, DoctorSwitcherPill } from '@/components/doctor-session-queues';
 import { DoctorReferralModal } from '@/components/doctor-referral-modal';
@@ -525,7 +526,23 @@ export default function HomePage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-16 font-sans">
       {/* ------------------------------------------------------------------- */}
-      {/* 1. TOP HEADER & GREETING BAR (Finexy / SoftFire Luxury Aesthetic)   */}
+      {!isDoctor && !isOwner ? (
+        <ReceptionOverview
+          clinic={clinic.name}
+          operator={operatorName}
+          scheduled={safeAppointments.length}
+          completed={completedPatients.length}
+          online={onlinePatients.length}
+          seated={inChairPatients.length}
+          waiting={waitingPatients.length}
+          collected={todayCollectedETB}
+          transactions={(store.ledger || []).length}
+          outstanding={overdueBalanceETB}
+          balances={overdueCount}
+          onNewAppointment={() => setBookingModalOpen(true)}
+        />
+      ) : (
+        <>
       {/* ------------------------------------------------------------------- */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
         <div className="flex items-center gap-4">
@@ -752,7 +769,9 @@ export default function HomePage() {
         )}
       </div>
 
-      {/* ------------------------------------------------------------------- */}
+        </>
+      )}
+
       {/* 2B. DOCTOR SESSION QUEUES (Waiting for Payment / Resume / Referrals) */}
       {/* ------------------------------------------------------------------- */}
       {isDoctor && (

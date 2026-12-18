@@ -376,26 +376,27 @@ export function AppShell({ children }: AppShellProps) {
         {/* 3. MAIN WORKSPACE */}
         <div className="flex-1 flex flex-col min-w-0">
           {/* Top Header Bar (Exact match to Screenshot 1 & 2: Clinic Demo, Help, Logout) */}
-          <header className="h-14 bg-white border-b border-slate-200/80 sticky top-0 z-20 px-4 sm:px-6 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+          <header className="h-14 bg-white border-b border-slate-200/80 sticky top-0 z-20 px-3 sm:px-6 flex items-center justify-between gap-2 xl:gap-4">
+            <div className="flex min-w-0 items-center gap-2 xl:gap-3">
               {/* Mobile trigger */}
               <button
                 onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open navigation"
                 className="lg:hidden p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
               {/* Clinic Name (Matches Screenshot: Clínica Dental Demo / Bole Dental Studio) */}
-              <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                <LayoutGrid className="w-4 h-4 text-slate-400" />
-                <span suppressHydrationWarning>{clinic.name}</span>
+              <div className="flex min-w-0 items-center gap-2 text-xs font-semibold text-slate-700">
+                <LayoutGrid className="hidden sm:block shrink-0 w-4 h-4 text-slate-400" />
+                <span className="truncate" title={clinic.name} suppressHydrationWarning>{clinic.name}</span>
               </div>
             </div>
 
             {/* Quick 3-Role Switcher */}
-            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
-              <span className="text-[11px] font-bold text-slate-400 px-2 hidden sm:inline uppercase tracking-wider">
+            <div className="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+              <span className="text-[11px] font-bold text-slate-400 px-2 hidden xl:inline uppercase tracking-wider">
                 Role:
               </span>
               <button
@@ -439,7 +440,7 @@ export function AppShell({ children }: AppShellProps) {
             </div>
 
             {/* Right Action Icons */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:gap-3">
               <button
                 type="button"
                 onClick={() => setSmsDrawerOpen(true)}
@@ -451,6 +452,7 @@ export function AppShell({ children }: AppShellProps) {
 
               <button
                 type="button"
+                aria-label="Help"
                 onClick={() => alert(`${clinic.name} hotline: ${clinic.phone || '+251 91 122 3344'}`)}
                 className="inline-flex items-center gap-1 p-1.5 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 text-xs transition-colors whitespace-nowrap"
               >
@@ -466,12 +468,13 @@ export function AppShell({ children }: AppShellProps) {
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:text-clinic-forest hover:bg-slate-100 rounded-lg transition-colors border border-slate-200/80 shadow-2xs group whitespace-nowrap"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-slate-500 group-hover:text-clinic-forest group-hover:-rotate-90 transition-transform duration-300 shrink-0" />
-                <span>Reset</span>
+                <span className="sr-only sm:not-sr-only">Reset</span>
               </button>
 
               <div className="h-4 w-px bg-slate-200" />
 
               <Link
+                aria-label="Log out"
                 href="/login"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap"
               >

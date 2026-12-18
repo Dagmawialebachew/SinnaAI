@@ -253,14 +253,36 @@ export function VisualClinicFloor({
 
   return (
     <div className="space-y-6">
-      {/* ------------------------------------------------------------------- */}
-      {/* OWNER OVERSIGHT BANNER: Clean Clinical & Fiscal Read-Only Indicator */}
-      {/* ------------------------------------------------------------------- */}
-
-
-      {/* ------------------------------------------------------------------- */}
-      {/* TOP HEADER: Clean Clinical Precision & Status Counter               */}
-      {/* ------------------------------------------------------------------- */}
+      {!isDoctorRole && !isOwnerRole ? (
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:px-1">
+          <div className="flex items-center gap-3">
+            <h2 className="text-lg font-bold tracking-tight text-clinic-ink">Clinic Floor</h2>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-clinic-emerald">
+              <span className="size-1.5 rounded-full bg-clinic-emerald ring-[3px] ring-emerald-100" />Live
+            </span>
+          </div>
+          <div className="order-last flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-xs font-medium text-clinic-muted sm:px-4 md:order-none md:ml-auto md:mr-2 md:w-auto md:gap-3 xl:gap-5">
+            <span className="inline-flex items-center gap-1.5">
+              <Users className="hidden size-4 text-amber-600 sm:block" aria-hidden />Waiting
+              <strong className="font-mono text-clinic-ink">{waitingPatients.length}</strong>
+            </span>
+            <span className="h-4 w-px bg-slate-200" />
+            <span className="inline-flex items-center gap-1.5">
+              <Armchair className="hidden size-4 text-clinic-emerald sm:block" aria-hidden />Chairs
+              <strong className="font-mono text-clinic-ink">{[chair1Apt, chair2Apt].filter(Boolean).length}/2</strong>
+            </span>
+            <span className="h-4 w-px bg-slate-200" />
+            <span className="inline-flex items-center gap-1.5">
+              <CreditCard className="hidden size-4 text-clinic-emerald sm:block" aria-hidden />To pay
+              <strong className="font-mono text-clinic-ink">{cashierQueue.length}</strong>
+            </span>
+          </div>
+          <button type="button" onClick={() => setWalkInModalOpen(true)}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-clinic-forest px-3 text-[11px] sm:px-4 sm:text-xs font-bold text-white transition-colors hover:bg-clinic-forestHover">
+            <UserPlus className="size-4 text-clinic-lime" aria-hidden /> Check In<span className="sr-only min-[380px]:not-sr-only">Patient</span>
+          </button>
+        </div>
+      ) : (
       <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -326,7 +348,8 @@ export function VisualClinicFloor({
         </div>
       </div>
 
-      {/* ------------------------------------------------------------------- */}
+      )}
+
       {/* CLINIC FLOOR GRID (WAITING -> CHAIR 1 -> CHAIR 2 [-> CASHIER])      */}
       {/* ------------------------------------------------------------------- */}
       <div className={`grid grid-cols-1 ${isDoctorRole ? 'lg:grid-cols-2 max-w-5xl mx-auto' : 'lg:grid-cols-4'} gap-4`}>
