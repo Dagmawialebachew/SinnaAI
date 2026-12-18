@@ -1,5 +1,6 @@
 'use client';
 
+import { ListSummary } from '@/components/staff-list';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -696,7 +697,7 @@ export default function AdminPage() {
 
       {/* TAB B: DENTISTS & SPECIALISTS */}
       {activeTab === 'doctors' && (
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-6">
+        <div className="staff-compact bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900">
@@ -715,11 +716,12 @@ export default function AdminPage() {
             </button>
           </div>
 
+          <ListSummary kind="doctors" label="Clinicians with scheduled days" count={clinic.doctors.filter(d => d.availableDays.length).length} total={clinic.doctors.length} detail="Clinicians" value={clinic.doctors.length} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {clinic.doctors.map((doc) => (
               <div
                 key={doc.id}
-                className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-slate-50 transition-colors flex items-start justify-between gap-3"
+                className="staff-tile p-4 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-slate-50 transition-colors flex items-start justify-between gap-3"
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0">
@@ -772,7 +774,7 @@ export default function AdminPage() {
 
       {/* TAB C: FEE SCHEDULE & SERVICES */}
       {activeTab === 'services' && (
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-6">
+        <div className="staff-compact bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900">
@@ -791,8 +793,9 @@ export default function AdminPage() {
             </button>
           </div>
 
+          <ListSummary kind="services" label="Deposit required" count={clinic.services.filter(s => s.depositRequired).length} total={clinic.services.length} detail="Services" value={clinic.services.length} />
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="staff-table w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px] bg-slate-50/70">
                   <th className="py-3 px-3">Service Name</th>
@@ -856,7 +859,7 @@ export default function AdminPage() {
 
       {/* TAB D: OPERATORY CHAIRS */}
       {activeTab === 'chairs' && (
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-6">
+        <div className="staff-compact bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900">
@@ -868,11 +871,12 @@ export default function AdminPage() {
             </div>
           </div>
 
+          <ListSummary kind="chairs" label="Occupied chairs" count={store.chairs.filter(c => c.status === 'occupied').length} total={store.chairs.length} detail="Available" value={store.chairs.filter(c => c.status === 'available').length} />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {store.chairs.map((chair) => (
               <div
                 key={chair.id}
-                className="p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 space-y-3"
+                className="staff-tile p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <span className="w-8 h-8 rounded-lg bg-clinic-wash text-clinic-forest font-bold text-xs flex items-center justify-center border border-clinic-forest/20">

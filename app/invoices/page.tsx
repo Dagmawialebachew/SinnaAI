@@ -1,5 +1,6 @@
 'use client';
 
+import { ListIcon, ListSummary } from '@/components/staff-list';
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -299,8 +300,10 @@ export default function InvoicesPage() {
   return (
     <main className="flex-1 p-3 sm:p-4 md:p-6 min-w-0 overflow-x-hidden animate-fade-in pb-16">
       {/* 1. Header (Exact DentalPin Standard) */}
-      <header className="mb-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+      <section className="staff-list">
+      <header>
+        <div className="staff-list-heading">
+          <div className="flex min-w-0 items-center gap-3"><ListIcon kind="invoices" />
           <div className="min-w-0">
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
               Invoices
@@ -308,6 +311,7 @@ export default function InvoicesPage() {
             <p className="text-xs text-slate-500 mt-0.5">
               {clinic.name} · TIN {clinic.tinNumber || '0049283711'}
             </p>
+          </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -322,7 +326,7 @@ export default function InvoicesPage() {
         </div>
 
         {/* Tax Summary */}
-        <div className="mt-3 flex items-center gap-2 flex-wrap">
+        <div className="mb-4 flex flex-wrap items-center gap-2 px-4 sm:px-6">
           <div className="inline-flex items-center gap-1.5 text-xs bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg border border-slate-200">
             <span className="text-slate-500">Gross:</span>
             <strong className="font-mono">{invoiceTaxSummary.grossETB.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB</strong>
@@ -339,8 +343,9 @@ export default function InvoicesPage() {
       </header>
 
       {/* 2. Search & Filter Bar (DentalPin 1-line Grid Standard) */}
-      <div className="mb-4">
-        <div className="flex items-center gap-2 w-full flex-wrap sm:flex-nowrap">
+      <ListSummary kind="invoices" label="Paid invoices" count={filteredInvoices.filter(i => i.status === 'Paid').length} total={filteredInvoices.length} detail="Overdue" value={filteredInvoices.filter(i => i.isOverdue).length} />
+      <div className="staff-toolbar">
+        <div className="flex items-center gap-2 w-full flex-wrap ">
           {/* Search box */}
           <div className="shrink-0 w-full sm:max-w-xs">
             <div className="relative inline-flex items-center w-full">
@@ -358,7 +363,7 @@ export default function InvoicesPage() {
           </div>
 
           {/* Desktop Filter Chips */}
-          <div className="hidden md:flex flex-1 min-w-0 items-center gap-2 overflow-x-auto">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Status Filter */}
             <div className="relative">
               <select
@@ -410,9 +415,9 @@ export default function InvoicesPage() {
       </div>
 
       {/* 3. Invoices List Table / Cards (Exact DentalPin UI) */}
-      <div className="overflow-hidden shadow-2xs rounded-xl bg-white border border-slate-200/90 divide-y divide-slate-100">
-        <div className="p-4 sm:p-5">
-          <div className="divide-y divide-slate-100">
+      <div>
+        <div>
+          <div className="staff-rows">
             {filteredInvoices.length === 0 ? (
               <div className="py-10 text-center text-slate-400 text-xs">
                 No invoices found matching current search.
@@ -434,16 +439,16 @@ export default function InvoicesPage() {
                     className="block focus-visible:outline-none rounded-lg group"
                   >
                     {/* Desktop Row */}
-                    <div className="hidden md:flex items-center gap-3 px-3 py-2.5 -mx-2 rounded-lg transition-colors min-h-[44px] hover:bg-slate-50/80">
+                    <div className="staff-row hidden xl:flex items-center gap-3 px-3 py-2.5  rounded-lg transition-colors min-h-[44px] hover:bg-slate-50/80">
                       <div className="flex-1 min-w-0 flex items-center gap-3">
                         <div className="min-w-0 flex-1">
                           <div className="text-xs text-slate-900 flex items-center gap-2 flex-wrap">
                             <span className="font-mono font-bold text-clinic-forest">{invoice.invoiceNumber}</span>
-                            <span className={`font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-sm ring-1 ring-inset ${statusBadgeClass}`}>
+                            <span className={`font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 staff-status ring-1 ring-inset ${statusBadgeClass}`}>
                               {invoice.status}
                             </span>
                             {invoice.isOverdue && (
-                              <span className="font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-sm bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200 gap-1">
+                              <span className="font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 staff-status bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200 gap-1">
                                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
                                 Overdue
                               </span>
@@ -458,7 +463,7 @@ export default function InvoicesPage() {
                                 e.stopPropagation();
                                 handleOpenPatient(invoice.patientMrn || invoice.patientName);
                               }}
-                              className="font-medium text-slate-900 hover:text-clinic-forest hover:underline text-left cursor-pointer transition-colors"
+                              className="staff-name font-medium text-slate-900 hover:text-clinic-forest hover:underline text-left cursor-pointer transition-colors"
                             >
                               {invoice.patientName}
                             </button>
@@ -528,12 +533,12 @@ export default function InvoicesPage() {
                     </div>
 
                     {/* Mobile Row */}
-                    <div className="md:hidden flex flex-col gap-2 px-3 py-3 rounded-lg transition-colors hover:bg-slate-50">
+                    <div className="staff-row xl:hidden flex flex-col gap-2 px-3 py-3 rounded-lg transition-colors hover:bg-slate-50">
                       <div className="flex items-center justify-between gap-2">
                         <div className="min-w-0 flex-1">
                           <div className="font-semibold text-slate-900 text-xs truncate flex items-center gap-2 flex-wrap">
                             <span className="font-mono text-clinic-forest">{invoice.invoiceNumber}</span>
-                            <span className={`font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 rounded-sm ring-1 ring-inset ${statusBadgeClass}`}>
+                            <span className={`font-semibold inline-flex items-center text-[10px] px-1.5 py-0.5 staff-status ring-1 ring-inset ${statusBadgeClass}`}>
                               {invoice.status}
                             </span>
                           </div>
@@ -543,7 +548,7 @@ export default function InvoicesPage() {
                               e.stopPropagation();
                               handleOpenPatient(invoice.patientMrn || invoice.patientName);
                             }}
-                            className="text-xs text-slate-700 truncate mt-0.5 font-medium hover:text-clinic-forest text-left cursor-pointer"
+                            className="staff-name text-xs text-slate-700 truncate mt-0.5 font-medium hover:text-clinic-forest text-left cursor-pointer"
                           >
                             {invoice.patientName}
                           </button>
@@ -577,12 +582,13 @@ export default function InvoicesPage() {
             )}
           </div>
 
-          <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100 text-xs text-slate-400 font-mono">
+          <div className="staff-list-footer flex-wrap gap-2 flex items-center justify-between pt-3 mt-3 border-t border-slate-100 text-xs text-slate-400 font-mono">
             <span>{filteredInvoices.length} of {invoices.length} fiscal invoices</span>
             <span>Ministry of Revenues TIN: 0049283711</span>
           </div>
         </div>
       </div>
+      </section>
 
       {/* 4. NEW INVOICE MODAL */}
       {newInvoiceModalOpen && (

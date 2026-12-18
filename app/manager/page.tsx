@@ -1,5 +1,6 @@
 'use client';
 
+import { ListSummary } from '@/components/staff-list';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -338,9 +339,9 @@ export default function DayCloseManagerPage() {
       </div>
 
       {/* 4. AUDIT TRAIL / FISCAL TRANSACTIONS TABLE */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="staff-list overflow-hidden">
         {/* Table Filter Tabs & Search */}
-        <div className="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="staff-list-heading">
           <div>
             <h2 className="font-bold text-slate-900 text-sm">
               Today&apos;s Financial Ledger & Receipts
@@ -394,9 +395,10 @@ export default function DayCloseManagerPage() {
           </div>
         </div>
 
+        <ListSummary kind="ledger" label="Transactions shown" count={filteredLedger.length} total={ledger.length} detail="Transaction total" value={filteredLedger.reduce((sum, tx) => sum + tx.amountETB, 0).toLocaleString() + ' ETB'} />
         {/* Ledger Table */}
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+          <table className="staff-table w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-slate-200/90 bg-slate-100/70 text-slate-500 font-bold text-[11px] uppercase tracking-wider select-none">
                 <th className="py-3 px-4 sm:px-6">RECEIPT &amp; FISCAL TIN</th>

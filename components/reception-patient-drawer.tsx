@@ -2026,9 +2026,9 @@ export default function ReceptionPatientDrawer({
                     No payments recorded yet. Receipts issued via Telebirr, CBE Birr, or Cash will appear here.
                   </div>
                 ) : (
-                  <div className="divide-y divide-slate-100">
+                  <div className="staff-items divide-y divide-slate-100">
                     {patientTransactions.map((tx) => (
-                      <div key={tx.id} className="py-2.5 flex items-center justify-between gap-2">
+                      <div key={tx.id} className="staff-item py-2.5 flex items-center justify-between gap-2">
                         <div>
                           <p className="font-mono font-bold text-xs text-slate-900">{tx.receiptNumber}</p>
                           <p className="text-[10px] text-slate-400">

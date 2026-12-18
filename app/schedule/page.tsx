@@ -1232,7 +1232,7 @@ export default function SchedulePage() {
               return (
                 <div
                   key={col.key}
-                  className={`bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col min-h-[520px] shadow-2xs ${col.borderHeader}`}
+                  className={`staff-compact bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col min-h-[520px] shadow-2xs ${col.borderHeader}`}
                 >
                   {/* Column Header */}
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
@@ -1256,7 +1256,7 @@ export default function SchedulePage() {
                           <div
                             key={apt.id}
                             onClick={() => handleOpenPatientChart(apt.id)}
-                            className={`p-3.5 rounded-xl border cursor-pointer shadow-2xs transition-all space-y-2 group hover:shadow-card ${
+                            className={`staff-tile p-3.5 rounded-xl border cursor-pointer shadow-2xs transition-all space-y-2 group hover:shadow-card ${
                               isCancelled
                                 ? 'border-rose-300 bg-rose-50/70 hover:border-rose-400 ring-1 ring-rose-300/40'
                                 : 'border-slate-200 bg-white hover:border-clinic-emerald/50'

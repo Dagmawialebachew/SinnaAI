@@ -980,11 +980,11 @@ export function TreatmentPlanWorkspace({
                   <p className="text-slate-400 mt-0.5">Switch to the Diagnosis tab to chart teeth or select procedures from the catalog.</p>
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="staff-items divide-y divide-slate-100">
                   {procedures.map((proc, idx) => (
                     <div
                       key={proc.id}
-                      className="p-3.5 px-5 flex items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors text-xs"
+                      className="staff-item flex-wrap p-3.5 px-5 flex items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors text-xs"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono font-bold flex items-center justify-center text-[11px] shrink-0">

@@ -775,7 +775,7 @@ export default function ReportsPage() {
       </section>
 
       {/* 4.5 TAX & VAT BREAKDOWN */}
-      <section className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-forest">
+      <section className="staff-compact relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-forest">
         <header className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/50">
           <div className="flex items-center gap-2">
             <Building2 className="w-4 h-4 text-clinic-emerald" />
@@ -790,7 +790,7 @@ export default function ReportsPage() {
         </header>
 
         <div className="p-4 overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="staff-table w-full text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[10px] font-bold">
                 <th className="pb-2.5 font-semibold">Channel</th>
@@ -872,7 +872,7 @@ export default function ReportsPage() {
       </section>
 
       {/* 5. DOCTOR EARNINGS */}
-      <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-forest">
+      <div className="staff-compact relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-clinic-forest">
         <header className="flex items-center gap-2 px-4 pt-3.5 pb-1">
           <Stethoscope className="w-4 h-4 shrink-0 text-clinic-emerald" />
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -880,9 +880,9 @@ export default function ReportsPage() {
           </span>
         </header>
         <div className="flex-1 px-4 pb-4 min-w-0">
-          <ul className="space-y-4">
+          <ul className="staff-items">
             {/* Doctor 1: Dr. Senait Tadesse */}
-            <li>
+            <li className="staff-item">
               <div className="block w-full text-start group">
                 <div className="flex items-baseline justify-between gap-3 mb-1.5">
                   <div className="min-w-0">
@@ -911,7 +911,7 @@ export default function ReportsPage() {
             </li>
 
             {/* Doctor 2: Dr. Dawit Bekele / Dr. Brook Zewde */}
-            <li>
+            <li className="staff-item">
               <div className="block w-full text-start group">
                 <div className="flex items-baseline justify-between gap-3 mb-1.5">
                   <div className="min-w-0">
@@ -984,7 +984,7 @@ export default function ReportsPage() {
       </section>
 
       {/* 7. UNSETTLED PAYMENTS BREAKDOWN (Simplistic wording for Aging Receivables) */}
-      <div className="relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-amber-500">
+      <div className="staff-compact relative flex flex-col rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs before:absolute before:start-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-amber-500">
         <header className="flex items-center justify-between px-4 pt-3.5 pb-2 border-b border-slate-100">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
@@ -1036,12 +1036,12 @@ export default function ReportsPage() {
           {/* Top Overdue Accounts Strip */}
           <div className="space-y-2">
             <span className="text-xs font-bold text-slate-700">Recent Accounts Pending Payment:</span>
-            <div className="divide-y divide-slate-100 border border-slate-200/90 rounded-xl overflow-hidden bg-white">
+            <div className="staff-items divide-y divide-slate-100 border border-slate-200/90 rounded-xl overflow-hidden bg-white">
               {overduePatientsList.slice(0, 3).map((p) => (
                 <div
                   key={p.id}
                   onClick={() => sinnaStore.openPatientDrawer(p.id)}
-                  className="p-3 flex items-center justify-between gap-3 hover:bg-slate-50/80 cursor-pointer transition-colors"
+                  className="staff-item p-3 flex items-center justify-between gap-3 hover:bg-slate-50/80 cursor-pointer transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 font-bold text-xs flex items-center justify-center text-slate-700 shrink-0">
@@ -1120,7 +1120,7 @@ export default function ReportsPage() {
                   placeholder="Search overdue accounts by name, phone, or MRN..."
                   value={overdueSearchQuery}
                   onChange={(e) => setOverdueSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
+                  className="staff-search w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-clinic-forest"
                 />
               </div>
             </div>
@@ -1135,7 +1135,7 @@ export default function ReportsPage() {
                 filteredOverduePatients.map((patient) => (
                   <div
                     key={patient.id}
-                    className="pt-3 pb-3 first:pt-0 flex items-center justify-between gap-3 hover:bg-slate-50/70 p-2.5 rounded-xl transition-colors"
+                    className="staff-row pt-3 pb-3 first:pt-0 flex items-center justify-between gap-3 hover:bg-slate-50/70 p-2.5 rounded-xl transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 font-bold text-xs flex items-center justify-center text-slate-700 shrink-0">

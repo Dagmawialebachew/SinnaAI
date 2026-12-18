@@ -134,7 +134,7 @@ export function DoctorSessionQueues({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-clinic-emerald shrink-0" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-950">
+              <h3 className="text-sm font-semibold tracking-tight text-emerald-950">
                 Payment Confirmed — Ready to Resume ({readyToResume.length})
               </h3>
             </div>
@@ -150,7 +150,7 @@ export function DoctorSessionQueues({
               return (
                 <div
                   key={apt.id}
-                  className="bg-white rounded-xl p-3 border border-emerald-200 flex items-center justify-between gap-3 shadow-2xs"
+                  className="staff-tile flex-wrap bg-white rounded-xl p-3 border border-emerald-200 flex items-center justify-between gap-3 shadow-2xs"
                 >
                   <div
                     className="min-w-0 cursor-pointer"
@@ -198,7 +198,7 @@ export function DoctorSessionQueues({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-amber-600 shrink-0" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-950">
+              <h3 className="text-sm font-semibold tracking-tight text-amber-950">
                 Waiting for Payment at Reception ({waitingForPayment.length})
               </h3>
             </div>
@@ -215,7 +215,7 @@ export function DoctorSessionQueues({
                 <div
                   key={apt.id}
                   onClick={() => onOpenPatient && onOpenPatient(apt.id)}
-                  className="bg-white rounded-xl p-3 border border-amber-200/90 flex items-center justify-between gap-3 shadow-2xs cursor-pointer hover:border-amber-400 transition-colors"
+                  className="staff-tile flex-wrap bg-white rounded-xl p-3 border border-amber-200/90 flex items-center justify-between gap-3 shadow-2xs cursor-pointer hover:border-amber-400 transition-colors"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -246,7 +246,7 @@ export function DoctorSessionQueues({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Send className="w-4 h-4 text-clinic-emerald shrink-0" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-clinic-ink">
+              <h3 className="text-sm font-semibold tracking-tight text-clinic-ink">
                 Specialist Referrals Assigned to {activeDoctorName} ({referredToMe.length})
               </h3>
             </div>
@@ -262,7 +262,7 @@ export function DoctorSessionQueues({
               return (
                 <div
                   key={apt.id}
-                  className="bg-white rounded-xl p-3 border border-clinic-forest/20 flex items-center justify-between gap-3 shadow-2xs"
+                  className="staff-tile flex-wrap bg-white rounded-xl p-3 border border-clinic-forest/20 flex items-center justify-between gap-3 shadow-2xs"
                 >
                   <div
                     className="min-w-0 cursor-pointer"

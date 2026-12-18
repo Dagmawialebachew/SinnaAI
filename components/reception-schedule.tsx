@@ -1,9 +1,9 @@
+import { ListIcon, ListProgress } from '@/components/staff-list';
 import { OnlineBookingBadge } from '@/components/online-booking-badge';
 import Link from 'next/link';
 import { useState } from 'react';
 import {
   ArrowUpRight,
-  CalendarClock,
   Check,
   ChevronRight,
   Clock3,
@@ -233,8 +233,6 @@ export function ReceptionSchedule({ now, appointments, onlinePatients, plans, bu
     (a) => a.status === 'confirmed' && Date.parse(a.startsAt) >= (now?.getTime() ?? 0),
   );
   const done = tabs.Completed.length;
-  const segments = Math.min(40, booked.length);
-  const progress = booked.length ? done / booked.length : 0;
   return (
     <section
       id="operatory-schedule"
@@ -243,9 +241,7 @@ export function ReceptionSchedule({ now, appointments, onlinePatients, plans, bu
     >
       <div className="flex flex-wrap items-center justify-between gap-4 px-4 pb-5 pt-6 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-clinic-forest text-clinic-lime">
-            <CalendarClock className="size-5" aria-hidden />
-          </span>
+          <ListIcon kind="appointments" />
           <div>
             <h2 className="text-lg font-semibold leading-tight tracking-[-0.04em] text-clinic-ink sm:text-xl">
               Today’s operatory schedule
@@ -272,25 +268,7 @@ export function ReceptionSchedule({ now, appointments, onlinePatients, plans, bu
         </Link>
       </div>
       {booked.length > 0 && (
-        <div className="mx-4 mb-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-clinic-forest px-4 py-3 text-white sm:mx-6 sm:px-5">
-          <div className="min-w-0 flex-1 basis-44">
-            <div className="mb-2 flex justify-between text-[11px] font-medium">
-              <span>Day progress</span>
-              <span className="font-mono text-clinic-lime">{Math.round(progress * 100)}%</span>
-            </div>
-            <div className="flex h-1.5 gap-1 overflow-hidden rounded-full" aria-hidden>
-              {booked.slice(0, segments).map((a, i) => (
-                <span key={a.id} className="flex-1 rounded-full bg-white/20">
-                  <span
-                    className="block h-full rounded-full bg-clinic-lime"
-                    style={{
-                      width: Math.max(0, Math.min(1, progress * segments - i)) * 100 + '%',
-                    }}
-                  />
-                </span>
-              ))}
-            </div>
-          </div>
+        <ListProgress label="Day progress" count={done} total={booked.length} percentage>
           {next && (
             <button
               type="button"
@@ -307,7 +285,7 @@ export function ReceptionSchedule({ now, appointments, onlinePatients, plans, bu
               <ChevronRight className="size-4 shrink-0" aria-hidden />
             </button>
           )}
-        </div>
+        </ListProgress>
       )}
       <div className="flex flex-wrap-reverse items-center justify-between gap-3 border-b border-slate-100 px-4 pb-4 sm:px-6">
         <div

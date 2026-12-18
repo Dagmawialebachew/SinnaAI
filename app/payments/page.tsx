@@ -1,5 +1,6 @@
 'use client';
 
+import { ListIcon, ListSummary } from '@/components/staff-list';
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
@@ -486,8 +487,10 @@ export default function PaymentsPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-16">
       {/* DentalPin Standard Header */}
-      <header className="mb-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+      <section className="staff-list">
+      <header>
+        <div className="staff-list-heading">
+          <div className="flex min-w-0 items-center gap-3"><ListIcon kind="payments" />
           <div className="min-w-0">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
               Payments
@@ -495,6 +498,7 @@ export default function PaymentsPage() {
             <p className="mt-1 text-xs sm:text-sm text-slate-500">
               Patient payments, budget anticipos and on-account credit.
             </p>
+          </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -510,8 +514,9 @@ export default function PaymentsPage() {
       </header>
 
       {/* Filter and Search Bar (DentalPin Standard) */}
-      <div className="mb-4">
-        <div className="flex items-center gap-2 w-full flex-wrap sm:flex-nowrap">
+      <ListSummary kind="payments" label="Non-refunded payments" count={filteredPayments.filter(p => !p.isRefunded).length} total={filteredPayments.length} detail="Collected" value={totalCollectedETB.toLocaleString() + ' ETB'} />
+      <div className="staff-toolbar">
+        <div className="flex items-center gap-2 w-full flex-wrap ">
           {/* Patient or Reference Input */}
           <div className="shrink-0 w-full sm:w-auto sm:max-w-xs flex-1">
             <div className="relative inline-flex items-center w-full">
@@ -530,7 +535,7 @@ export default function PaymentsPage() {
           </div>
 
           {/* Desktop Popover Filter Triggers */}
-          <div className="hidden md:flex items-center gap-2 flex-1 min-w-0">
+          <div className="flex-wrap hidden md:flex items-center gap-2 flex-1 min-w-0">
             {/* Method Popover */}
             <div className="relative">
               <button
@@ -809,7 +814,7 @@ export default function PaymentsPage() {
       </div>
 
       {/* Cashier & Collections Summary Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="px-4 sm:px-6 pb-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-xs">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Filtered Collections</span>
           <div className="text-lg font-bold font-mono text-slate-900 mt-0.5">
@@ -850,9 +855,9 @@ export default function PaymentsPage() {
       </div>
 
       {/* DentalPin Payments Table Container */}
-      <div className="overflow-hidden shadow-xs rounded-2xl bg-white border border-slate-200/90 divide-y divide-slate-100">
-        <div className="p-4 sm:p-5">
-          <div className="divide-y divide-slate-100">
+      <div>
+        <div>
+          <div className="staff-rows">
             {filteredPayments.length === 0 ? (
               <div className="py-12 text-center text-slate-400">
                 <Receipt className="w-8 h-8 mx-auto mb-2 opacity-50" />
@@ -879,7 +884,7 @@ export default function PaymentsPage() {
                   className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinic-forest rounded-xl"
                 >
                   {/* Desktop Row (Matches DentalPin HTML hidden md:flex) */}
-                  <div className="hidden md:flex items-center gap-3 px-2 py-2.5 -mx-2 rounded-xl transition-colors min-h-[48px] hover:bg-slate-50/80">
+                  <div className="staff-row hidden xl:flex items-center gap-3 px-2 py-2.5  rounded-xl transition-colors min-h-[48px] hover:bg-slate-50/80">
                     {/* Patient Initial Avatar */}
                     <div className="shrink-0">
                       <span className="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-slate-100 size-7 text-xs font-semibold text-slate-600">
@@ -893,7 +898,7 @@ export default function PaymentsPage() {
                         <button
                           type="button"
                           onClick={() => handleOpenPatient(item.patientMrn)}
-                          className="hover:text-clinic-forest transition-colors text-left cursor-pointer"
+                          className="staff-name hover:text-clinic-forest transition-colors text-left cursor-pointer"
                           title="View clinical chart & profile"
                         >
                           {item.patientName}
@@ -966,14 +971,14 @@ export default function PaymentsPage() {
                   </div>
 
                   {/* Mobile Row (Matches DentalPin HTML md:hidden) */}
-                  <div className="md:hidden flex flex-col gap-2 px-3 py-3 -mx-3 rounded-xl transition-colors min-h-[64px] hover:bg-slate-50 active:bg-slate-50">
+                  <div className="staff-row xl:hidden flex flex-col gap-2 px-3 py-3  rounded-xl transition-colors min-h-[64px] hover:bg-slate-50 active:bg-slate-50">
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <div className="font-medium text-slate-900 truncate flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => handleOpenPatient(item.patientMrn)}
-                            className="hover:text-clinic-forest transition-colors text-left truncate cursor-pointer"
+                            className="staff-name hover:text-clinic-forest transition-colors text-left truncate cursor-pointer"
                             title="View clinical chart & profile"
                           >
                             {item.patientName}
@@ -1033,7 +1038,7 @@ export default function PaymentsPage() {
           </div>
 
           {/* DentalPin Footer Count */}
-          <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100 text-xs text-slate-500 font-mono">
+          <div className="staff-list-footer flex-wrap gap-2 flex items-center justify-between pt-3 mt-3 border-t border-slate-100 text-xs text-slate-500 font-mono">
             <span>
               {filteredPayments.length} of {paymentsList.length} transactions
             </span>
@@ -1043,6 +1048,7 @@ export default function PaymentsPage() {
           </div>
         </div>
       </div>
+      </section>
 
       {/* NEW PAYMENT MODAL */}
       {isNewPaymentModalOpen && (

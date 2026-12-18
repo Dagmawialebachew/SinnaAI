@@ -1,0 +1,137 @@
+/* Staff lists share the operatory schedule's spacing, controls and row states. */
+.staff-list {
+  @apply min-w-0 rounded-[22px] border border-slate-200/90 bg-white shadow-card;
+}
+.staff-list > .staff-list-heading,
+.staff-list-heading {
+  @apply flex flex-wrap items-center justify-between gap-3 px-4 pb-5 pt-6 sm:px-6;
+}
+.staff-list-heading :is(h1, h2),
+.staff-list-title {
+  @apply text-lg font-semibold leading-tight tracking-[-0.04em] text-clinic-ink sm:text-xl;
+}
+.staff-list-heading > button,
+.staff-list-heading > div:last-child > button {
+  @apply min-h-10 rounded-full px-4 text-xs font-semibold;
+}
+.staff-list > .staff-toolbar {
+  @apply flex min-w-0 flex-wrap items-center gap-3 px-4 pb-4 sm:px-6;
+}
+.staff-toolbar :is(input:not([type='checkbox'], [type='radio']), select),
+.staff-search {
+  @apply min-h-10 max-w-full rounded-full border border-slate-200 bg-slate-50 text-xs text-clinic-ink shadow-none;
+}
+.staff-toolbar :is(input, select):focus-visible,
+.staff-search:focus-visible {
+  @apply border-clinic-emerald outline-none ring-2 ring-clinic-emerald/20;
+}
+.staff-toolbar button:not([role='switch']),
+.staff-tabs > button {
+  @apply min-h-10 rounded-full text-xs font-semibold;
+}
+.staff-tabs {
+  @apply flex min-w-0 flex-wrap items-center gap-1;
+}
+.staff-tabs > button {
+  @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-3 text-clinic-muted transition-colors;
+}
+.staff-tabs > button:hover {
+  @apply bg-slate-100;
+}
+.staff-tabs > button:is([aria-pressed='true'], [aria-selected='true']) {
+  @apply border-transparent bg-clinic-forest text-white shadow-none;
+}
+.staff-tabs > button[aria-pressed='true'] .staff-count {
+  @apply bg-transparent font-mono text-clinic-lime;
+}
+.staff-list .staff-rows {
+  @apply divide-y divide-slate-100 border-t border-slate-100;
+}
+.staff-rows > .staff-row,
+.staff-row {
+  @apply min-w-0 px-4 py-4 transition-colors sm:px-6;
+}
+.staff-row:hover,
+.staff-table tbody tr:hover {
+  @apply bg-slate-50;
+}
+.staff-row .staff-name {
+  @apply text-sm font-semibold tracking-tight;
+}
+.staff-row .staff-avatar {
+  @apply size-10 rounded-full bg-clinic-wash text-xs font-semibold text-clinic-forest;
+}
+.staff-row .staff-status {
+  @apply rounded-full px-2.5 py-1 text-[11px] font-semibold;
+}
+.staff-row .staff-action {
+  @apply min-h-9 rounded-full px-3 text-xs font-semibold;
+}
+.staff-list-footer {
+  @apply border-t border-slate-100 px-4 py-4 text-xs text-clinic-muted sm:px-6;
+}
+.staff-table {
+  @apply w-full text-left text-xs;
+}
+.staff-table thead th,
+.staff-columns {
+  @apply bg-slate-50 px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-clinic-muted;
+}
+.staff-table tbody td {
+  @apply px-4 py-4;
+}
+.staff-table tbody tr {
+  @apply border-b border-slate-100 transition-colors;
+}
+.staff-table tbody tr:last-child {
+  @apply border-b-0;
+}
+.staff-compact {
+  @apply min-w-0 rounded-[22px] border border-slate-200/90 bg-white shadow-card;
+}
+.staff-compact h3.staff-compact-title {
+  @apply text-sm font-semibold normal-case tracking-tight text-clinic-ink;
+}
+.staff-compact .staff-items {
+  @apply divide-y divide-slate-100;
+}
+.staff-items > .staff-item {
+  @apply rounded-none border-0 bg-transparent py-3.5 shadow-none transition-colors;
+}
+.staff-items > .staff-item:hover {
+  @apply bg-slate-50;
+}
+.staff-compact .staff-items > .staff-item + .staff-item {
+  @apply border-t border-slate-100;
+}
+@media (max-width: 639px) {
+  .staff-list .staff-toolbar > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .staff-list .staff-row {
+    overflow-wrap: anywhere;
+  }
+  .staff-row .staff-action {
+    min-height: 2.75rem;
+  }
+}
+.staff-tile {
+  @apply min-w-0 rounded-2xl bg-white shadow-none;
+}
+.staff-compact > .mx-4 {
+  margin-inline: 0;
+}
+.staff-list > .staff-toolbar > div > div {
+  max-width: 100%;
+}
+.staff-list .staff-toolbar select {
+  max-width: 100%;
+}
+section.staff-toolbar > div {
+  flex: 1 1 8rem;
+}
+.staff-row:last-child {
+  border-bottom-left-radius: 21px;
+  border-bottom-right-radius: 21px;
+}

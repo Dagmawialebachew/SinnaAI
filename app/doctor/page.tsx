@@ -1782,14 +1782,14 @@ export default function DoctorChairsidePage() {
           </div>
 
           {waitingPatients.length > 0 ? (
-            <div className="space-y-2 text-left pt-2">
+            <div className="staff-items divide-y divide-slate-100 space-y-2 text-left pt-2">
               <p className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                 Patients Waiting in Lounge ({waitingPatients.length}):
               </p>
               {waitingPatients.map((apt) => (
                 <div
                   key={apt.id}
-                  className="p-3.5 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200/90 flex items-center justify-between gap-3 transition-colors"
+                  className="staff-item flex-wrap p-3.5 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200/90 flex items-center justify-between gap-3 transition-colors"
                 >
                   <div>
                     <p className="font-bold text-slate-900 text-sm">
@@ -1827,14 +1827,14 @@ export default function DoctorChairsidePage() {
               ))}
             </div>
           ) : upcomingPatients.length > 0 ? (
-            <div className="text-left pt-2 space-y-2">
+            <div className="staff-items divide-y divide-slate-100 text-left pt-2 space-y-2">
               <p className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                 Upcoming Appointments Today ({upcomingPatients.length}):
               </p>
               {upcomingPatients.map((apt) => (
                 <div
                   key={apt.id}
-                  className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-3 text-xs"
+                  className="staff-item flex-wrap p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-3 text-xs"
                 >
                   <div>
                     <p className="font-bold text-slate-900">{apt.patientName}</p>

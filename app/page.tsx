@@ -1,5 +1,6 @@
 'use client';
 
+import { ListIcon, ListSummary } from '@/components/staff-list';
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -1737,17 +1738,15 @@ export default function HomePage() {
           busyChairs={[isChair1Busy, isChair2Busy]}
         />
       ) : (
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div className="staff-list overflow-hidden">
         {/* Table Header: TODAY + Search + Open Schedule */}
-        <div className="p-4 sm:px-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-white">
+        <div className="staff-list-heading">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-clinic-wash border border-clinic-forest/20 flex items-center justify-center text-clinic-emerald shrink-0">
-              <Clock className="w-4 h-4" />
-            </div>
+            <ListIcon kind="appointments" />
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  TODAY&apos;S OPERATORY SCHEDULE
+              <div className="flex-wrap flex items-center gap-2">
+                <h2>
+                  Today&apos;s operatory schedule
                 </h2>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-slate-100 text-slate-700 border border-slate-200">
                   {safeAppointments.length} Booked
@@ -1759,16 +1758,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="w-full flex-wrap sm:w-auto flex items-center gap-2.5">
             {/* Table Quick Search */}
-            <div className="relative w-44 sm:w-60">
+            <div className="min-w-0 flex-1 relative w-44 sm:w-60">
               <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Filter patient, MRN, phone..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest placeholder:text-slate-400 transition-all"
+                className="staff-search w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 focus:border-clinic-forest placeholder:text-slate-400 transition-all"
               />
               {searchTerm && (
                 <button
@@ -1792,8 +1791,9 @@ export default function HomePage() {
         </div>
 
         {/* Filter Tabs Bar (All, In Chair, Waiting, Completed, Online) */}
-        <div className="px-4 sm:px-6 py-2.5 bg-slate-50/70 border-b border-slate-200/80 flex items-center gap-1.5 overflow-x-auto select-none">
-          <button
+        <ListSummary kind="appointments" label="Completed visits" count={completedPatients.length} total={safeAppointments.length} detail="In clinic" value={inChairPatients.length + waitingPatients.length} />
+        <div className="staff-tabs border-b border-slate-100 px-4 pb-4 sm:px-6">
+          <button aria-pressed={filterTab === 'all'}
             type="button"
             onClick={() => setFilterTab('all')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
@@ -1805,7 +1805,7 @@ export default function HomePage() {
             All ({safeAppointments.length})
           </button>
 
-          <button
+          <button aria-pressed={filterTab === 'in_chair'}
             type="button"
             onClick={() => setFilterTab('in_chair')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
@@ -1818,7 +1818,7 @@ export default function HomePage() {
             <span>In Operatory ({inChairPatients.length})</span>
           </button>
 
-          <button
+          <button aria-pressed={filterTab === 'waiting'}
             type="button"
             onClick={() => setFilterTab('waiting')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
@@ -1831,7 +1831,7 @@ export default function HomePage() {
             <span>Waiting ({waitingPatients.length})</span>
           </button>
 
-          <button
+          <button aria-pressed={filterTab === 'completed'}
             type="button"
             onClick={() => setFilterTab('completed')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
@@ -1844,7 +1844,7 @@ export default function HomePage() {
             <span>Completed ({completedPatients.length})</span>
           </button>
 
-          <button
+          <button aria-pressed={filterTab === 'online'}
             type="button"
             onClick={() => setFilterTab('online')}
             className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
@@ -1859,7 +1859,7 @@ export default function HomePage() {
         </div>
 
         {/* Structured Column Headers (Visible on md+ screens) */}
-        <div className="hidden md:grid grid-cols-12 gap-3 px-6 py-2.5 bg-slate-100/70 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500 select-none">
+        <div className="staff-columns hidden xl:grid grid-cols-12 gap-3 px-6 py-2.5 bg-slate-100/70 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500 select-none">
           <div className="col-span-2">TIME &amp; OPERATORY</div>
           <div className="col-span-3">PATIENT &amp; CONTACT</div>
           <div className="col-span-3">PROCEDURE &amp; CLINICIAN</div>
@@ -1868,7 +1868,7 @@ export default function HomePage() {
         </div>
 
         {/* Appointment Rows List */}
-        <div className="divide-y divide-slate-100">
+        <div className="staff-rows divide-y divide-slate-100">
           {filteredAppointments.length === 0 ? (
             <div className="py-12 text-center text-slate-400 space-y-1">
               <CheckCircle2 className="w-8 h-8 mx-auto text-slate-300 mb-2" />
@@ -1933,10 +1933,10 @@ export default function HomePage() {
                       sinnaStore.openPatientDrawer(apt.id);
                     }
                   }}
-                  className={`px-4 sm:px-6 py-3.5 transition-all cursor-pointer group border-l-[4px] ${borderLeftClass}`}
+                  className={`staff-row px-4 sm:px-6 py-3.5 transition-all cursor-pointer group border-l-[4px] ${borderLeftClass}`}
                 >
                   {/* Desktop 12-Column Grid Layout */}
-                  <div className="hidden md:grid grid-cols-12 gap-3 items-center">
+                  <div className="hidden xl:grid grid-cols-12 gap-3 items-center">
                     {/* Col 1 (2 cols): TIME & OPERATORY */}
                     <div className="col-span-2 flex flex-col items-start gap-1">
                       <span className="px-2.5 py-1 text-xs font-bold font-mono text-slate-800 bg-white border border-slate-200/90 rounded-lg shadow-2xs group-hover:border-slate-300 transition-colors whitespace-nowrap">
@@ -2203,7 +2203,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Mobile Stacked View */}
-                  <div className="md:hidden flex flex-col gap-2.5">
+                  <div className="xl:hidden flex flex-col gap-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="px-2 py-0.5 text-xs font-bold font-mono text-slate-800 bg-white border border-slate-200 rounded-lg">
@@ -2377,11 +2377,11 @@ export default function HomePage() {
           {/* Doctor Left Column (7 Cols): Dental Lab Orders & Quixotic Treatment Wave Chart */}
           <div className="lg:col-span-7 space-y-5">
             {/* Card 1: Dental Lab Orders */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="staff-compact bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2">
                   <Package className="w-4 h-4 text-clinic-emerald" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  <h3 className="staff-compact-title text-xs font-bold uppercase tracking-wider text-slate-800">
                     DENTAL LAB ORDERS
                   </h3>
                 </div>
@@ -2393,7 +2393,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="divide-y divide-slate-100">
+              <div className="staff-items divide-y divide-slate-100">
                 {[
                   {
                     patient: 'Kalkidan Bekele',
@@ -2417,7 +2417,7 @@ export default function HomePage() {
                     statusClass: 'bg-slate-100 text-slate-700 border-slate-200',
                   },
                 ].map((order, idx) => (
-                  <div key={idx} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                  <div key={idx} className="staff-item py-2.5 flex items-center justify-between gap-3 text-xs">
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-slate-900">{order.patient}</span>
@@ -2436,14 +2436,14 @@ export default function HomePage() {
             </div>
 
             {/* Card 2: Dynamic 3-Day Upcoming Patient Roster (Dr. Senait's Next 3 Days) */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3.5">
+            <div className="staff-compact bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3.5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-lg bg-clinic-wash border border-clinic-forest/20 flex items-center justify-center text-clinic-emerald shrink-0">
                     <CalendarDays className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                    <h3 className="staff-compact-title text-xs font-bold uppercase tracking-wider text-slate-800">
                       UPCOMING PATIENT ROSTER
                     </h3>
                     <p className="text-[10px] text-slate-400">
@@ -2492,7 +2492,7 @@ export default function HomePage() {
               </div>
 
               {/* Dynamic Client List in Compact Height */}
-              <div className="space-y-2 pt-0.5 min-h-[148px]">
+              <div className="staff-items space-y-2 pt-0.5 min-h-[148px]">
                 {upcomingDaysRoster[upcomingDayTab].patients.map((pat) => (
                   <div
                     key={pat.id}
@@ -2503,7 +2503,7 @@ export default function HomePage() {
                         sinnaStore.openPatientDrawer(pat.id);
                       }
                     }}
-                    className="p-2.5 rounded-xl border border-slate-100 hover:border-clinic-forest/20 bg-slate-50/60 hover:bg-white transition-all cursor-pointer group flex items-center justify-between gap-2.5 shadow-2xs"
+                    className="staff-item p-2.5 rounded-xl border border-slate-100 hover:border-clinic-forest/20 bg-slate-50/60 hover:bg-white transition-all cursor-pointer group flex items-center justify-between gap-2.5 shadow-2xs"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="px-2 py-1 text-[11px] font-bold font-mono text-slate-800 bg-white border border-slate-200 rounded-lg shrink-0 group-hover:border-clinic-emerald/30">
@@ -2561,15 +2561,15 @@ export default function HomePage() {
           {/* Doctor Right Column (5 Cols): Recent Patients & Clinical Notes */}
           <div className="lg:col-span-5 space-y-5">
             {/* Card 3: Recent Patients */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="staff-compact bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                <h3 className="staff-compact-title text-xs font-bold uppercase tracking-wider text-slate-800">
                   RECENT PATIENTS
                 </h3>
                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
               </div>
 
-              <div className="divide-y divide-slate-100">
+              <div className="staff-items divide-y divide-slate-100">
                 {recentPatients.map((pat) => (
                   <div
                     key={pat.id}
@@ -2580,7 +2580,7 @@ export default function HomePage() {
                         sinnaStore.openPatientDrawer(pat.id);
                       }
                     }}
-                    className="py-2.5 flex items-center justify-between hover:bg-slate-50/80 px-1.5 rounded-xl transition-colors cursor-pointer group"
+                    className="staff-item py-2.5 flex items-center justify-between hover:bg-slate-50/80 px-1.5 rounded-xl transition-colors cursor-pointer group"
                     title={`View profile: ${pat.name}`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -2609,17 +2609,17 @@ export default function HomePage() {
             </div>
 
             {/* Card 4: Recent Clinical Notes */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="staff-compact bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                 <div className="flex items-center gap-2">
                   <FileText className="w-4 h-4 text-clinic-emerald" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  <h3 className="staff-compact-title text-xs font-bold uppercase tracking-wider text-slate-800">
                     RECENT CLINICAL NOTES
                   </h3>
                 </div>
               </div>
 
-              <div className="divide-y divide-slate-100">
+              <div className="staff-items divide-y divide-slate-100">
                 {[
                   {
                     patient: 'Tigist Alemu',
@@ -2656,8 +2656,8 @@ export default function HomePage() {
           {/* Reception Left Column (7 Cols): Unconfirmed Tomorrow, Overdue Payments, Recalls */}
           <div className="lg:col-span-7 space-y-5">
             {/* Card 1: Unconfirmed for Tomorrow */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">
+            <div className="staff-compact bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+              <h3 className="staff-compact-title text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">
                 UNCONFIRMED FOR TOMORROW
               </h3>
               <div className="flex flex-col items-center justify-center text-center py-5">
@@ -2669,11 +2669,11 @@ export default function HomePage() {
             </div>
 
             {/* Card 2: Overdue Payments */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="staff-compact bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-1.5 text-rose-600">
                   <AlertTriangle className="w-4 h-4" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  <h3 className="staff-compact-title text-xs font-bold uppercase tracking-wider text-slate-800">
                     OVERDUE PAYMENTS
                   </h3>
                 </div>
@@ -2714,9 +2714,9 @@ export default function HomePage() {
             </div>
 
             {/* Card 3: Recalls Summary */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="staff-compact bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                <h3 className="staff-compact-title text-xs font-bold uppercase tracking-wider text-slate-800">
                   RECALLS
                 </h3>
                 <Link href="/recalls" className="text-xs font-semibold text-clinic-emerald hover:text-clinic-forest flex items-center gap-1">
@@ -2749,9 +2749,9 @@ export default function HomePage() {
           {/* Reception Right Column (5 Cols): Recent Patients & Week at a Glance */}
           <div className="lg:col-span-5 space-y-5">
             {/* Card 4: Recent Patients */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="staff-compact bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                <h3 className="staff-compact-title text-xs font-bold uppercase tracking-wider text-slate-800">
                   RECENT PATIENTS
                 </h3>
                 <button
@@ -2764,7 +2764,7 @@ export default function HomePage() {
                 </button>
               </div>
 
-              <div className="divide-y divide-slate-100">
+              <div className="staff-items divide-y divide-slate-100">
                 {recentPatients.map((pat) => (
                   <div
                     key={pat.id}
@@ -2775,7 +2775,7 @@ export default function HomePage() {
                         sinnaStore.openPatientDrawer(pat.id);
                       }
                     }}
-                    className="py-2.5 flex items-center justify-between hover:bg-slate-50/80 px-1.5 rounded-xl transition-colors cursor-pointer group"
+                    className="staff-item py-2.5 flex items-center justify-between hover:bg-slate-50/80 px-1.5 rounded-xl transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-bold text-[10px] flex items-center justify-center shrink-0 group-hover:border-clinic-emerald/50 group-hover:text-clinic-forest transition-colors">
@@ -2803,9 +2803,9 @@ export default function HomePage() {
             </div>
 
             {/* Card 5: Week at a Glance */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="staff-compact bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="border-b border-slate-100 pb-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                <h3 className="staff-compact-title text-xs font-bold uppercase tracking-wider text-slate-800">
                   WEEK AT A GLANCE
                 </h3>
                 <p className="text-[11px] text-slate-400">Last 7 days vs previous 7</p>

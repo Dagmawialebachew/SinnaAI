@@ -1,5 +1,6 @@
 'use client';
 
+import { ListIcon, ListSummary } from '@/components/staff-list';
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -173,9 +174,10 @@ export default function TreatmentPlansPage() {
         /* =========================================================================
             VIEW B: TREATMENT PLANS PIPELINE (Exact match to Screenshot 1)
            ========================================================================= */
-        <div className="space-y-6 animate-fadeIn">
+        <div className="staff-list animate-fadeIn">
           {/* 1. Header Bar with Pipeline Management */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="staff-list-heading">
+            <div className="flex min-w-0 items-center gap-3"><ListIcon kind="plans" />
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Treatment Plans
@@ -183,6 +185,7 @@ export default function TreatmentPlansPage() {
               <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                 Manage the treatment pipeline.
               </p>
+            </div>
             </div>
 
             <div className="flex items-center gap-2.5">
@@ -198,8 +201,9 @@ export default function TreatmentPlansPage() {
           </div>
 
           {/* 2. Pipeline Status Filter Bar (Exact match to Screenshot 1) */}
-          <div className="bg-slate-100/80 p-1.5 rounded-2xl flex items-center gap-1 overflow-x-auto">
-            <button
+          <ListSummary kind="plans" label="Plans shown" count={filteredPlans.length} total={plans.length} detail="Completed procedures" value={filteredPlans.reduce((sum, plan) => sum + plan.procedures.filter(p => p.status === 'completed').length, 0)} />
+          <div className="staff-tabs px-4 pb-4 sm:px-6">
+            <button aria-pressed={activeTab === 'to_quote'}
               type="button"
               onClick={() => setActiveTab('to_quote')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -210,11 +214,11 @@ export default function TreatmentPlansPage() {
             >
               <span>To quote</span>
               {tabCounts.to_quote > 0 && (
-                <span className="ml-1.5 text-[10px] text-slate-400">({tabCounts.to_quote})</span>
+                <span className="staff-count text-[11px]">({tabCounts.to_quote})</span>
               )}
             </button>
 
-            <button
+            <button aria-pressed={activeTab === 'awaiting_patient'}
               type="button"
               onClick={() => setActiveTab('awaiting_patient')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -225,11 +229,11 @@ export default function TreatmentPlansPage() {
             >
               <span>Awaiting patient</span>
               {tabCounts.awaiting_patient > 0 && (
-                <span className="ml-1.5 text-[10px] text-slate-400">({tabCounts.awaiting_patient})</span>
+                <span className="staff-count text-[11px]">({tabCounts.awaiting_patient})</span>
               )}
             </button>
 
-            <button
+            <button aria-pressed={activeTab === 'no_appointment'}
               type="button"
               onClick={() => setActiveTab('no_appointment')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -240,11 +244,11 @@ export default function TreatmentPlansPage() {
             >
               <span>No appointment</span>
               {tabCounts.no_appointment > 0 && (
-                <span className="ml-1.5 text-[10px] text-slate-400">({tabCounts.no_appointment})</span>
+                <span className="staff-count text-[11px]">({tabCounts.no_appointment})</span>
               )}
             </button>
 
-            <button
+            <button aria-pressed={activeTab === 'no_next_appointment'}
               type="button"
               onClick={() => setActiveTab('no_next_appointment')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -255,11 +259,11 @@ export default function TreatmentPlansPage() {
             >
               <span>No next appointment</span>
               {tabCounts.no_next_appointment > 0 && (
-                <span className="ml-1.5 text-[10px] text-slate-400">({tabCounts.no_next_appointment})</span>
+                <span className="staff-count text-[11px]">({tabCounts.no_next_appointment})</span>
               )}
             </button>
 
-            <button
+            <button aria-pressed={activeTab === 'closed'}
               type="button"
               onClick={() => setActiveTab('closed')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -270,11 +274,11 @@ export default function TreatmentPlansPage() {
             >
               <span>Closed</span>
               {tabCounts.closed > 0 && (
-                <span className="ml-1.5 text-[10px] text-slate-400">({tabCounts.closed})</span>
+                <span className="staff-count text-[11px]">({tabCounts.closed})</span>
               )}
             </button>
 
-            <button
+            <button aria-pressed={activeTab === 'list'}
               type="button"
               onClick={() => setActiveTab('list')}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
@@ -284,24 +288,24 @@ export default function TreatmentPlansPage() {
               }`}
             >
               <span>List</span>
-              <span className="ml-1.5 text-[10px] text-slate-400">({tabCounts.list})</span>
+              <span className="staff-count text-[11px]">({tabCounts.list})</span>
             </button>
           </div>
 
           {/* 3. Search Bar */}
-          <div className="relative max-w-sm">
+          <div className="mx-4 mb-4 sm:mx-6 relative max-w-sm">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input
               type="text"
               placeholder="Search by name or number..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-white border border-slate-200/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 shadow-2xs"
+              className="staff-search w-full pl-9 pr-4 py-2 text-xs bg-white border border-slate-200/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-clinic-forest/20 shadow-2xs"
             />
           </div>
 
           {/* 4. Treatment Plans Pipeline List (Exact match to Screenshot 1) */}
-          <div className="bg-white border border-slate-200/90 rounded-2xl shadow-card overflow-hidden divide-y divide-slate-100">
+          <div className="staff-rows">
             {filteredPlans.length === 0 ? (
               <div className="p-12 text-center text-xs text-slate-400">
                 No treatment plans in this stage. Click "+ New plan" to create one.
@@ -315,7 +319,7 @@ export default function TreatmentPlansPage() {
                   <div
                     key={plan.id}
                     onClick={() => setSelectedPlanId(plan.id)}
-                    className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors cursor-pointer group"
+                    className="staff-row p-4 xl:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors cursor-pointer group"
                   >
                     {/* Left: Patient Avatar & Plan Meta */}
                     <div className="flex items-center gap-3.5 min-w-0">
@@ -341,7 +345,7 @@ export default function TreatmentPlansPage() {
                     </div>
 
                     {/* Middle: Treatments Fraction, Quote, and Status Aging */}
-                    <div className="flex items-center gap-6 sm:gap-10 shrink-0">
+                    <div className="flex items-center gap-6 sm:gap-10 flex-wrap">
                       {/* Treatments Counter */}
                       <div className="text-left sm:text-center">
                         <span className="text-[10px] uppercase font-bold text-slate-400 block">

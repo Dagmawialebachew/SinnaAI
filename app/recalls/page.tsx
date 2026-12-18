@@ -1,5 +1,6 @@
 'use client';
 
+import { ListIcon, ListSummary } from '@/components/staff-list';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -317,6 +318,7 @@ export default function RecallsPage() {
     <div className="container mx-auto p-4 space-y-4 max-w-7xl animate-fade-in pb-16">
       {/* 1. TOP HEADER & EXPORT CSV (Exact DentalPin Standard) */}
       <header className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex min-w-0 items-center gap-3"><ListIcon kind="recalls" />
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
             Call list
@@ -324,6 +326,7 @@ export default function RecallsPage() {
           <p className="text-xs text-slate-500 mt-0.5">
             {clinic.name} · Ethiopian Patient Recall & Hygiene Follow-up
           </p>
+        </div>
         </div>
 
         <button
@@ -384,7 +387,9 @@ export default function RecallsPage() {
       </section>
 
       {/* 3. FILTER BAR (Exact DentalPin 5-slot grid: Month, Reason, Status, Priority, Show Overdue) */}
-      <section className="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+      <section className="staff-list pt-5">
+      <ListSummary kind="recalls" label="Calls shown" count={filteredRecalls.length} total={recalls.length} detail="Overdue" value={filteredRecalls.filter(r => r.isOverdue).length} />
+      <section className="staff-toolbar">
         {/* Month Selector */}
         <div className="text-sm">
           <div className="flex content-center items-center justify-between gap-1 mb-1">
@@ -491,7 +496,7 @@ export default function RecallsPage() {
 
       {/* 4. CALL LIST ENTRIES (Exact DentalPin item styling adapted for Ethiopia) */}
       <div>
-        <ul className="space-y-2">
+        <ul className="staff-rows">
           {filteredRecalls.length === 0 ? (
             <li className="p-8 text-center bg-white border border-slate-200/80 rounded-xl text-slate-400 text-xs">
               No clinical recall records matching current filter selection.
@@ -518,14 +523,14 @@ export default function RecallsPage() {
 
               return (
                 <li key={patient.id}>
-                  <div className="rounded-xl border border-slate-200/90 bg-white p-3.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3 hover:border-slate-300 transition-colors shadow-2xs">
+                  <div className="staff-row flex flex-col gap-3 xl:flex-row xl:items-center">
                     {/* Left: Patient Details & Clinical Context */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <button
                           type="button"
                           onClick={() => handleOpenPatient(patient.id)}
-                          className="font-semibold text-slate-900 hover:text-clinic-forest transition-colors text-sm text-left"
+                          className="staff-name font-semibold text-slate-900 hover:text-clinic-forest transition-colors text-sm text-left"
                           title="Open patient profile & clinical chart"
                         >
                           {patient.name}
@@ -723,6 +728,7 @@ export default function RecallsPage() {
           )}
         </ul>
       </div>
+      </section>
 
       {/* 5. LOG ATTEMPT MODAL */}
       {logAttemptModalPatient && (
