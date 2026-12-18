@@ -73,11 +73,17 @@ if exist "%~dp0package.json" (
 )
 
 if exist "%TARGET_DIR%\package.json" (
-    echo [OK] SinnaAI directory already exists. Syncing updates...
+    echo [OK] SinnaAI directory already exists. Syncing latest origin/main updates...
     cd /d "%TARGET_DIR%"
     where git >nul 2>nul
     if !ERRORLEVEL! EQU 0 (
-        git pull origin main --quiet 2>nul
+        git merge --abort >nul 2>nul
+        git rebase --abort >nul 2>nul
+        git fetch origin main --quiet
+        if !ERRORLEVEL! EQU 0 (
+            git checkout -f main --quiet >nul 2>nul
+            git reset --hard origin/main --quiet
+        )
     )
     goto CONFIGURE_PROJECT
 )

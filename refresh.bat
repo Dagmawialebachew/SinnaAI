@@ -23,12 +23,16 @@ if %ERRORLEVEL% NEQ 0 (
     )
 )
 
-echo [*] Pulling latest code updates from GitHub (origin/main)...
-git pull origin main
-if %ERRORLEVEL% NEQ 0 (
-    echo [!] Warning: git pull encountered an issue. Continuing with current local version...
+echo [*] Force syncing latest code updates from GitHub ^(origin/main^)...
+git merge --abort >nul 2>nul
+git rebase --abort >nul 2>nul
+git fetch origin main
+if %ERRORLEVEL% EQU 0 (
+    git checkout -f main >nul 2>nul
+    git reset --hard origin/main
+    echo [OK] Codebase strictly synced with origin/main.
 ) else (
-    echo [OK] Codebase successfully updated to latest commit.
+    echo [!] Warning: git fetch encountered an issue. Continuing with current local version...
 )
 echo.
 

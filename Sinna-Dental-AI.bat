@@ -9,7 +9,7 @@ cd /d "%~dp0"
 echo.
 echo =====================================================================
 echo                 SINNA DENTAL AI - CLINICAL SHOWCASE
-echo          Autonomous Practice Operating Suite - Bole Dental
+echo      Autonomous Practice Operating Suite - Nahome Dental Clinic
 echo =====================================================================
 echo.
 
@@ -40,25 +40,53 @@ exit /b 1
 :NODE_FOUND
 echo [OK] Node.js is ready.
 
-:: 2. Check for Git and Auto-Sync Updates from GitHub if Online
+:: 2. Check for Git and Strictly Prioritize Remote Updates (origin/main)
 where git >nul 2>nul
 if %ERRORLEVEL% NEQ 0 (
     for /d %%d in ("%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd") do (
         if exist "%%d\git.exe" set "PATH=%%d;!PATH!"
     )
+    for /d %%d in ("%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\bin") do (
+        if exist "%%d\git.exe" set "PATH=%%d;!PATH!"
+    )
 )
+
+set "CODE_UPDATED=0"
+set "DEPS_CHANGED=0"
 
 where git >nul 2>nul
 if %ERRORLEVEL% EQU 0 (
     if exist ".git\" (
         echo [*] Checking connection to GitHub for latest clinic updates...
         powershell -NoProfile -Command ^
-            "try { $req = [System.Net.WebRequest]::Create('https://github.com'); $req.Timeout = 2500; $res = $req.GetResponse(); exit 0 } catch { exit 1 }"
+            "try { $req = [System.Net.WebRequest]::Create('https://github.com'); $req.Timeout = 3000; $res = $req.GetResponse(); exit 0 } catch { exit 1 }"
         if !ERRORLEVEL! EQU 0 (
-            echo [*] Online: Pulling latest clinical updates from origin/main...
-            git pull origin main --quiet
+            echo [*] Online: Prioritizing remote origin/main ^(discarding local tracked drift^)...
+            set "HEAD_BEFORE="
+            for /f "delims=" %%h in ('git rev-parse HEAD 2^>nul') do set "HEAD_BEFORE=%%h"
+
+            git merge --abort >nul 2>nul
+            git rebase --abort >nul 2>nul
+            git fetch origin main --quiet
             if !ERRORLEVEL! EQU 0 (
-                echo [OK] Synced with latest GitHub changes.
+                git checkout -f main --quiet >nul 2>nul
+                git reset --hard origin/main --quiet
+                if !ERRORLEVEL! EQU 0 (
+                    set "HEAD_AFTER="
+                    for /f "delims=" %%h in ('git rev-parse HEAD 2^>nul') do set "HEAD_AFTER=%%h"
+                    if not "!HEAD_BEFORE!"=="!HEAD_AFTER!" (
+                        set "CODE_UPDATED=1"
+                        git diff --name-only !HEAD_BEFORE! !HEAD_AFTER! 2>nul | findstr /i "package" >nul 2>nul
+                        if !ERRORLEVEL! EQU 0 set "DEPS_CHANGED=1"
+                        echo [OK] Applied new remote updates ^(!HEAD_AFTER:~0,7!^).
+                    ) else (
+                        echo [OK] Already up to date with origin/main.
+                    )
+                ) else (
+                    echo [!] Warning: git reset --hard origin/main failed. Running local files.
+                )
+            ) else (
+                echo [!] Warning: Could not fetch origin/main. Running local files.
             )
         ) else (
             echo [*] Offline mode detected. Running from local clinical storage.
@@ -66,10 +94,11 @@ if %ERRORLEVEL% EQU 0 (
     )
 )
 
-:: 3. Check and Install Dependencies
-if not exist "node_modules\" (
+:: 3. Check and Install Dependencies (First-time or when package.json changed)
+if not exist "node_modules\" set "DEPS_CHANGED=1"
+if "%DEPS_CHANGED%"=="1" (
     echo.
-    echo [*] First-time setup detected: Installing required packages...
+    echo [*] Installing/updating required packages...
     call npm install
     if !ERRORLEVEL! NEQ 0 (
         echo [!] Error during package installation. Please check your connection.
@@ -82,6 +111,13 @@ if not exist "node_modules\" (
 :: 4. Detect Port or Already Running Instance
 set PORT=3000
 set SERVER_ALREADY_RUNNING=0
+
+if "%CODE_UPDATED%"=="1" (
+    echo [*] New updates applied — restarting any running local server on port 3000/3001...
+    for /f "tokens=5" %%a in ('netstat -aon ^| findstr /R /C:":3000 .*LISTENING"') do taskkill /F /PID %%a >nul 2>nul
+    for /f "tokens=5" %%a in ('netstat -aon ^| findstr /R /C:":3001 .*LISTENING"') do taskkill /F /PID %%a >nul 2>nul
+    if exist ".next\" rmdir /s /q ".next" >nul 2>nul
+)
 
 :: Check if Sinna is already active on port 3000
 powershell -NoProfile -Command "(Invoke-WebRequest -Uri 'http://localhost:3000' -UseBasicParsing -TimeoutSec 2).StatusCode" 2>nul | findstr "200" >nul 2>nul
@@ -107,7 +143,7 @@ if %ERRORLEVEL% EQU 0 (
 :: 5. Check for Production Build
 set LAUNCH_MODE=start
 if not exist ".next\BUILD_ID" (
-    echo [*] Optimized production build not detected. Generating bundle...
+    echo [*] Generating fresh optimized production bundle...
     call npm run build
     if !ERRORLEVEL! NEQ 0 (
         echo [!] Build warning: Falling back to dev mode...
@@ -161,7 +197,7 @@ echo =====================================================================
 echo.
 echo  QUICK SHOWCASE CONTROLS:
 echo    [O] - Re-open application window
-echo    [U] - Pull latest updates from GitHub now
+echo    [U] - Force sync latest updates from GitHub now
 echo    [Q] - Quit and stop local server
 echo.
 echo  Keep this window open while presenting to dental clinics.
@@ -179,11 +215,20 @@ if /i "%USER_CHOICE%"=="O" (
     goto MENU_LOOP
 )
 if /i "%USER_CHOICE%"=="U" (
-    echo [*] Pulling latest updates from GitHub...
-    git pull origin main
-    echo [*] Rebuilding production bundle...
+    echo [*] Force syncing latest updates from origin/main...
+    git merge --abort >nul 2>nul
+    git rebase --abort >nul 2>nul
+    git fetch origin main
+    git checkout -f main >nul 2>nul
+    git reset --hard origin/main
+    echo [*] Installing any updated packages...
+    call npm install
+    echo [*] Stopping old server and rebuilding production bundle...
+    for /f "tokens=5" %%a in ('netstat -aon ^| findstr /R /C:":%PORT% .*LISTENING"') do taskkill /F /PID %%a >nul 2>nul
+    if exist ".next\" rmdir /s /q ".next" >nul 2>nul
     call npm run build
-    echo [OK] Updates applied. Please re-open app window.
+    start /min "Sinna-Server" cmd /c "npx next start -p %PORT%"
+    echo [OK] Updates applied and server restarted on http://localhost:%PORT%.
     goto MENU_LOOP
 )
 if /i "%USER_CHOICE%"=="Q" (
