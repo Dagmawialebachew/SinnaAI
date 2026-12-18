@@ -530,15 +530,8 @@ export default function HomePage() {
         <ReceptionOverview
           clinic={clinic.name}
           operator={operatorName}
-          scheduled={safeAppointments.length}
-          completed={completedPatients.length}
-          online={onlinePatients.length}
-          seated={inChairPatients.length}
-          waiting={waitingPatients.length}
-          collected={todayCollectedETB}
-          transactions={(store.ledger || []).length}
-          outstanding={overdueBalanceETB}
-          balances={overdueCount}
+          appointments={safeAppointments}
+          onlinePatients={onlinePatients}
           onNewAppointment={() => setBookingModalOpen(true)}
         />
       ) : (
